@@ -49,6 +49,10 @@ class Settings(BaseSettings):
         default="gemini-3.8-flash",
         description="Código del modelo LLM a invocar en SipánGPT RAG (/api/chat)"
     )
+    sipan_rag_thinking_level: str = Field(
+        default="low",
+        description="Nivel de razonamiento ('low', 'medium', 'high') enviado al endpoint RAG /api/chat"
+    )
     hf_dataset_name: str = Field(
         default="ussipan/sipangpt-V2",
         description="Identificador del dataset oficial en HuggingFace Hub"

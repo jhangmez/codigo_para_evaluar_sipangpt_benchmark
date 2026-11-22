@@ -21,6 +21,7 @@ class SipanRAGClient(BaseLLMClient):
         api_key: str = settings.sipan_rag_api_key,
         api_token: Optional[str] = settings.sipan_rag_api_token,
         cookie: str = settings.sipan_rag_cookie,
+        thinking_level: str = settings.sipan_rag_thinking_level,
         max_retries: int = 5,
         rate_limit_backoff_base_s: float = 10.0,
         transient_backoff_base_s: float = 3.0,
@@ -29,6 +30,7 @@ class SipanRAGClient(BaseLLMClient):
         self.api_key: str = api_key
         self.api_token: Optional[str] = api_token
         self.cookie: str = cookie
+        self.thinking_level: str = thinking_level
         self.max_retries: int = max(1, max_retries)
         self.rate_limit_backoff_base_s: float = rate_limit_backoff_base_s
         self.transient_backoff_base_s: float = transient_backoff_base_s
@@ -123,6 +125,8 @@ class SipanRAGClient(BaseLLMClient):
                 }
             ]
         }
+        if self.thinking_level:
+            payload["thinking_level"] = self.thinking_level
 
         # Intentar hasta max_retries veces con backoff exponencial real para 429/503 si hay URL configurada
         last_exception: Exception | None = None
