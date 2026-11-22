@@ -48,6 +48,9 @@ class LocalGemmaClient(BaseLLMClient):
             }
 
         # Intentar hasta 3 veces con timeout de 180s para Gemma-4 local si hay URL configurada
+        last_exception: Exception | None = None
+        last_status: int | None = None
+        last_error_text: str = ""
         if self.api_url:
             for attempt in range(3):
                 try:
@@ -81,10 +84,25 @@ class LocalGemmaClient(BaseLLMClient):
                                     tokens_totales=tokens,
                                     citas=[]
                                 )
-                except Exception:
+                            last_status = response.status_code
+                            last_error_text = "Respuesta HTTP 200 vacía sin contenido generado"
+                        else:
+                            last_status = response.status_code
+                            last_error_text = response.text[:200]
+                except Exception as exc:
+                    last_exception = exc
                     time.sleep(2.0 * (attempt + 1))
 
-        # Fallback / Simulación determinística si el servidor local (LM Studio / Ollama) no responde
+            detail: str = (
+                f"HTTP {last_status}: {last_error_text}"
+                if last_status is not None
+                else str(last_exception or "sin detalle")
+            )
+            raise RuntimeError(
+                f"Fallo al consultar Gemma-4 Fine-Tuned ({target_url}) en el caso #{case.id} tras 3 intentos: {detail}"
+            ) from last_exception
+
+        # Fallback / Simulación determinística exclusivo para pruebas sin URL (api_url="")
         elapsed_ms = (time.perf_counter() - start_time) * 1000.0 + 450.0
         respuesta_simulada: str = (
             f"Estimado(a) estudiante, es un gusto saludarle. Respecto a su consulta sobre '{case.pregunta_usuario}', "

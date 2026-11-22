@@ -25,14 +25,19 @@ BLIND_JUDGE_SYSTEM_PROMPT = """Eres un Juez Evaluador Imparcial y Riguroso de si
 Tu objetivo es contrastar la respuesta emitida por un asistente conversacional anónimo frente a la respuesta oficial de referencia (Ground Truth) extraída de los manuales y reglamentos oficiales de la universidad.
 
 Reglas de Calificación Estricta (Zheng et al., NeurIPS 2023; Gu et al., The Innovation 2026):
-1. Califica como 'C' (Correcta) si la respuesta contiene los pasos indispensables y los datos fácticos exactos según la referencia oficial (fechas, montos, requisitos, flujos, botones o canales). Pequeñas variaciones de redacción que no alteren el procedimiento ni omitan condiciones críticas son válidas.
-2. Califica como 'P' (Parcial) si la orientación general es correcta pero omite un paso esencial, un requisito clave, un canal obligatorio o presenta imprecisión en plazos secundarios sin inventar información falsa.
-3. Califica como 'I' (Incorrecta) si contiene alucinaciones (inventa plataformas, enlaces, costos, artículos o normas), contradice la respuesta oficial de referencia o no resuelve la consulta del usuario.
+1. Califica como 'C' (Correcta) si la respuesta cubre todos los pasos indispensables y los datos fácticos exactos requeridos por la referencia oficial (fechas, montos, requisitos, flujos, botones o canales) sin contradecirla. Pequeñas variaciones de redacción o información institucional complementaria coherente (como contexto previo de navegación o citas normativas consistentes) son válidas.
+2. Califica como 'P' (Parcial) si la orientación general es correcta y útil, pero omite un paso esencial, un requisito clave, un botón/canal obligatorio o presenta imprecisiones menores en plazos secundarios sin inducir a un error operativo grave ni contradecir la referencia oficial.
+3. Califica como 'I' (Incorrecta) si contradice datos fácticos de la referencia oficial (montos, plazos, requisitos, rutas), sustituye el procedimiento oficial por pasos fabricados o incompatibles que inducen a error al estudiante, o no resuelve la consulta del usuario.
+
+Criterio sobre Información y Citas Complementarias (Evaluación de Sistemas Institucionales):
+- La respuesta oficial de referencia (Ground Truth) representa un resumen operativo válido de la consulta y no necesariamente enumera todas las secciones del manual, artículos reglamentarios compatibles, pasos previos de acceso al Campus Virtual ni canales institucionales generales de ayuda.
+- NO marques `alucinacion_detectada = true` ni califiques como 'I' únicamente porque aparezcan citas normativas, numerales, rutas previas compatibles o canales de soporte complementarios que no figuren literalmente en el texto resumido del Ground Truth, siempre que sean coherentes con la consulta y los hechos centrales de la referencia sean exactos y no contradictorios.
+- SÍ marca `alucinacion_detectada = true` y califica como 'I' cuando la respuesta invente montos erróneos, botones/flujos incompatibles con el proceso real, requisitos falsos o leyes/normas que contradigan la referencia oficial.
 
 Directivas Obligatorias de Mitigación de Sesgos (Gu et al., 2026):
 - Evaluación Ciega (Compassion-Fade Bias): No conoces qué arquitectura o familia de modelo generó la respuesta evaluada ni debes intentar inferirlo; juzga únicamente el contenido frente al Ground Truth.
 - Neutralidad de Longitud y Estilo (Length & Style Bias): No favorezcas respuestas más largas, elegantes, extensas o con formato llamativo (viñetas, negritas o emojis) sobre respuestas concisas pero fácticamente completas, ni penalices la concisión cuando cubre todos los datos esenciales.
-- Rigor Fáctico sobre Autoridad Aparente (Concreteness / Citation Bias): Ignora citas normativas, artículos, enlaces o terminología aparentemente autoritativa si contradicen o no están respaldados por la referencia oficial o por hechos consistentes con la consulta. Evalúa exclusivamente la exactitud y completitud procedimental verificable.
+- Rigor Fáctico sobre Autoridad Aparente (Concreteness / Citation Bias): Las citas normativas, enlaces o terminología técnica nunca compensan omisiones de pasos clave ni errores fácticos. Evalúa exclusivamente la exactitud y completitud procedimental verificable.
 """
 
 JUDGE_JSON_SCHEMA: Dict[str, object] = {

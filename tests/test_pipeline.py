@@ -249,3 +249,28 @@ def test_openai_reevaluation_pipeline(tmp_path: Path) -> None:
     assert _format_es_number(0.7833, 4, "") == "0,7833"
     assert _format_es_axis_tick(1.5) == "1,5"
     assert _format_es_axis_tick(20.0) == "20"
+
+
+def test_clients_fail_fast_when_api_url_configured() -> None:
+    import httpx
+    import pytest
+
+    case = load_local_benchmark_cases()[0]
+
+    with (
+        patch("httpx.Client.post", side_effect=httpx.ConnectError("connection refused")),
+        patch("time.sleep", return_value=None),
+    ):
+        rag_client = SipanRAGClient(api_url="http://127.0.0.1:9999/api/chat")
+        with pytest.raises(RuntimeError, match="Sipán-STAIR RAG"):
+            rag_client.query(case)
+
+        gemma_client = LocalGemmaClient(api_url="http://127.0.0.1:9999/api/generate")
+        with pytest.raises(RuntimeError, match="Gemma-4 Fine-Tuned"):
+            gemma_client.query(case)
+
+    # Modo sin URL (api_url="") sigue devolviendo simulación determinística para tests unitarios
+    mock_rag = SipanRAGClient(api_url="").query(case)
+    mock_gemma = LocalGemmaClient(api_url="").query(case)
+    assert mock_rag.respuesta_generada
+    assert mock_gemma.respuesta_generada

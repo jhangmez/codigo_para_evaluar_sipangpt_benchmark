@@ -114,6 +114,8 @@ class SipanRAGClient(BaseLLMClient):
 
         # Intentar hasta 3 veces con timeout de 180s por baja velocidad de red si hay URL configurada
         last_exception: Exception | None = None
+        last_status: int | None = None
+        last_error_text: str = ""
         if self.api_url:
             for attempt in range(3):
                 try:
@@ -161,7 +163,11 @@ class SipanRAGClient(BaseLLMClient):
                                     tokens_totales=len(respuesta.split()),
                                     citas=citas
                                 )
+                            last_status = response.status_code
+                            last_error_text = "Respuesta HTTP 200 vacía sin texto utilizable"
                         else:
+                            last_status = response.status_code
+                            last_error_text = response.text[:200]
                             console.print(
                                 f"[bold red]⚠️ Error HTTP {response.status_code} al consultar Next.js RAG (Intento {attempt + 1}/3):[/bold red] "
                                 f"{response.text[:120]}"
@@ -171,7 +177,16 @@ class SipanRAGClient(BaseLLMClient):
                     console.print(f"[bold yellow]⚠️ Reintentando conexión a Next.js RAG (Intento {attempt + 1}/3 por {exc})...[/bold yellow]")
                     time.sleep(3.0 * (attempt + 1))
 
-        # Fallback / Simulación determinística si la API RAG no responde localmente
+            detail: str = (
+                f"HTTP {last_status}: {last_error_text}"
+                if last_status is not None
+                else str(last_exception or "sin detalle")
+            )
+            raise RuntimeError(
+                f"Fallo al consultar Sipán-STAIR RAG ({self.api_url}) en el caso #{case.id} tras 3 intentos: {detail}"
+            ) from last_exception
+
+        # Fallback / Simulación determinística exclusivo para pruebas sin URL (api_url="")
         elapsed_ms = (time.perf_counter() - start_time) * 1000.0 + 820.0
         t_busqueda_sim = 210.0
         t_generacion_sim = elapsed_ms - t_busqueda_sim
