@@ -9,7 +9,11 @@ from sipangpt_eval.core.openai_scorer import (
 from sipangpt_eval.core.runner import BenchmarkRunner
 from sipangpt_eval.core.scorer import BenchmarkScorer
 from sipangpt_eval.extraction.hf_loader import load_local_benchmark_cases
-from sipangpt_eval.reporting.charts import generate_all_reports_and_charts
+from sipangpt_eval.reporting.charts import (
+    _format_es_axis_tick,
+    _format_es_number,
+    generate_all_reports_and_charts,
+)
 from sipangpt_eval.reporting.excel_generator import generate_comparative_excel
 from sipangpt_eval.schemas.evaluation import JudgeEvaluationOutput, ScoreCategory
 
@@ -238,3 +242,10 @@ def test_openai_reevaluation_pipeline(tmp_path: Path) -> None:
     }
     matched, total, pct, kappa = compute_inter_judge_agreement(ref_map, new_map)
     assert (matched, total, pct, kappa) == (4, 4, 100.0, 1.0)
+
+    # Validar formato de coma decimal española en etiquetas y ejes
+    assert _format_es_number(99.0, 1, "%") == "99,0%"
+    assert _format_es_number(13.64, 1, "s") == "13,6s"
+    assert _format_es_number(0.7833, 4, "") == "0,7833"
+    assert _format_es_axis_tick(1.5) == "1,5"
+    assert _format_es_axis_tick(20.0) == "20"

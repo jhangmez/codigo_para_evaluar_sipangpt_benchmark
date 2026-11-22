@@ -1,6 +1,9 @@
 from pathlib import Path
 from typing import Dict, List, Sequence
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.container import BarContainer
+from matplotlib.ticker import FuncFormatter
 import pandas as pd
 import seaborn as sns
 
@@ -10,6 +13,30 @@ from sipangpt_eval.schemas.evaluation import (
     EvaluatedPair,
     ScoreCategory,
 )
+
+
+def _format_es_number(value: float, decimals: int = 1, suffix: str = "") -> str:
+    """Formatea un número utilizando coma decimal española (ej. 99,0%)."""
+    return f"{value:.{decimals}f}{suffix}".replace(".", ",")
+
+
+def _format_es_axis_tick(value: float, _pos: int | None = None) -> str:
+    """Formatea etiquetas numéricas de ejes usando coma decimal española cuando tienen parte decimal."""
+    if float(value).is_integer():
+        return str(int(value))
+    return f"{value:g}".replace(".", ",")
+
+
+def _apply_es_bar_formatting(ax: Axes, decimals: int = 1, suffix: str = "") -> None:
+    """Aplica formato de coma decimal española en etiquetas de barras y eje X."""
+    ax.xaxis.set_major_formatter(FuncFormatter(_format_es_axis_tick))
+    for container in ax.containers:
+        if isinstance(container, BarContainer):
+            bar_labels: List[str] = [
+                _format_es_number(float(patch.get_width()), decimals=decimals, suffix=suffix)
+                for patch in container.patches
+            ]
+            ax.bar_label(container, labels=bar_labels, padding=4, fontsize=10, fontweight="bold")
 
 def generate_accuracy_chart(
     metrics: BenchmarkSummaryMetrics,
@@ -93,9 +120,7 @@ def generate_accuracy_chart(
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
     plt.xlim(0, 112)
 
-    for container in ax.containers:
-        if isinstance(container, BarContainer):
-            ax.bar_label(container, fmt="%.1f%%", padding=4, fontsize=10, fontweight="bold")
+    _apply_es_bar_formatting(ax, decimals=1, suffix="%")
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300)
@@ -171,9 +196,7 @@ def generate_latency_boxplot(
     max_lat: float = float(df_lat["Latencia (s)"].max()) if not df_lat.empty else 100.0
     plt.xlim(0, max(max_lat * 1.18, 15.0))
 
-    for container in ax.containers:
-        if isinstance(container, BarContainer):
-            ax.bar_label(container, fmt="%.1fs", padding=4, fontsize=10, fontweight="bold")
+    _apply_es_bar_formatting(ax, decimals=1, suffix="s")
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300)
@@ -351,9 +374,7 @@ def generate_jev_accuracy_chart(
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
     plt.xlim(0, 100)
 
-    for container in ax.containers:
-        if isinstance(container, BarContainer):
-            ax.bar_label(container, fmt="%.1f%%", padding=4, fontsize=10, fontweight="bold")
+    _apply_es_bar_formatting(ax, decimals=1, suffix="%")
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300)
@@ -428,13 +449,11 @@ def generate_jev_quality_chart(
         fontweight="bold",
         pad=15,
     )
-    plt.xlabel("Calidad Técnica Media (Puntos de 0.0 a 3.0)", fontsize=11, fontweight="bold")
+    plt.xlabel("Calidad Técnica Media (Puntos de 0,0 a 3,0)", fontsize=11, fontweight="bold")
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
     plt.xlim(0, 3.0)
 
-    for container in ax.containers:
-        if isinstance(container, BarContainer):
-            ax.bar_label(container, fmt="%.2f", padding=4, fontsize=10, fontweight="bold")
+    _apply_es_bar_formatting(ax, decimals=2, suffix="")
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300)
