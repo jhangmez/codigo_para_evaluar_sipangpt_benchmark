@@ -33,7 +33,9 @@ def test_full_evaluation_pipeline(tmp_path: Path) -> None:
     # 2. Correr inferencia con clientes de prueba/mock fallback
     gemma_client = LocalGemmaClient(api_url="")
     rag_client = SipanRAGClient(api_url="")
-    runner = BenchmarkRunner(gemma_client, rag_client, results_dir=tmp_path / "results")
+    runner = BenchmarkRunner(
+        gemma_client, rag_client, results_dir=tmp_path / "results", inter_case_delay_s=0.0
+    )
 
     outs_ft, outs_rag = runner.run_benchmark(cases[:3])
     assert len(outs_ft) == 3
@@ -99,7 +101,9 @@ def test_jev_evaluation_pipeline(tmp_path: Path) -> None:
     cases = load_local_benchmark_cases()[:2]
     gemma_client = LocalGemmaClient(api_url="")
     rag_client = SipanRAGClient(api_url="")
-    runner = BenchmarkRunner(gemma_client, rag_client, results_dir=tmp_path / "results")
+    runner = BenchmarkRunner(
+        gemma_client, rag_client, results_dir=tmp_path / "results", inter_case_delay_s=0.0
+    )
     outs_ft, outs_rag = runner.run_benchmark(cases)
 
     mock_jev = JevEvaluationOutput(
@@ -142,7 +146,9 @@ def test_openai_reevaluation_pipeline(tmp_path: Path) -> None:
     gemma_client = LocalGemmaClient(api_url="")
     rag_client = SipanRAGClient(api_url="")
     saved_dir = tmp_path / "tanda_4_mock"
-    runner = BenchmarkRunner(gemma_client, rag_client, results_dir=saved_dir)
+    runner = BenchmarkRunner(
+        gemma_client, rag_client, results_dir=saved_dir, inter_case_delay_s=0.0
+    )
     runner.run_benchmark(cases)
 
     # Cargar salidas sin re-inferencia
@@ -274,3 +280,88 @@ def test_clients_fail_fast_when_api_url_configured() -> None:
     mock_gemma = LocalGemmaClient(api_url="").query(case)
     assert mock_rag.respuesta_generada
     assert mock_gemma.respuesta_generada
+
+
+def test_rag_backoff_and_runner_pacing(tmp_path: Path) -> None:
+    import httpx
+    import pytest
+    from typing import List
+
+    cases = load_local_benchmark_cases()[:2]
+    rag_client = SipanRAGClient(
+        api_url="http://127.0.0.1:9999/api/chat",
+        max_retries=5,
+        rate_limit_backoff_base_s=10.0,
+        transient_backoff_base_s=3.0,
+    )
+
+    responses: List[httpx.Response] = [
+        httpx.Response(429, text='{"error":"RESOURCE_EXHAUSTED"}'),
+        httpx.Response(503, text="Service Unavailable"),
+        httpx.Response(
+            200,
+            headers={"content-type": "application/json"},
+            json={"answer": "Respuesta completa del RAG", "search_time_ms": 150.0, "citations": []},
+        ),
+    ]
+    recorded_sleeps: List[float] = []
+
+    with (
+        patch("httpx.Client.post", side_effect=responses),
+        patch("time.sleep", side_effect=lambda s: recorded_sleeps.append(float(s))),
+    ):
+        out = rag_client.query(cases[0])
+
+    assert out.respuesta_generada == "Respuesta completa del RAG"
+    assert recorded_sleeps == [10.0, 20.0]
+
+    # Error 401 debe fallar rápido sin reintentos ni esperas
+    auth_sleeps: List[float] = []
+    with (
+        patch("httpx.Client.post", return_value=httpx.Response(401, text="Unauthorized")),
+        patch("time.sleep", side_effect=lambda s: auth_sleeps.append(float(s))),
+    ):
+        with pytest.raises(RuntimeError, match="HTTP 401"):
+            rag_client.query(cases[0])
+    assert auth_sleeps == []
+
+    # Verificar pausa entre consultas reales en BenchmarkRunner (2.5s solo entre casos no cacheados)
+    runner = BenchmarkRunner(
+        LocalGemmaClient(api_url=""),
+        SipanRAGClient(api_url=""),
+        results_dir=tmp_path / "pacing_results",
+        inter_case_delay_s=2.5,
+    )
+    runner_sleeps: List[float] = []
+    with patch("time.sleep", side_effect=lambda s: runner_sleeps.append(float(s))):
+        runner.run_benchmark(cases, resume=False)
+    assert runner_sleeps == [2.5]
+
+    # Segunda corrida desde caché no debe dormir
+    cached_sleeps: List[float] = []
+    with patch("time.sleep", side_effect=lambda s: cached_sleeps.append(float(s))):
+        runner.run_benchmark(cases, resume=True)
+    assert cached_sleeps == []
+
+    # Verificar manejo de evento SSE error dentro de HTTP 200 (Vercel AI SDK) con backoff exponencial
+    sse_err_body = (
+        'data: {"type":"start","messageMetadata":{"retrievalLatencyMs":4500,"sources":[]}}\n\n'
+        'data: {"type":"error","errorText":"An error occurred."}\n\n'
+        "data: [DONE]\n"
+    )
+    sse_responses: List[httpx.Response] = [
+        httpx.Response(200, headers={"content-type": "text/event-stream"}, text=sse_err_body),
+        httpx.Response(
+            200,
+            headers={"content-type": "application/json"},
+            json={"answer": "Recuperado tras error SSE", "search_time_ms": 200.0, "citations": []},
+        ),
+    ]
+    sse_sleeps: List[float] = []
+    with (
+        patch("httpx.Client.post", side_effect=sse_responses),
+        patch("time.sleep", side_effect=lambda s: sse_sleeps.append(float(s))),
+    ):
+        sse_out = rag_client.query(cases[0])
+    assert sse_out.respuesta_generada == "Recuperado tras error SSE"
+    assert sse_sleeps == [10.0]

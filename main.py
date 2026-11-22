@@ -1,7 +1,7 @@
 import shutil
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Annotated, Dict, List, Optional, Tuple
 from rich.console import Console
 from rich.table import Table
 import typer
@@ -64,9 +64,37 @@ def extract() -> None:
 
 
 @app.command()
-def run() -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
-    """Ejecuta inferencia de los 50 casos en Gemma-4 Fine-Tuned y Sipán-STAIR RAG."""
-    cases: List[BenchmarkCase] = load_or_generate_test_benchmark()
+def run(
+    limit: Annotated[
+        Optional[int],
+        typer.Option(help="Limita el número de preguntas a ejecutar (ej. 3 para prueba rápida)"),
+    ] = None,
+    only_rag: Annotated[
+        bool,
+        typer.Option(help="Ejecuta inferencia únicamente en Sipán-STAIR RAG reutilizando Gemma-4 persistido"),
+    ] = False,
+    fresh_rag: Annotated[
+        bool,
+        typer.Option(help="Ignora caché previo de RAG para forzar nuevas consultas"),
+    ] = False,
+    delay: Annotated[
+        float,
+        typer.Option(help="Pausa en segundos entre consultas reales para evitar 429"),
+    ] = 2.5,
+    no_save: Annotated[
+        bool,
+        typer.Option(help="Ejecuta prueba sin sobreescribir los JSON de data/results"),
+    ] = False,
+) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
+    """Ejecuta inferencia en Gemma-4 Fine-Tuned y/o Sipán-STAIR RAG."""
+    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
+    cases: List[BenchmarkCase] = (
+        load_local_benchmark_cases(local_jsonl)
+        if local_jsonl.exists()
+        else load_or_generate_test_benchmark()
+    )
+    if limit is not None:
+        cases = cases[: max(1, limit)]
 
     gemma_client = LocalGemmaClient(
         api_url=settings.gemma_api_url, model_name=settings.gemma_model_name
@@ -79,14 +107,27 @@ def run() -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
     )
 
     runner = BenchmarkRunner(
-        gemma_client=gemma_client, rag_client=rag_client, results_dir=settings.results_dir
+        gemma_client=gemma_client,
+        rag_client=rag_client,
+        results_dir=settings.results_dir,
+        inter_case_delay_s=delay,
     )
 
-    console.print("[bold yellow]Iniciando ejecución de inferencia en ambos modelos...[/bold yellow]")
-    outs_ft, outs_rag = runner.run_benchmark(cases)
+    save_checkpoints: bool = not no_save
+    if no_save:
+        console.print("[bold cyan]Modo prueba (--no-save): no se modificarán los JSON en data/results.[/bold cyan]")
+
+    console.print("[bold yellow]Iniciando ejecución de inferencia...[/bold yellow]")
+    outs_ft, outs_rag = runner.run_benchmark(
+        cases,
+        resume=not fresh_rag,
+        only_rag=only_rag,
+        save_checkpoints=save_checkpoints,
+    )
     console.print("[bold green][OK] Inferencia completada con éxito.[/bold green]")
-    console.print(f"-> Outputs Gemma-4: {settings.results_dir / 'run_gemma4_finetuned.json'}")
-    console.print(f"-> Outputs RAG: {settings.results_dir / 'run_sipan_stair_rag.json'}")
+    if save_checkpoints:
+        console.print(f"-> Outputs Gemma-4: {settings.results_dir / 'run_gemma4_finetuned.json'}")
+        console.print(f"-> Outputs RAG: {settings.results_dir / 'run_sipan_stair_rag.json'}")
     return outs_ft, outs_rag
 
 

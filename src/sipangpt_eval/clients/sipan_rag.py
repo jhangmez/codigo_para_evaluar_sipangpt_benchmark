@@ -21,18 +21,27 @@ class SipanRAGClient(BaseLLMClient):
         api_key: str = settings.sipan_rag_api_key,
         api_token: Optional[str] = settings.sipan_rag_api_token,
         cookie: str = settings.sipan_rag_cookie,
+        max_retries: int = 5,
+        rate_limit_backoff_base_s: float = 10.0,
+        transient_backoff_base_s: float = 3.0,
     ) -> None:
         self.api_url: str = api_url
         self.api_key: str = api_key
         self.api_token: Optional[str] = api_token
         self.cookie: str = cookie
+        self.max_retries: int = max(1, max_retries)
+        self.rate_limit_backoff_base_s: float = rate_limit_backoff_base_s
+        self.transient_backoff_base_s: float = transient_backoff_base_s
         self.model_name: str = "SipánGPT-RAG-STAIR"
 
-    def _parse_sse_stream(self, raw_text: str) -> Tuple[str, List[CitationSource], float]:
-        """Extrae el texto de respuesta, citas y latencia de búsqueda del stream SSE de Next.js AI SDK."""
+    def _parse_sse_stream(
+        self, raw_text: str
+    ) -> Tuple[str, List[CitationSource], float, Optional[str]]:
+        """Extrae el texto de respuesta, citas, latencia de búsqueda y posible error SSE de Next.js AI SDK."""
         text_chunks: List[str] = []
         citas: List[CitationSource] = []
         retrieval_ms: float = 180.0
+        sse_error: Optional[str] = None
 
         for line in raw_text.splitlines():
             line_str = line.strip()
@@ -67,13 +76,16 @@ class SipanRAGClient(BaseLLMClient):
                         delta = data.get("delta", "")
                         if delta:
                             text_chunks.append(str(delta))
+                    elif event_type == "error":
+                        raw_err = data.get("errorText") or data.get("error") or "Unknown SSE error"
+                        sse_error = str(raw_err)
                 except Exception:
                     pass
             elif line_str and not line_str.startswith("data:"):
                 text_chunks.append(line_str)
 
         full_answer = "".join(text_chunks).strip()
-        return full_answer, citas, retrieval_ms
+        return full_answer, citas, retrieval_ms, sse_error
 
     def query(self, case: BenchmarkCase) -> InferenceOutput:
         start_time: float = time.perf_counter()
@@ -112,21 +124,24 @@ class SipanRAGClient(BaseLLMClient):
             ]
         }
 
-        # Intentar hasta 3 veces con timeout de 180s por baja velocidad de red si hay URL configurada
+        # Intentar hasta max_retries veces con backoff exponencial real para 429/503 si hay URL configurada
         last_exception: Exception | None = None
         last_status: int | None = None
         last_error_text: str = ""
         if self.api_url:
-            for attempt in range(3):
+            for attempt in range(self.max_retries):
+                attempt_start: float = time.perf_counter()
+                wait_before_retry: float | None = None
                 try:
                     with httpx.Client(timeout=180.0) as client:
                         response: httpx.Response = client.post(self.api_url, json=payload, headers=headers)
-                        elapsed_ms: float = (time.perf_counter() - start_time) * 1000.0
+                        elapsed_ms: float = (time.perf_counter() - attempt_start) * 1000.0
 
                         if response.status_code == 200:
                             respuesta: str = ""
                             citas: List[CitationSource] = []
                             t_busqueda: float = 180.0
+                            sse_error: Optional[str] = None
 
                             content_type = response.headers.get("content-type", "")
                             if "application/json" in content_type:
@@ -150,7 +165,7 @@ class SipanRAGClient(BaseLLMClient):
                                             )
                             else:
                                 # Event Stream (SSE) de Vercel AI SDK de la ruta /api/chat de Next.js
-                                respuesta, citas, t_busqueda = self._parse_sse_stream(response.text)
+                                respuesta, citas, t_busqueda, sse_error = self._parse_sse_stream(response.text)
 
                             if respuesta:
                                 t_generacion: float = max(0.0, elapsed_ms - t_busqueda)
@@ -164,18 +179,75 @@ class SipanRAGClient(BaseLLMClient):
                                     citas=citas
                                 )
                             last_status = response.status_code
-                            last_error_text = "Respuesta HTTP 200 vacía sin texto utilizable"
+                            if sse_error is not None:
+                                last_error_text = f"SSE error: {sse_error}"
+                                console.print(
+                                    f"[bold red]⚠️ Error SSE del RAG "
+                                    f"(Intento {attempt + 1}/{self.max_retries}):[/bold red] {sse_error}"
+                                )
+                                if attempt < self.max_retries - 1:
+                                    wait_before_retry = self.rate_limit_backoff_base_s * (2 ** attempt)
+                                    console.print(
+                                        f"[bold yellow]⏳ Esperando {wait_before_retry:.1f}s tras error SSE antes del reintento...[/bold yellow]"
+                                    )
+                            else:
+                                last_error_text = "Respuesta HTTP 200 vacía sin texto utilizable"
+                                console.print(
+                                    f"[bold yellow]⚠️ Respuesta HTTP 200 vacía del RAG "
+                                    f"(Intento {attempt + 1}/{self.max_retries}).[/bold yellow]"
+                                )
+                                if attempt < self.max_retries - 1:
+                                    wait_before_retry = self.transient_backoff_base_s * (attempt + 1)
                         else:
                             last_status = response.status_code
                             last_error_text = response.text[:200]
-                            console.print(
-                                f"[bold red]⚠️ Error HTTP {response.status_code} al consultar Next.js RAG (Intento {attempt + 1}/3):[/bold red] "
-                                f"{response.text[:120]}"
+                            if response.status_code in (400, 401, 403, 404):
+                                raise RuntimeError(
+                                    f"Error no recuperable HTTP {response.status_code} al consultar Sipán-STAIR RAG "
+                                    f"({self.api_url}) en el caso #{case.id}: {last_error_text}"
+                                )
+
+                            resp_upper: str = response.text.upper()
+                            is_rate_limit_or_overload: bool = (
+                                response.status_code in (429, 502, 503, 504)
+                                or "429" in response.text
+                                or "RESOURCE_EXHAUSTED" in resp_upper
+                                or "RATE LIMIT" in resp_upper
                             )
+                            console.print(
+                                f"[bold red]⚠️ Error HTTP {response.status_code} al consultar Next.js RAG "
+                                f"(Intento {attempt + 1}/{self.max_retries}):[/bold red] {response.text[:120]}"
+                            )
+                            if attempt < self.max_retries - 1:
+                                if is_rate_limit_or_overload:
+                                    retry_after_raw: str = response.headers.get("Retry-After", "").strip()
+                                    retry_after_s: float = 0.0
+                                    if retry_after_raw:
+                                        try:
+                                            retry_after_s = max(0.0, float(retry_after_raw))
+                                        except ValueError:
+                                            retry_after_s = 0.0
+                                    exp_wait_s: float = self.rate_limit_backoff_base_s * (2 ** attempt)
+                                    wait_before_retry = max(exp_wait_s, retry_after_s)
+                                    console.print(
+                                        f"[bold yellow]⏳ Rate limit / sobrecarga ({response.status_code}). "
+                                        f"Esperando {wait_before_retry:.1f}s antes del reintento...[/bold yellow]"
+                                    )
+                                else:
+                                    wait_before_retry = self.transient_backoff_base_s * (attempt + 1)
+                except RuntimeError:
+                    raise
                 except Exception as exc:
                     last_exception = exc
-                    console.print(f"[bold yellow]⚠️ Reintentando conexión a Next.js RAG (Intento {attempt + 1}/3 por {exc})...[/bold yellow]")
-                    time.sleep(3.0 * (attempt + 1))
+                    console.print(
+                        f"[bold yellow]⚠️ Error de conexión a Next.js RAG "
+                        f"(Intento {attempt + 1}/{self.max_retries} por {exc})...[/bold yellow]"
+                    )
+                    if attempt < self.max_retries - 1:
+                        wait_before_retry = self.transient_backoff_base_s * (attempt + 1)
+
+                if wait_before_retry is not None and wait_before_retry > 0.0:
+                    time.sleep(wait_before_retry)
 
             detail: str = (
                 f"HTTP {last_status}: {last_error_text}"
@@ -183,7 +255,8 @@ class SipanRAGClient(BaseLLMClient):
                 else str(last_exception or "sin detalle")
             )
             raise RuntimeError(
-                f"Fallo al consultar Sipán-STAIR RAG ({self.api_url}) en el caso #{case.id} tras 3 intentos: {detail}"
+                f"Fallo al consultar Sipán-STAIR RAG ({self.api_url}) en el caso #{case.id} "
+                f"tras {self.max_retries} intentos: {detail}"
             ) from last_exception
 
         # Fallback / Simulación determinística exclusivo para pruebas sin URL (api_url="")

@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 from rich.console import Console
@@ -18,11 +19,13 @@ class BenchmarkRunner:
         self,
         gemma_client: BaseLLMClient,
         rag_client: BaseLLMClient,
-        results_dir: Path = settings.results_dir
+        results_dir: Path = settings.results_dir,
+        inter_case_delay_s: float = 2.5,
     ) -> None:
         self.gemma_client: BaseLLMClient = gemma_client
         self.rag_client: BaseLLMClient = rag_client
         self.results_dir: Path = results_dir
+        self.inter_case_delay_s: float = max(0.0, inter_case_delay_s)
         self.results_dir.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
@@ -69,45 +72,51 @@ class BenchmarkRunner:
             json.dump([out.model_dump() for out in rag_outputs], f, indent=2, ensure_ascii=False)
 
     def run_benchmark(
-        self, cases: Sequence[BenchmarkCase], resume: bool = True
+        self,
+        cases: Sequence[BenchmarkCase],
+        resume: bool = True,
+        only_rag: bool = False,
+        save_checkpoints: bool = True,
     ) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
-        """Ejecuta inferencia con persistencia continua y reutilización de checkpoints para evitar repeticiones."""
+        """Ejecuta inferencia con persistencia continua, pausa anti-rate-limit y reutilización de checkpoints."""
         path_gemma: Path = self.results_dir / "run_gemma4_finetuned.json"
         path_rag: Path = self.results_dir / "run_sipan_stair_rag.json"
 
         cached_gemma: Dict[int, InferenceOutput] = {}
         cached_rag: Dict[int, InferenceOutput] = {}
 
-        if resume:
-            if path_gemma.exists():
-                try:
-                    with open(path_gemma, "r", encoding="utf-8") as f:
-                        data_gemma = json.load(f)
-                        if isinstance(data_gemma, list):
-                            for idx_c, item in enumerate(data_gemma):
-                                out = InferenceOutput.model_validate(item)
-                                case_id = cases[idx_c].id if idx_c < len(cases) else idx_c + 1
-                                cached_gemma[case_id] = out
-                except Exception:
-                    pass
+        if (resume or only_rag) and path_gemma.exists():
+            try:
+                with open(path_gemma, "r", encoding="utf-8") as f:
+                    data_gemma = json.load(f)
+                    if isinstance(data_gemma, list):
+                        for idx_c, item in enumerate(data_gemma):
+                            out = InferenceOutput.model_validate(item)
+                            case_id = cases[idx_c].id if idx_c < len(cases) else idx_c + 1
+                            cached_gemma[case_id] = out
+            except Exception:
+                pass
 
-            if path_rag.exists():
-                try:
-                    with open(path_rag, "r", encoding="utf-8") as f:
-                        data_rag = json.load(f)
-                        if isinstance(data_rag, list):
-                            for idx_c, item in enumerate(data_rag):
-                                out = InferenceOutput.model_validate(item)
-                                case_id = cases[idx_c].id if idx_c < len(cases) else idx_c + 1
-                                cached_rag[case_id] = out
-                except Exception:
-                    pass
+        if resume and path_rag.exists():
+            try:
+                with open(path_rag, "r", encoding="utf-8") as f:
+                    data_rag = json.load(f)
+                    if isinstance(data_rag, list):
+                        for idx_c, item in enumerate(data_rag):
+                            out = InferenceOutput.model_validate(item)
+                            case_id = cases[idx_c].id if idx_c < len(cases) else idx_c + 1
+                            cached_rag[case_id] = out
+            except Exception:
+                pass
 
         gemma_outputs: List[InferenceOutput] = []
         rag_outputs: List[InferenceOutput] = []
         total_cases: int = len(cases)
 
-        console.print(f"[bold yellow]Iniciando inferencia (Total: {total_cases} preguntas de prueba)...[/bold yellow]")
+        mode_label: str = "solo RAG" if only_rag else "Gemma-4 + RAG"
+        console.print(
+            f"[bold yellow]Iniciando inferencia ({mode_label} | Total: {total_cases} preguntas de prueba)...[/bold yellow]"
+        )
 
         from concurrent.futures import ThreadPoolExecutor
 
@@ -115,9 +124,27 @@ class BenchmarkRunner:
             out_gemma: Optional[InferenceOutput] = cached_gemma.get(case.id)
             out_rag: Optional[InferenceOutput] = cached_rag.get(case.id)
 
+            if only_rag and out_gemma is None:
+                if save_checkpoints:
+                    raise FileNotFoundError(
+                        f"No existe respuesta persistida de Gemma-4 para el caso #{case.id} en {path_gemma}. "
+                        "Asegúrate de tener run_gemma4_finetuned.json completo antes de usar only_rag=True."
+                    )
+                out_gemma = InferenceOutput(
+                    modelo_nombre="Gemma-4-Placeholder",
+                    respuesta_generada="[Omitido en prueba --only-rag --no-save]",
+                    tiempo_total_ms=0.0,
+                    tiempo_busqueda_ms=0.0,
+                    tiempo_generacion_ms=0.0,
+                    tokens_totales=0,
+                    citas=[],
+                )
+
             is_from_cache: bool = False
             if out_gemma is not None and out_rag is not None:
                 is_from_cache = True
+            elif only_rag:
+                out_rag = self.rag_client.query(case)
             else:
                 with ThreadPoolExecutor(max_workers=2) as executor:
                     fut_g = executor.submit(self.gemma_client.query, case) if out_gemma is None else None
@@ -132,15 +159,19 @@ class BenchmarkRunner:
             gemma_outputs.append(out_gemma)
             rag_outputs.append(out_rag)
 
-            # Guardar avances tras cada caso
-            self._save_checkpoint(path_gemma, path_rag, gemma_outputs, rag_outputs)
+            if save_checkpoints:
+                self._save_checkpoint(path_gemma, path_rag, gemma_outputs, rag_outputs)
 
             status_tag = "[blue][REUTILIZADO][/blue]" if is_from_cache else "[bold green][PROCESADO][/bold green]"
             console.print(
                 f"{status_tag} [bold green][{idx}/{total_cases}][/bold green] Caso #{case.id} ({case.tipo.value}) "
                 f"[{case.modulo.value}] | "
                 f"Gemma-4: [magenta]{out_gemma.tiempo_total_ms:.0f}ms[/magenta] | "
-                f"RAG: [cyan]{out_rag.tiempo_total_ms:.0f}ms[/cyan] (Citas: {len(out_rag.citas)})"
+                f"RAG: [cyan]{out_rag.tiempo_total_ms:.0f}ms[/cyan] "
+                f"(Search: {out_rag.tiempo_busqueda_ms:.0f}ms | Chars: {len(out_rag.respuesta_generada)} | Citas: {len(out_rag.citas)})"
             )
+
+            if not is_from_cache and idx < total_cases and self.inter_case_delay_s > 0.0:
+                time.sleep(self.inter_case_delay_s)
 
         return gemma_outputs, rag_outputs
