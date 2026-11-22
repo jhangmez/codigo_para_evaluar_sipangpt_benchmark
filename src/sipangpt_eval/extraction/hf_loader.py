@@ -94,6 +94,22 @@ def _get_official_50_cases() -> List[BenchmarkCase]:
     return cases
 
 
+def load_local_benchmark_cases(jsonl_path: Path | None = None) -> List[BenchmarkCase]:
+    """Carga los casos de prueba directamente desde el archivo JSONL local sin invocar HuggingFace ni sobreescribir Excel."""
+    target_path: Path = jsonl_path or (settings.ground_truth_dir / "benchmark_test_50.jsonl")
+    if not target_path.exists():
+        raise FileNotFoundError(f"No se encontró el banco de pruebas local en: {target_path}")
+
+    cases: List[BenchmarkCase] = []
+    with open(target_path, "r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            cases.append(BenchmarkCase.model_validate_json(stripped))
+    return cases
+
+
 def load_or_generate_test_benchmark(dataset_name: str = settings.hf_dataset_name) -> List[BenchmarkCase]:
     """Descarga el split 'test' de HuggingFace o genera las 50 preguntas oficial de test."""
     output_dir: Path = settings.ground_truth_dir

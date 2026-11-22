@@ -15,6 +15,7 @@ def generate_accuracy_chart(
     metrics: BenchmarkSummaryMetrics,
     pairs: Sequence[EvaluatedPair],
     output_path: Path = settings.figures_dir / "curva_exactitud_comparada.png",
+    judge_name: str = "",
 ) -> None:
     """Genera gráfico comparativo de exactitud fáctica por módulo a 300 DPI."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -77,15 +78,20 @@ def generate_accuracy_chart(
         palette=palette,
     )
 
+    chart_title: str = (
+        f"Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas — Juez: {judge_name})"
+        if judge_name
+        else "Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas)"
+    )
     plt.title(
-        "Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas)",
+        chart_title,
         fontsize=13,
         fontweight="bold",
         pad=15,
     )
     plt.xlabel("Exactitud (%)", fontsize=11, fontweight="bold")
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
-    plt.xlim(0, 100)
+    plt.xlim(0, 112)
 
     for container in ax.containers:
         if isinstance(container, BarContainer):
@@ -178,6 +184,8 @@ def generate_markdown_table(
     metrics: BenchmarkSummaryMetrics,
     pairs: Sequence[EvaluatedPair],
     output_path: Path = settings.tables_dir / "tabla_exactitud_50_preguntas.md",
+    judge_label: str = "Juez LLM Gemini (Zheng et al., NeurIPS 2023)",
+    judge_short_name: str = "Juez LLM Gemini (Reference-Guided)",
 ) -> None:
     """Genera la tabla de resultados del Capítulo V formateada en Markdown para el informe de Tesis."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -244,7 +252,7 @@ def generate_markdown_table(
 
     md_content: str = f"""# Capítulo V: Resultados y Evaluación del Benchmark
 
-## Tabla V.1: Matriz Comparativa de Desempeño - Juez LLM Gemini (Zheng et al., NeurIPS 2023)
+## Tabla V.1: Matriz Comparativa de Desempeño - {judge_label}
 
 | Métrica / Dimensión de Evaluación | Gemma-4 Fine-Tuned (LoRA) | Sipán-STAIR (RAG Architecture) | Diferencia (%) |
 | :--- | :---: | :---: | :---: |
@@ -260,7 +268,7 @@ def generate_markdown_table(
 ### Resumen Técnico y Discusión de los Resultados
 
 1. **Exactitud y Reducción de Alucinaciones:**
-   En la evaluación con el **Juez LLM Gemini (Reference-Guided)**, la arquitectura **Sipán-STAIR (RAG)** alcanza un **{metrics.exactitud_rag_pct:.2f}%** de exactitud frente al **{metrics.exactitud_finetuned_pct:.2f}%** de **Gemma-4 Fine-Tuned**, lo que representa una ventaja neta de **+{diff_exact:.2f}%** de fidelidad fáctica gracias al anclaje en el contexto documental institucional verificado.{j_disc}
+   En la evaluación con el **{judge_short_name}**, la arquitectura **Sipán-STAIR (RAG)** alcanza un **{metrics.exactitud_rag_pct:.2f}%** de exactitud frente al **{metrics.exactitud_finetuned_pct:.2f}%** de **Gemma-4 Fine-Tuned**, lo que representa una ventaja neta de **+{diff_exact:.2f}%** de fidelidad fáctica gracias al anclaje en el contexto documental institucional verificado.{j_disc}
 
 2. **Análisis de Latencia e Inferencia:**
    El modelo Fine-Tuned procesa respuestas en una media de **{metrics.latencia_media_finetuned_ms:.2f} ms**, mientras que Sipán-STAIR registra **{metrics.latencia_media_rag_ms:.2f} ms**, demostrando la alta eficiencia del motor RAG con reranking semántico y streaming de respuestas bajo condiciones óptimas de red.
@@ -441,11 +449,20 @@ def generate_all_reports_and_charts(
     table_path: Path = settings.tables_dir / "tabla_exactitud_50_preguntas.md",
     jev_accuracy_path: Path = settings.figures_dir / "jev_exactitud_comparada.png",
     jev_quality_path: Path = settings.figures_dir / "jev_calidad_tecnica.png",
+    judge_name: str = "",
+    judge_label: str = "Juez LLM Gemini (Zheng et al., NeurIPS 2023)",
+    judge_short_name: str = "Juez LLM Gemini (Reference-Guided)",
 ) -> None:
     """Genera todos los reportes, figuras a 300 DPI y tablas Markdown."""
-    generate_accuracy_chart(metrics, pairs, output_path=accuracy_path)
+    generate_accuracy_chart(metrics, pairs, output_path=accuracy_path, judge_name=judge_name)
     generate_latency_boxplot(pairs, output_path=latency_path)
-    generate_markdown_table(metrics, pairs, output_path=table_path)
+    generate_markdown_table(
+        metrics,
+        pairs,
+        output_path=table_path,
+        judge_label=judge_label,
+        judge_short_name=judge_short_name,
+    )
     if any(p.jev_eval_finetuned is not None for p in pairs):
         generate_jev_accuracy_chart(pairs, output_path=jev_accuracy_path)
         generate_jev_quality_chart(pairs, output_path=jev_quality_path)

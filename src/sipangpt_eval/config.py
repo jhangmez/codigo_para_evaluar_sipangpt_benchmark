@@ -73,6 +73,22 @@ class Settings(BaseSettings):
         default="gemini-3.8-flash",
         description="Modelo de Gemini a utilizar como Juez Evaluador (Zheng et al., NeurIPS 2023)"
     )
+    judge_provider: str = Field(
+        default="gemini",
+        description="Proveedor del Juez LLM ('gemini' o 'openai')"
+    )
+    openai_judge_base_url: str = Field(
+        default="",
+        description="Base URL compatible con OpenAI Responses API (ej. Azure AI Foundry /openai/v1)"
+    )
+    openai_judge_api_key: str = Field(
+        default="",
+        description="API Key para el Juez LLM OpenAI / Azure OpenAI"
+    )
+    openai_judge_model_name: str = Field(
+        default="gpt-6.2-astra",
+        description="Nombre del deployment/modelo Juez en OpenAI / Azure OpenAI"
+    )
     vercel_ai_gateway_key: str = Field(
         default="",
         description="API Key de Vercel AI Gateway para el evaluador TypeSafe AI Jev"

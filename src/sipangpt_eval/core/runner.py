@@ -25,6 +25,35 @@ class BenchmarkRunner:
         self.results_dir: Path = results_dir
         self.results_dir.mkdir(parents=True, exist_ok=True)
 
+    @staticmethod
+    def load_saved_outputs(results_dir: Path) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
+        """Carga los JSON de inferencia guardados en disco sin ejecutar inferencia adicional."""
+        path_gemma: Path = results_dir / "run_gemma4_finetuned.json"
+        path_rag: Path = results_dir / "run_sipan_stair_rag.json"
+
+        if not path_gemma.exists():
+            raise FileNotFoundError(f"No se encontró el archivo de inferencia Fine-Tuned en: {path_gemma}")
+        if not path_rag.exists():
+            raise FileNotFoundError(f"No se encontró el archivo de inferencia RAG en: {path_rag}")
+
+        with open(path_gemma, "r", encoding="utf-8") as f_gemma:
+            raw_gemma = json.load(f_gemma)
+        if not isinstance(raw_gemma, list):
+            raise ValueError(f"El archivo {path_gemma} debe contener una lista JSON de respuestas.")
+
+        with open(path_rag, "r", encoding="utf-8") as f_rag:
+            raw_rag = json.load(f_rag)
+        if not isinstance(raw_rag, list):
+            raise ValueError(f"El archivo {path_rag} debe contener una lista JSON de respuestas.")
+
+        gemma_outputs: List[InferenceOutput] = [
+            InferenceOutput.model_validate(item) for item in raw_gemma
+        ]
+        rag_outputs: List[InferenceOutput] = [
+            InferenceOutput.model_validate(item) for item in raw_rag
+        ]
+        return gemma_outputs, rag_outputs
+
     def _save_checkpoint(
         self,
         path_gemma: Path,

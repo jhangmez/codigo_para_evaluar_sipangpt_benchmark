@@ -1,17 +1,22 @@
 from pathlib import Path
+from unittest.mock import patch
 from sipangpt_eval.clients.local_gemma import LocalGemmaClient
 from sipangpt_eval.clients.sipan_rag import SipanRAGClient
-from sipangpt_eval.config import settings
+from sipangpt_eval.core.openai_scorer import (
+    OpenAIBenchmarkScorer,
+    compute_inter_judge_agreement,
+)
 from sipangpt_eval.core.runner import BenchmarkRunner
 from sipangpt_eval.core.scorer import BenchmarkScorer
-from sipangpt_eval.extraction.hf_loader import load_or_generate_test_benchmark
+from sipangpt_eval.extraction.hf_loader import load_local_benchmark_cases
 from sipangpt_eval.reporting.charts import generate_all_reports_and_charts
 from sipangpt_eval.reporting.excel_generator import generate_comparative_excel
+from sipangpt_eval.schemas.evaluation import JudgeEvaluationOutput, ScoreCategory
 
 
 def test_full_evaluation_pipeline(tmp_path: Path) -> None:
-    # 1. Extraer casos (50 casos)
-    cases = load_or_generate_test_benchmark()
+    # 1. Extraer casos desde JSONL local sin mutar data/results
+    cases = load_local_benchmark_cases()
     assert len(cases) == 50
 
     # Contar monoturno vs multiturno
@@ -31,9 +36,6 @@ def test_full_evaluation_pipeline(tmp_path: Path) -> None:
     assert len(outs_rag) == 3
 
     # 3. Evaluar y calificar usando mock para pruebas unitarias rápidas
-    from unittest.mock import patch
-    from sipangpt_eval.schemas.evaluation import JudgeEvaluationOutput, ScoreCategory
-
     mock_judge = JudgeEvaluationOutput(
         analisis_comparativo="Prueba unitaria correcta",
         omisiones_o_errores="Sin omisiones",
@@ -43,7 +45,12 @@ def test_full_evaluation_pipeline(tmp_path: Path) -> None:
 
     with patch.object(BenchmarkScorer, "evaluate_with_llm_judge", return_value=mock_judge):
         scorer = BenchmarkScorer()
-        pairs, metrics = scorer.evaluate_all(cases[:3], outs_ft[:3], outs_rag[:3])
+        pairs, metrics = scorer.evaluate_all(
+            cases[:3],
+            outs_ft[:3],
+            outs_rag[:3],
+            cache_file_path=tmp_path / "results" / "judge_evaluations_cache.json",
+        )
         assert len(pairs) == 3
         assert metrics.total_preguntas == 3
 
@@ -81,12 +88,11 @@ def test_full_evaluation_pipeline(tmp_path: Path) -> None:
 
 
 def test_jev_evaluation_pipeline(tmp_path: Path) -> None:
-    from unittest.mock import MagicMock, patch
     from sipangpt_eval.core.jev_scorer import JevScorer
     from sipangpt_eval.reporting.excel_generator import generate_jev_comparative_excel
-    from sipangpt_eval.schemas.evaluation import JevEvaluationOutput, ScoreCategory
+    from sipangpt_eval.schemas.evaluation import JevEvaluationOutput
 
-    cases = load_or_generate_test_benchmark()[:2]
+    cases = load_local_benchmark_cases()[:2]
     gemma_client = LocalGemmaClient(api_url="")
     rag_client = SipanRAGClient(api_url="")
     runner = BenchmarkRunner(gemma_client, rag_client, results_dir=tmp_path / "results")
@@ -117,3 +123,118 @@ def test_jev_evaluation_pipeline(tmp_path: Path) -> None:
     excel_file = tmp_path / "results" / "matriz_evaluacion_jev.xlsx"
     generate_jev_comparative_excel(pairs, j_metrics, output_path=excel_file)
     assert excel_file.exists()
+
+
+def test_openai_reevaluation_pipeline(tmp_path: Path) -> None:
+    from dataclasses import dataclass
+    from typing import Dict, List
+
+    @dataclass
+    class DummyResponse:
+        output_text: str
+        status: str = "completed"
+
+    cases = load_local_benchmark_cases()[:3]
+    gemma_client = LocalGemmaClient(api_url="")
+    rag_client = SipanRAGClient(api_url="")
+    saved_dir = tmp_path / "tanda_4_mock"
+    runner = BenchmarkRunner(gemma_client, rag_client, results_dir=saved_dir)
+    runner.run_benchmark(cases)
+
+    # Cargar salidas sin re-inferencia
+    loaded_ft, loaded_rag = BenchmarkRunner.load_saved_outputs(saved_dir)
+    assert len(loaded_ft) == 3
+    assert len(loaded_rag) == 3
+
+    captured_kwargs: List[Dict[str, object]] = []
+    sample_json = JudgeEvaluationOutput(
+        analisis_comparativo="Evaluación ciega verificada contra Ground Truth.",
+        omisiones_o_errores="Ninguna.",
+        alucinacion_detectada=False,
+        veredicto=ScoreCategory.CORRECTA,
+    ).model_dump_json()
+
+    def fake_create(**kwargs: object) -> DummyResponse:
+        captured_kwargs.append(kwargs)
+        return DummyResponse(output_text=sample_json)
+
+    scorer = OpenAIBenchmarkScorer(
+        api_key="test-key",
+        base_url="https://example.invalid/openai/v1",
+        model_name="gpt-6.2-astra",
+    )
+    assert scorer._client is not None
+
+    cache_file = tmp_path / "tanda_5_mock" / "judge_evaluations_cache.json"
+    with patch.object(scorer._client.responses, "create", side_effect=fake_create):
+        pairs, metrics = scorer.evaluate_all(
+            cases,
+            loaded_ft,
+            loaded_rag,
+            cache_file_path=cache_file,
+            sleep_seconds=0.0,
+        )
+        assert len(captured_kwargs) == 6
+        for call_kw in captured_kwargs:
+            assert "temperature" not in call_kw
+            prompt_text = str(call_kw.get("input", ""))
+            assert "Sipán-STAIR RAG" not in prompt_text
+            assert "Gemma-4 Fine-Tuned" not in prompt_text
+
+        # Segunda pasada debe reutilizar 100% el caché sin nuevas llamadas
+        pairs_cached, metrics_cached = scorer.evaluate_all(
+            cases,
+            loaded_ft,
+            loaded_rag,
+            cache_file_path=cache_file,
+            sleep_seconds=0.0,
+        )
+        assert len(captured_kwargs) == 6
+
+    assert len(pairs) == 3
+    assert len(pairs_cached) == 3
+    assert metrics.exactitud_rag_pct == 100.0
+    assert metrics_cached.exactitud_rag_pct == 100.0
+    assert all(p.jev_eval_finetuned is None and p.jev_eval_rag is None for p in pairs)
+    assert cache_file.exists()
+
+    excel_file = tmp_path / "tanda_5_mock" / "matriz_comparativa_final.xlsx"
+    generate_comparative_excel(pairs, metrics, output_path=excel_file)
+    assert excel_file.exists()
+
+    fig_dir = tmp_path / "reports" / "figures" / "tanda_5"
+    tab_dir = tmp_path / "reports" / "tables" / "tanda_5"
+    acc_file = fig_dir / "curva_exactitud_comparada.png"
+    lat_file = fig_dir / "latencia_boxplots.png"
+    tab_file = tab_dir / "tabla_exactitud_50_preguntas.md"
+
+    generate_all_reports_and_charts(
+        metrics,
+        pairs,
+        accuracy_path=acc_file,
+        latency_path=lat_file,
+        table_path=tab_file,
+        judge_name="gpt-6.2-astra (Azure OpenAI)",
+        judge_label="Juez LLM Independiente gpt-6.2-astra (Azure OpenAI; Zheng et al., 2023; Gu et al., 2026)",
+        judge_short_name="Juez LLM Independiente gpt-6.2-astra (Evaluación Ciega, Azure OpenAI)",
+    )
+    assert acc_file.exists()
+    assert lat_file.exists()
+    assert tab_file.exists()
+    assert "gpt-6.2-astra" in tab_file.read_text(encoding="utf-8")
+
+    # Validar cálculo de concordancia inter-juez y Cohen's kappa
+    ref_map = {
+        "case_1_ft": ScoreCategory.INCORRECTA,
+        "case_2_ft": ScoreCategory.CORRECTA,
+        "case_1_rag": ScoreCategory.CORRECTA,
+        "case_2_rag": ScoreCategory.PARCIAL,
+    }
+    new_map = {
+        "case_1_ft": ScoreCategory.INCORRECTA,
+        "case_2_ft": ScoreCategory.CORRECTA,
+        "case_1_rag": ScoreCategory.CORRECTA,
+        "case_2_rag": ScoreCategory.PARCIAL,
+    }
+    matched, total, pct, kappa = compute_inter_judge_agreement(ref_map, new_map)
+    assert (matched, total, pct, kappa) == (4, 4, 100.0, 1.0)

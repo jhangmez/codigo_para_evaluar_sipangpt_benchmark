@@ -1,6 +1,7 @@
+import shutil
 import sys
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 from rich.console import Console
 from rich.table import Table
 import typer
@@ -19,8 +20,16 @@ from sipangpt_eval.clients.sipan_rag import SipanRAGClient
 from sipangpt_eval.config import settings
 from sipangpt_eval.core.runner import BenchmarkRunner
 from sipangpt_eval.core.scorer import BenchmarkScorer
+from sipangpt_eval.core.openai_scorer import (
+    OpenAIBenchmarkScorer,
+    compute_inter_judge_agreement,
+    load_verdict_map,
+)
 from sipangpt_eval.core.jev_scorer import JevScorer
-from sipangpt_eval.extraction.hf_loader import load_or_generate_test_benchmark
+from sipangpt_eval.extraction.hf_loader import (
+    load_local_benchmark_cases,
+    load_or_generate_test_benchmark,
+)
 from sipangpt_eval.reporting.charts import generate_all_reports_and_charts
 from sipangpt_eval.reporting.excel_generator import (
     generate_comparative_excel,
@@ -31,6 +40,7 @@ from sipangpt_eval.schemas.evaluation import (
     BenchmarkSummaryMetrics,
     EvaluatedPair,
     JevSummaryMetrics,
+    ScoreCategory,
 )
 from sipangpt_eval.schemas.inference import InferenceOutput
 
@@ -163,6 +173,158 @@ def evaluate_jev() -> Tuple[List[EvaluatedPair], JevSummaryMetrics]:
     console.print(table)
     console.print(f"[bold green][OK] Matriz Excel Jev generada:[/bold green] {excel_path}")
     return pairs, j_metrics
+
+
+@app.command(name="evaluate-openai")
+def evaluate_openai(
+    source_dir: str = typer.Option(
+        "tanda_4",
+        help="Subdirectorio origen en data/results/ con los JSON de inferencia a recalificar (sin re-inferencia)",
+    ),
+    output_dir: str = typer.Option(
+        "tanda_5",
+        help="Subdirectorio destino para guardar resultados, gráficos y tablas de la recalificación",
+    ),
+) -> Tuple[List[EvaluatedPair], BenchmarkSummaryMetrics]:
+    """Recalifica salidas de inferencia existentes con juez independiente OpenAI/Azure (evaluación ciega sin re-inferencia)."""
+    src_res_dir: Path = settings.results_dir / source_dir if source_dir else settings.results_dir
+    sub_res_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
+    sub_res_dir.mkdir(parents=True, exist_ok=True)
+
+    console.print(
+        f"[bold blue]Cargando banco local y salidas persistidas desde '{src_res_dir}' (sin re-inferencia)...[/bold blue]"
+    )
+    cases: List[BenchmarkCase] = load_local_benchmark_cases()
+    outs_ft, outs_rag = BenchmarkRunner.load_saved_outputs(src_res_dir)
+
+    if sub_res_dir != src_res_dir:
+        for fname in [
+            "run_gemma4_finetuned.json",
+            "run_sipan_stair_rag.json",
+            "banco_pruebas_50.xlsx",
+        ]:
+            src_file: Path = src_res_dir / fname
+            if src_file.exists():
+                shutil.copy2(src_file, sub_res_dir / fname)
+
+    scorer = OpenAIBenchmarkScorer()
+    console.print(
+        f"[bold yellow]Iniciando recalificación ciega con Juez Independiente '{scorer.model_name}'...[/bold yellow]"
+    )
+    cache_path: Path = sub_res_dir / "judge_evaluations_cache.json"
+    pairs, metrics = scorer.evaluate_all(
+        cases,
+        outs_ft,
+        outs_rag,
+        cache_file_path=cache_path,
+    )
+
+    excel_path: Path = sub_res_dir / "matriz_comparativa_final.xlsx"
+    generate_comparative_excel(pairs, metrics, output_path=excel_path)
+
+    if sub_res_dir != settings.results_dir:
+        for fname in ["judge_evaluations_cache.json", "matriz_comparativa_final.xlsx"]:
+            target_copy: Path = sub_res_dir / fname
+            if target_copy.exists():
+                shutil.copy2(target_copy, settings.results_dir / fname)
+
+    sub_fig_dir: Path = settings.figures_dir / output_dir if output_dir else settings.figures_dir
+    sub_tab_dir: Path = settings.tables_dir / output_dir if output_dir else settings.tables_dir
+    sub_fig_dir.mkdir(parents=True, exist_ok=True)
+    sub_tab_dir.mkdir(parents=True, exist_ok=True)
+
+    acc_path: Path = sub_fig_dir / "curva_exactitud_comparada.png"
+    lat_path: Path = sub_fig_dir / "latencia_boxplots.png"
+    tab_path: Path = sub_tab_dir / "tabla_exactitud_50_preguntas.md"
+
+    generate_all_reports_and_charts(
+        metrics,
+        pairs,
+        accuracy_path=acc_path,
+        latency_path=lat_path,
+        table_path=tab_path,
+        judge_name=f"{scorer.model_name} (Azure OpenAI)",
+        judge_label=(
+            f"Juez LLM Independiente {scorer.model_name} "
+            "(Azure OpenAI; Zheng et al., 2023; Gu et al., 2026)"
+        ),
+        judge_short_name=(
+            f"Juez LLM Independiente {scorer.model_name} (Evaluación Ciega, Azure OpenAI)"
+        ),
+    )
+
+    c_ft: int = sum(1 for p in pairs if p.score_finetuned == ScoreCategory.CORRECTA)
+    p_ft: int = sum(1 for p in pairs if p.score_finetuned == ScoreCategory.PARCIAL)
+    i_ft: int = sum(1 for p in pairs if p.score_finetuned == ScoreCategory.INCORRECTA)
+    c_rag: int = sum(1 for p in pairs if p.score_rag == ScoreCategory.CORRECTA)
+    p_rag: int = sum(1 for p in pairs if p.score_rag == ScoreCategory.PARCIAL)
+    i_rag: int = sum(1 for p in pairs if p.score_rag == ScoreCategory.INCORRECTA)
+
+    table = Table(title=f"Resumen Recalificación Independiente ({scorer.model_name})")
+    table.add_column("Métrica", style="cyan", no_wrap=True)
+    table.add_column("Gemma-4 Fine-Tuned", style="magenta")
+    table.add_column("Sipán-STAIR (RAG)", style="green")
+
+    table.add_row("Total Preguntas Evaluadas", str(metrics.total_preguntas), str(metrics.total_preguntas))
+    table.add_row("Desglose C / P / I", f"{c_ft} / {p_ft} / {i_ft}", f"{c_rag} / {p_rag} / {i_rag}")
+    table.add_row(
+        "Exactitud Global (%)",
+        f"{metrics.exactitud_finetuned_pct:.2f}%",
+        f"{metrics.exactitud_rag_pct:.2f}%",
+    )
+    table.add_row(
+        "Alucinaciones Detectadas",
+        str(metrics.alucinaciones_finetuned_count),
+        str(metrics.alucinaciones_rag_count),
+    )
+    table.add_row(
+        "Latencia Media Heredada (ms)",
+        f"{metrics.latencia_media_finetuned_ms:.2f} ms",
+        f"{metrics.latencia_media_rag_ms:.2f} ms",
+    )
+
+    console.print(table)
+
+    ref_cache_path: Path = src_res_dir / "judge_evaluations_cache.json"
+    if ref_cache_path.exists():
+        ref_verdicts: Dict[str, ScoreCategory] = load_verdict_map(ref_cache_path)
+        new_verdicts: Dict[str, ScoreCategory] = load_verdict_map(cache_path)
+
+        ft_ref: Dict[str, ScoreCategory] = {
+            k: v for k, v in ref_verdicts.items() if k.endswith("_ft")
+        }
+        ft_new: Dict[str, ScoreCategory] = {
+            k: v for k, v in new_verdicts.items() if k.endswith("_ft")
+        }
+        rag_ref: Dict[str, ScoreCategory] = {
+            k: v for k, v in ref_verdicts.items() if k.endswith("_rag")
+        }
+        rag_new: Dict[str, ScoreCategory] = {
+            k: v for k, v in new_verdicts.items() if k.endswith("_rag")
+        }
+
+        m_ft, t_ft, pct_ft_agr, kap_ft = compute_inter_judge_agreement(ft_ref, ft_new)
+        m_rag, t_rag, pct_rag_agr, kap_rag = compute_inter_judge_agreement(rag_ref, rag_new)
+        m_all, t_all, pct_all_agr, kap_all = compute_inter_judge_agreement(ref_verdicts, new_verdicts)
+
+        agr_table = Table(
+            title=f"Concordancia Inter-Juez: {source_dir} (Gemini) vs {output_dir} ({scorer.model_name})"
+        )
+        agr_table.add_column("Subconjunto", style="cyan")
+        agr_table.add_column("Coincidencias", style="yellow")
+        agr_table.add_column("Concordancia (%)", style="green")
+        agr_table.add_column("Cohen's kappa", style="magenta")
+
+        agr_table.add_row("Gemma-4 Fine-Tuned", f"{m_ft}/{t_ft}", f"{pct_ft_agr:.2f}%", f"{kap_ft:.4f}")
+        agr_table.add_row("Sipán-STAIR (RAG)", f"{m_rag}/{t_rag}", f"{pct_rag_agr:.2f}%", f"{kap_rag:.4f}")
+        agr_table.add_row("Combinado (FT + RAG)", f"{m_all}/{t_all}", f"{pct_all_agr:.2f}%", f"{kap_all:.4f}")
+        console.print(agr_table)
+
+    console.print(f"[bold green][OK] Cache de juez guardado en:[/bold green] {cache_path}")
+    console.print(f"[bold green][OK] Matriz Excel generada:[/bold green] {excel_path}")
+    console.print(f"[bold green][OK] Gráficos 300 DPI en:[/bold green] {sub_fig_dir}")
+    console.print(f"[bold green][OK] Tabla Markdown en:[/bold green] {tab_path}")
+    return pairs, metrics
 
 
 @app.command()
