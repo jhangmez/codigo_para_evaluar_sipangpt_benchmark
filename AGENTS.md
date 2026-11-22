@@ -86,7 +86,13 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── tanda_5/                 # Quinta Tanda (gemini-4-hydrogen RAG + Juez ciego gpt-6.2-astra)
+│       ├── tanda_5/                 # Quinta Tanda (gemini-4-hydrogen RAG + Juez ciego gpt-6.2-astra)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       └── tanda_6/                 # Sexta Tanda (Iteración diagnóstica multiturno corregido + RAG topK=8)
 │           ├── run_gemma4_finetuned.json
 │           ├── run_sipan_stair_rag.json
 │           ├── judge_evaluations_cache.json
@@ -109,7 +115,10 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_4/                 # Figuras Cuarta Tanda (Histórico auditado, 5 módulos)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── tanda_5/                 # Figuras Quinta Tanda (gpt-6.2-astra, 5 módulos, coma española)
+│   │   ├── tanda_5/                 # Figuras Quinta Tanda (gpt-6.2-astra, 5 módulos, coma española)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   └── tanda_6/                 # Figuras Sexta Tanda (Iteración diagnóstica, 5 módulos, coma española)
 │   │       ├── curva_exactitud_comparada.png
 │   │       └── latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el informe de Tesis
@@ -121,27 +130,29 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_4/                 # Tabla de exactitud Cuarta Tanda
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── tanda_5/                 # Tabla de exactitud Quinta Tanda (gpt-6.2-astra)
+│       ├── tanda_5/                 # Tabla de exactitud Quinta Tanda (gpt-6.2-astra)
+│       │   └── tabla_exactitud_50_preguntas.md
+│       └── tanda_6/                 # Tabla de exactitud Sexta Tanda (Iteración diagnóstica)
 │           └── tabla_exactitud_50_preguntas.md
 │
 ├── src/
 │   └── sipangpt_eval/
 │       ├── config.py                # Pydantic Settings con lectura automática de .env
 │       ├── schemas/                 # Data contracts con tipado estricto (0 Any)
-│       │   ├── benchmark.py         # BenchmarkCase, ModuleCategory, TurnType
+│       │   ├── benchmark.py         # BenchmarkCase (helpers multiturno y format_for_judge), ModuleCategory, TurnType
 │       │   ├── inference.py         # InferenceOutput, DocumentCitation
 │       │   ├── evaluation.py        # ScoreCategory, JudgeEvaluationOutput, EvaluatedPair, BenchmarkSummaryMetrics
 │       │   └── jev.py               # JevChoiceResponse, JevScoreResponse, JevEvaluationOutput, JevSummaryMetrics
 │       ├── clients/                 # Conectores desacoplados para inferencia
 │       │   ├── base.py              # BaseLLMClient (clase abstracta con query())
-│       │   ├── local_gemma.py       # Conector HTTP/Ollama/LM Studio para Gemma-4 con System Prompt oficial
-│       │   └── sipan_rag.py         # Conector HTTP Next.js (/api/chat) con backoff 429/503, SSE errors y thinking_level
+│       │   ├── local_gemma.py       # Conector HTTP/Ollama (/api/generate, /api/chat) y OpenAI con historial multiturno
+│       │   └── sipan_rag.py         # Conector HTTP Next.js (/api/chat) con historial multiturno, backoff 429/503 y SSE errors
 │       ├── extraction/              # Carga y partición del conjunto de prueba
-│       │   └── hf_loader.py         # load_or_generate_test_benchmark() y load_local_benchmark_cases()
+│       │   └── hf_loader.py         # load_or_generate_test_benchmark(), load_local_benchmark_cases() y normalize_benchmark_case()
 │       ├── core/                    # Lógica de inferencia y evaluación
-│       │   ├── runner.py            # BenchmarkRunner con persistencia continua, pausa anti-429 y --only-rag
-│       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Google Gemini con rubric C/P/I
-│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (OpenAI / Azure OpenAI)
+│       │   ├── runner.py            # BenchmarkRunner con checkpointing, --only-rag y --refresh-multiturno
+│       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Google Gemini con rubric C/P/I y contexto multiturno
+│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (OpenAI / Azure OpenAI) multiturno
 │       │   └── jev_scorer.py        # JevScorer: Evaluador experimental TypeSafe AI Jev vía Vercel AI Gateway
 │       └── reporting/               # Exportadores y graficadores
 │           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl
@@ -188,15 +199,16 @@ El banco de pruebas oficial (`data/ground_truth/benchmark_test_50.jsonl`) contie
 | **Pagos y Cobranzas** | 12 | Pensiones, cuotas, fraccionamientos, canales de pago autorizados y conceptos de caja. |
 | **Biblioteca Virtual** | 8 | Catálogo en línea, repositorios institucionales, bases de datos científicas (Scopus, EBSCO). |
 | **Normativa y Trámites** | 6 | Grados y títulos, carné universitario Sunedu, reglamentos y mesa de partes virtual. |
-| **Total General** | **50** | **35 preguntas monoturno y 15 diálogos multiturno.** |
+| **Total General** | **50** | **34 preguntas monoturno y 16 diálogos multiturno (normalizados con `role="system"` y Ground Truth del turno operativo final).** |
 
 ### 5.1. Organización por Tandas de Evaluación
-El repositorio conserva los datos de cinco tandas experimentales completas:
+El repositorio conserva los datos de cinco tandas experimentales oficiales y una iteración diagnóstica:
 * **Primera Tanda (`tanda_1`)**: Evaluación fundacional inicial. Incluyó tanto el Juez Principal Gemini LLM como el evaluador experimental TypeSafe AI Jev. Ejecutada en condiciones de latencia de red variable (~91.76 s media en RAG).
 * **Segunda Tanda (`tanda_2`)**: Evaluación con red de alta velocidad y memoria precargada (*pre-warming*). Evaluó las 50 preguntas completas con el Juez LLM Gemini 3.5 Flash sin Jev (por indisponibilidad de API externa), demostrando una latencia real de ~7.47 s en Sipán-STAIR RAG y ratificando la ventaja fáctica (+39.00% exactitud respecto a Gemma-4).
 * **Tercera Tanda (`tanda_3`)**: Evaluación avanzada integrando **`gemini-3.8-flash`** tanto en la inferencia del asistente RAG SipánGPT (con razonamiento medium y recuperación vectorial) como en el Juez LLM Reference-Guided (NeurIPS 2023), alcanzando una latencia media de ~8.43 s en RAG frente a ~11.47 s en Gemma-4 (+7.00% exactitud fáctica bajo el estándar más estricto del evaluador).
 * **Cuarta Tanda (`tanda_4` — Histórico Auditado)**: Evaluación con modelo Fine-Tuned remoto en `https://ai-desa.sipangpt.com/api/generate` (50/50 reales, **5.00%**) y asistente RAG (`gemini-3.8-flash`), evaluado con `gemini-3.8-flash` (**99.00%**). La auditoría posterior reveló que solo 5/50 respuestas RAG fueron reales y 45/50 activaron el fallback del cliente por errores `503`/timeouts, motivo por el cual se desactivó el fallback silencioso y se ejecutó `tanda_5`.
 * **Quinta Tanda (`tanda_5` — Vigente Oficial)**: Inferencia completa **50/50 real sin truncamiento** en Sipán-STAIR RAG usando **`gemini-4-hydrogen`** (`thinking_level='low'`, media `12.09 s`, `2,068.5` chars, `4` citas/caso, `0` fallbacks) frente a las **50/50 respuestas reales** de Gemma-4 Fine-Tuned (`ai-desa.sipangpt.com`, media `13.64 s`), evaluada ciegamente por el juez independiente **`gpt-6.2-astra`** (Azure OpenAI). Resultados: Sipán-STAIR RAG alcanzó **38.00%** de exactitud global (5 C, 28 P, 17 I; apenas 8/50 alucinaciones explícitas = `16.0%`) frente al **2.00%** de Gemma-4 Fine-Tuned (1 C, 0 P, 49 I; 46/50 alucinaciones explícitas = `92.0%`), logrando RAG **+36.00%** de ventaja fáctica (**19×**) y **11.4% menor latencia**, con `94.00%` de concordancia inter-juez en FT respecto a `tanda_4` ($\kappa = 0.3878$).
+* **Sexta Tanda (`tanda_6` — Iteración Diagnóstica Multiturno + `topK=8`)**: Primera corrida tras corregir la extracción multiturno en el benchmark (Punto 1: `role="system"`, envío del historial previo `messages` a ambos modelos y evaluación contra el Ground Truth operativo final en `gpt-6.2-astra`), combinada en Sipán-STAIR RAG con `DEFAULT_RAG_TOP_K = 8`, filtro de boilerplate y Directriz 6 literal. Obtuvo `50/50` salidas reales: RAG **45.00%** (`11 C, 23 P, 16 I`; multiturno `62.50%`, monoturno `36.76%`, `8` citas/caso, media `11.88 s`) frente a Gemma-4 FT **2.00%** (`0 C, 2 P, 48 I`, media `11.28 s`). Permitió aislar los cuellos de botella restantes en `sipangpt` (tarifarios no indexados, pre-filtrado por palabras clave antes de similitud coseno y fragmentación de manuales sin expansión de chunks vecinos).
 
 > [!IMPORTANT]
 > Todos los gráficos comparativos (`curva_exactitud_comparada.png`, `latencia_boxplots.png`, `jev_exactitud_comparada.png`, `jev_calidad_tecnica.png`) DEBEN mostrar sin excepción los **5 módulos académicos**.
@@ -246,10 +258,10 @@ source .venv/bin/activate
 # 1. Extraer el banco de 50 preguntas oficial
 python main.py extract
 
-# 2. Ejecutar inferencia en ambos modelos (aprovecha checkpoints en disco)
-python main.py run
+# 2. Ejecutar inferencia en ambos modelos (aprovecha checkpoints en disco y soporta --output-dir / --refresh-multiturno)
+python main.py run --output-dir tanda_6 --delay 2.5
 
-# 2b. Ejecutar inferencia únicamente en RAG (con prueba rápida --limit 3 --no-save)
+# 2b. Ejecutar inferencia únicamente en RAG (con prueba rápida --limit 3 --no-save o --refresh-multiturno)
 python main.py run --only-rag --fresh-rag --delay 2.5
 
 # 3. Evaluar con Gemini (Juez LLM)
@@ -282,7 +294,7 @@ mypy src/
 
 # 2. Suite de pruebas unitarias e integración
 pytest -v
-# Salida requerida: "8 passed in ..."
+# Salida requerida: "10 passed in ..."
 ```
 
 > [!CAUTION]
