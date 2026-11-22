@@ -94,6 +94,53 @@ def _get_official_50_cases() -> List[BenchmarkCase]:
     return cases
 
 
+def _normalize_sharegpt_role(raw_from: str) -> str:
+    """Normaliza etiquetas ShareGPT ('system', 'human'/'user', 'gpt'/'assistant')."""
+    role_lower: str = raw_from.strip().lower()
+    if role_lower == "system":
+        return "system"
+    if role_lower in ("human", "user"):
+        return "human"
+    return "gpt"
+
+
+def normalize_benchmark_case(case: BenchmarkCase) -> BenchmarkCase:
+    """Normaliza roles de sistema/diálogo y garantiza que multiturno evalúe el último turno operativo."""
+    normalized_conv: Optional[List[ConversationMessage]] = None
+    if case.conversacion_completa is not None:
+        normalized_conv = []
+        seen_human: bool = False
+        for msg in case.conversacion_completa:
+            role_lower: str = msg.role.strip().lower()
+            if role_lower == "system":
+                normalized_conv.append(ConversationMessage(role="system", content=msg.content))
+            elif role_lower in ("human", "user"):
+                seen_human = True
+                normalized_conv.append(ConversationMessage(role="human", content=msg.content))
+            elif not seen_human:
+                # Re-etiqueta system prompts heredados guardados con role='gpt' antes del primer usuario
+                normalized_conv.append(ConversationMessage(role="system", content=msg.content))
+            else:
+                normalized_conv.append(ConversationMessage(role="gpt", content=msg.content))
+
+    temp_case: BenchmarkCase = case.model_copy(update={"conversacion_completa": normalized_conv})
+    dialogue_turns: List[ConversationMessage] = temp_case.get_dialogue_turns()
+    human_turns: List[str] = [m.content for m in dialogue_turns if m.role == "human"]
+    gpt_turns: List[str] = [m.content for m in dialogue_turns if m.role == "gpt"]
+
+    tipo_norm: TurnType = TurnType.MULTITURNO if len(human_turns) > 1 else TurnType.MONOTURNO
+    pregunta_norm: str = " -> ".join(human_turns) if human_turns else case.pregunta_usuario
+    respuesta_norm: str = gpt_turns[-1] if gpt_turns else case.respuesta_esperada
+
+    return temp_case.model_copy(
+        update={
+            "tipo": tipo_norm,
+            "pregunta_usuario": pregunta_norm,
+            "respuesta_esperada": respuesta_norm,
+        }
+    )
+
+
 def load_local_benchmark_cases(jsonl_path: Path | None = None) -> List[BenchmarkCase]:
     """Carga los casos de prueba directamente desde el archivo JSONL local sin invocar HuggingFace ni sobreescribir Excel."""
     target_path: Path = jsonl_path or (settings.ground_truth_dir / "benchmark_test_50.jsonl")
@@ -108,6 +155,25 @@ def load_local_benchmark_cases(jsonl_path: Path | None = None) -> List[Benchmark
                 continue
             cases.append(BenchmarkCase.model_validate_json(stripped))
     return cases
+
+
+def normalize_local_benchmark_jsonl(
+    jsonl_path: Path | None = None,
+    export_excel_path: Path | None = None,
+) -> List[BenchmarkCase]:
+    """Normaliza de forma idempotente el JSONL local (roles system y Ground Truth final en multiturno)."""
+    target_path: Path = jsonl_path or (settings.ground_truth_dir / "benchmark_test_50.jsonl")
+    raw_cases: List[BenchmarkCase] = load_local_benchmark_cases(target_path)
+    normalized_cases: List[BenchmarkCase] = [normalize_benchmark_case(c) for c in raw_cases]
+
+    with open(target_path, "w", encoding="utf-8") as f:
+        for c in normalized_cases:
+            f.write(c.model_dump_json() + "\n")
+
+    if export_excel_path is not None:
+        export_to_excel(normalized_cases, export_excel_path)
+
+    return normalized_cases
 
 
 def load_or_generate_test_benchmark(dataset_name: str = settings.hf_dataset_name) -> List[BenchmarkCase]:
@@ -132,9 +198,22 @@ def load_or_generate_test_benchmark(dataset_name: str = settings.hf_dataset_name
             if not convs:
                 continue
 
-            preg_user: str = next((c.get("value", "") for c in convs if c.get("from") == "human"), "")
-            resp_gpt: str = next((c.get("value", "") for c in convs if c.get("from") == "gpt"), "")
-            tipo: TurnType = TurnType.MULTITURNO if len(convs) > 3 else TurnType.MONOTURNO
+            messages: List[ConversationMessage] = [
+                ConversationMessage(
+                    role=_normalize_sharegpt_role(str(c.get("from", ""))),
+                    content=str(c.get("value", "")),
+                )
+                for c in convs
+            ]
+            dialogue_turns: List[ConversationMessage] = [
+                m for m in messages if m.role != "system"
+            ]
+            human_turns: List[str] = [m.content for m in dialogue_turns if m.role == "human"]
+            gpt_turns: List[str] = [m.content for m in dialogue_turns if m.role == "gpt"]
+
+            preg_user: str = " -> ".join(human_turns)
+            resp_gpt: str = gpt_turns[-1] if gpt_turns else ""
+            tipo: TurnType = TurnType.MULTITURNO if len(human_turns) > 1 else TurnType.MONOTURNO
             mod_str: str = str(item.get("module") or item.get("modulo") or ModuleCategory.MATRICULA.value)
 
             modulo_enum: ModuleCategory
@@ -154,26 +233,17 @@ def load_or_generate_test_benchmark(dataset_name: str = settings.hf_dataset_name
                 else:
                     modulo_enum = ModuleCategory.MATRICULA
 
-            messages: List[ConversationMessage] = [
-                ConversationMessage(
-                    role="human" if c.get("from") == "human" else "gpt",
-                    content=str(c.get("value", ""))
-                )
-                for c in convs
-            ]
-
-            cases.append(
-                BenchmarkCase(
-                    id=idx,
-                    modulo=modulo_enum,
-                    tipo=tipo,
-                    pregunta_usuario=preg_user,
-                    respuesta_esperada=resp_gpt,
-                    documento_origen=str(item.get("documento_origen", "Reglamento USS")),
-                    seccion_o_articulo=str(item.get("seccion_o_articulo", "Artículo General")),
-                    conversacion_completa=messages,
-                )
+            raw_case = BenchmarkCase(
+                id=idx,
+                modulo=modulo_enum,
+                tipo=tipo,
+                pregunta_usuario=preg_user,
+                respuesta_esperada=resp_gpt,
+                documento_origen=str(item.get("documento_origen", "Reglamento USS")),
+                seccion_o_articulo=str(item.get("seccion_o_articulo", "Artículo General")),
+                conversacion_completa=messages,
             )
+            cases.append(normalize_benchmark_case(raw_case))
             idx += 1
             if idx > 50:
                 break

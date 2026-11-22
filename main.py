@@ -77,6 +77,10 @@ def run(
         bool,
         typer.Option(help="Ignora caché previo de RAG para forzar nuevas consultas"),
     ] = False,
+    refresh_multiturno: Annotated[
+        bool,
+        typer.Option(help="Re-ejecuta únicamente los casos multiturno preservando el caché monoturno"),
+    ] = False,
     delay: Annotated[
         float,
         typer.Option(help="Pausa en segundos entre consultas reales para evitar 429"),
@@ -85,6 +89,10 @@ def run(
         bool,
         typer.Option(help="Ejecuta prueba sin sobreescribir los JSON de data/results"),
     ] = False,
+    output_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio destino en data/results/ (ej. 'tanda_6' o '' para raíz)"),
+    ] = "",
 ) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
     """Ejecuta inferencia en Gemma-4 Fine-Tuned y/o Sipán-STAIR RAG."""
     local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
@@ -106,10 +114,12 @@ def run(
         cookie=settings.sipan_rag_cookie,
     )
 
+    target_results_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
+
     runner = BenchmarkRunner(
         gemma_client=gemma_client,
         rag_client=rag_client,
-        results_dir=settings.results_dir,
+        results_dir=target_results_dir,
         inter_case_delay_s=delay,
     )
 
@@ -122,19 +132,25 @@ def run(
         cases,
         resume=not fresh_rag,
         only_rag=only_rag,
+        refresh_multiturno=refresh_multiturno,
         save_checkpoints=save_checkpoints,
     )
     console.print("[bold green][OK] Inferencia completada con éxito.[/bold green]")
     if save_checkpoints:
-        console.print(f"-> Outputs Gemma-4: {settings.results_dir / 'run_gemma4_finetuned.json'}")
-        console.print(f"-> Outputs RAG: {settings.results_dir / 'run_sipan_stair_rag.json'}")
+        console.print(f"-> Outputs Gemma-4: {target_results_dir / 'run_gemma4_finetuned.json'}")
+        console.print(f"-> Outputs RAG: {target_results_dir / 'run_sipan_stair_rag.json'}")
     return outs_ft, outs_rag
 
 
 @app.command()
 def evaluate() -> Tuple[List[EvaluatedPair], BenchmarkSummaryMetrics]:
     """Evalúa los resultados de inferencia, califica (C/P/I) y genera la matriz Excel."""
-    cases: List[BenchmarkCase] = load_or_generate_test_benchmark()
+    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
+    cases: List[BenchmarkCase] = (
+        load_local_benchmark_cases(local_jsonl)
+        if local_jsonl.exists()
+        else load_or_generate_test_benchmark()
+    )
 
     gemma_client = LocalGemmaClient(
         api_url=settings.gemma_api_url, model_name=settings.gemma_model_name
@@ -176,7 +192,12 @@ def evaluate() -> Tuple[List[EvaluatedPair], BenchmarkSummaryMetrics]:
 @app.command(name="evaluate-jev")
 def evaluate_jev() -> Tuple[List[EvaluatedPair], JevSummaryMetrics]:
     """Evalúa los resultados de inferencia utilizando TypeSafe AI Jev (System One) vía Vercel AI Gateway."""
-    cases: List[BenchmarkCase] = load_or_generate_test_benchmark()
+    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
+    cases: List[BenchmarkCase] = (
+        load_local_benchmark_cases(local_jsonl)
+        if local_jsonl.exists()
+        else load_or_generate_test_benchmark()
+    )
 
     gemma_client = LocalGemmaClient(
         api_url=settings.gemma_api_url, model_name=settings.gemma_model_name

@@ -224,13 +224,14 @@ class JevScorer:
         for idx, (case, out_ft, out_rag) in enumerate(zip(cases, gemma_outputs, rag_outputs), 1):
             key_ft: str = f"case_{case.id}_ft"
             key_rag: str = f"case_{case.id}_rag"
+            judge_question: str = case.format_for_judge()
 
             # Evaluar Gemma-4 Fine-Tuned
             if key_ft in cached_evals:
                 jev_ft = JevEvaluationOutput.model_validate(cached_evals[key_ft])
             else:
                 jev_ft = self.evaluate_with_jev(
-                    pregunta=case.pregunta_usuario,
+                    pregunta=judge_question,
                     respuesta_referencia=case.respuesta_esperada,
                     respuesta_candidata=out_ft.respuesta_generada,
                     is_rag=False,
@@ -245,7 +246,7 @@ class JevScorer:
                 jev_rag = JevEvaluationOutput.model_validate(cached_evals[key_rag])
             else:
                 jev_rag = self.evaluate_with_jev(
-                    pregunta=case.pregunta_usuario,
+                    pregunta=judge_question,
                     respuesta_referencia=case.respuesta_esperada,
                     respuesta_candidata=out_rag.respuesta_generada,
                     is_rag=True,

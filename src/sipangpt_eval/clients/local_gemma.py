@@ -4,7 +4,7 @@ import httpx
 
 from sipangpt_eval.clients.base import BaseLLMClient
 from sipangpt_eval.config import settings
-from sipangpt_eval.schemas.benchmark import BenchmarkCase
+from sipangpt_eval.schemas.benchmark import BenchmarkCase, ConversationMessage
 from sipangpt_eval.schemas.inference import InferenceOutput
 
 
@@ -21,31 +21,66 @@ class LocalGemmaClient(BaseLLMClient):
         self.model_name: str = model_name
         self.system_prompt: str = system_prompt
 
+    def _build_payload(
+        self,
+        case: BenchmarkCase,
+        is_openai_format: bool,
+        is_ollama_chat: bool,
+    ) -> Dict[str, Union[str, float, bool, List[Dict[str, str]]]]:
+        """Construye el payload monoturno o multiturno según el tipo de endpoint de Gemma-4."""
+        inference_turns: List[ConversationMessage] = case.get_inference_messages()
+
+        if is_openai_format or is_ollama_chat:
+            api_messages: List[Dict[str, str]] = [
+                {"role": "system", "content": self.system_prompt}
+            ]
+            for msg in inference_turns:
+                api_role: str = "user" if msg.role == "human" else "assistant"
+                api_messages.append({"role": api_role, "content": msg.content})
+
+            if is_openai_format:
+                return {
+                    "model": self.model_name,
+                    "messages": api_messages,
+                    "temperature": 0.3,
+                }
+            return {
+                "model": self.model_name,
+                "messages": api_messages,
+                "stream": False,
+            }
+
+        if len(inference_turns) <= 1:
+            prompt_text: str = case.get_final_user_message()
+        else:
+            transcript_parts: List[str] = []
+            for msg in inference_turns:
+                speaker: str = "Usuario" if msg.role == "human" else "Asistente"
+                transcript_parts.append(f"{speaker}: {msg.content}")
+            prompt_text = "\n\n".join(transcript_parts) + "\n\nAsistente:"
+
+        return {
+            "model": self.model_name,
+            "system": self.system_prompt,
+            "prompt": prompt_text,
+            "stream": False,
+        }
+
     def query(self, case: BenchmarkCase) -> InferenceOutput:
         start_time: float = time.perf_counter()
 
-        # Determinar si es un endpoint OpenAI-compatible (ej. LM Studio /v1/chat/completions) o Ollama (/api/generate)
+        # Determinar si es un endpoint OpenAI-compatible (/v1/chat/completions), Ollama Chat (/api/chat) o Ollama Generate (/api/generate)
         is_openai_format: bool = "v1/chat/completions" in self.api_url
+        is_ollama_chat: bool = self.api_url.rstrip("/").endswith("/api/chat")
         target_url: str = self.api_url
-        if not is_openai_format and not target_url.endswith("/api/generate"):
+        if not is_openai_format and not is_ollama_chat and not target_url.endswith("/api/generate"):
             target_url = f"{target_url.rstrip('/')}/api/generate"
 
-        if is_openai_format:
-            payload: Dict[str, Union[str, float, List[Dict[str, str]]]] = {
-                "model": self.model_name,
-                "messages": [
-                    {"role": "system", "content": self.system_prompt},
-                    {"role": "user", "content": case.pregunta_usuario},
-                ],
-                "temperature": 0.3,
-            }
-        else:
-            payload = {
-                "model": self.model_name,
-                "system": self.system_prompt,
-                "prompt": case.pregunta_usuario,
-                "stream": False,
-            }
+        payload = self._build_payload(
+            case=case,
+            is_openai_format=is_openai_format,
+            is_ollama_chat=is_ollama_chat,
+        )
 
         # Intentar hasta 3 veces con timeout de 180s para Gemma-4 local si hay URL configurada
         last_exception: Exception | None = None
@@ -70,6 +105,10 @@ class LocalGemmaClient(BaseLLMClient):
                                         msg = first_choice.get("message", {})
                                         if isinstance(msg, dict):
                                             respuesta = str(msg.get("content", ""))
+                            elif is_ollama_chat:
+                                msg_obj = data.get("message", {})
+                                if isinstance(msg_obj, dict):
+                                    respuesta = str(msg_obj.get("content", ""))
                             else:
                                 respuesta = str(data.get("response", ""))
 

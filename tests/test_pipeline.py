@@ -365,3 +365,154 @@ def test_rag_backoff_and_runner_pacing(tmp_path: Path) -> None:
         sse_out = rag_client.query(cases[0])
     assert sse_out.respuesta_generada == "Recuperado tras error SSE"
     assert sse_sleeps == [10.0]
+
+
+def test_multiturno_normalization_clients_and_judge(tmp_path: Path) -> None:
+    from dataclasses import dataclass
+    from typing import Dict, List
+    from sipangpt_eval.extraction.hf_loader import normalize_benchmark_case
+    from sipangpt_eval.schemas.benchmark import (
+        BenchmarkCase,
+        ConversationMessage,
+        ModuleCategory,
+        TurnType,
+    )
+
+    # 1. Normalización idempotente y verificación de los 50 casos oficiales locales
+    cases = load_local_benchmark_cases()
+    mono_cases = [c for c in cases if c.tipo == TurnType.MONOTURNO]
+    multi_cases = [c for c in cases if c.tipo == TurnType.MULTITURNO]
+    assert len(mono_cases) == 34
+    assert len(multi_cases) == 16
+    for mc in multi_cases:
+        turns = mc.get_dialogue_turns()
+        assert len(turns) == 4
+        assert mc.respuesta_esperada == turns[-1].content
+        assert len(mc.get_inference_messages()) == 3
+        assert mc.conversacion_completa is not None
+        assert mc.conversacion_completa[0].role == "system"
+
+    legacy_case = BenchmarkCase(
+        id=6,
+        modulo=ModuleCategory.CAMPUS_VIRTUAL,
+        tipo=TurnType.MULTITURNO,
+        pregunta_usuario="Pregunta inicial",
+        respuesta_esperada="Pregunta aclaratoria inicial",
+        conversacion_completa=[
+            ConversationMessage(role="gpt", content="Eres SipánGPT."),
+            ConversationMessage(role="human", content="Pregunta inicial"),
+            ConversationMessage(role="gpt", content="Pregunta aclaratoria inicial"),
+            ConversationMessage(role="human", content="Respuesta del estudiante"),
+            ConversationMessage(role="gpt", content="Solución operativa final."),
+        ],
+    )
+    norm_once = normalize_benchmark_case(legacy_case)
+    norm_twice = normalize_benchmark_case(norm_once)
+    assert norm_once == norm_twice
+    assert norm_once.conversacion_completa is not None
+    assert norm_once.conversacion_completa[0].role == "system"
+    assert norm_once.pregunta_usuario == "Pregunta inicial -> Respuesta del estudiante"
+    assert norm_once.respuesta_esperada == "Solución operativa final."
+
+    # 2. Payloads en SipanRAGClient (monoturno vs multiturno Vercel AI SDK)
+    rag_client = SipanRAGClient(api_url="")
+    mono_payload = rag_client._build_payload(mono_cases[0])
+    mono_sdk_msgs = mono_payload["messages"]
+    assert isinstance(mono_sdk_msgs, list)
+    assert len(mono_sdk_msgs) == 1
+    assert mono_payload["message"] == mono_cases[0].get_final_user_message()
+
+    multi_payload = rag_client._build_payload(norm_once)
+    multi_sdk_msgs = multi_payload["messages"]
+    assert isinstance(multi_sdk_msgs, list)
+    assert len(multi_sdk_msgs) == 3
+    assert [m["role"] for m in multi_sdk_msgs] == ["user", "assistant", "user"]
+    assert multi_payload["message"] == "Respuesta del estudiante"
+
+    # 3. Payloads en LocalGemmaClient (OpenAI /v1/chat/completions, Ollama /api/chat y /api/generate)
+    gemma_client = LocalGemmaClient(api_url="")
+    openai_payload = gemma_client._build_payload(
+        norm_once, is_openai_format=True, is_ollama_chat=False
+    )
+    openai_msgs = openai_payload["messages"]
+    assert isinstance(openai_msgs, list)
+    assert [m["role"] for m in openai_msgs] == ["system", "user", "assistant", "user"]
+
+    ollama_chat_payload = gemma_client._build_payload(
+        norm_once, is_openai_format=False, is_ollama_chat=True
+    )
+    assert isinstance(ollama_chat_payload["messages"], list)
+    assert len(ollama_chat_payload["messages"]) == 4
+
+    ollama_gen_payload = gemma_client._build_payload(
+        norm_once, is_openai_format=False, is_ollama_chat=False
+    )
+    gen_prompt = str(ollama_gen_payload["prompt"])
+    assert "Usuario: Pregunta inicial" in gen_prompt
+    assert "Asistente: Pregunta aclaratoria inicial" in gen_prompt
+    assert "Usuario: Respuesta del estudiante" in gen_prompt
+
+    # 4. Juez ciego OpenAIBenchmarkScorer recibe historial previo + consulta final sin filtrar nombre de modelo
+    @dataclass
+    class DummyResp:
+        output_text: str
+        status: str = "completed"
+
+    captured_prompts: List[str] = []
+    valid_judge_json = JudgeEvaluationOutput(
+        analisis_comparativo="Evalúa turno final con contexto previo.",
+        omisiones_o_errores="Ninguna.",
+        alucinacion_detectada=False,
+        veredicto=ScoreCategory.CORRECTA,
+    ).model_dump_json()
+
+    def fake_create(**kwargs: object) -> DummyResp:
+        captured_prompts.append(str(kwargs.get("input", "")))
+        return DummyResp(output_text=valid_judge_json)
+
+    scorer = OpenAIBenchmarkScorer(
+        api_key="test-key",
+        base_url="https://example.invalid/openai/v1",
+        model_name="gpt-6.2-astra",
+    )
+    assert scorer._client is not None
+    runner = BenchmarkRunner(
+        gemma_client,
+        rag_client,
+        results_dir=tmp_path / "judge_ctx",
+        inter_case_delay_s=0.0,
+    )
+    mixed_cases = [mono_cases[0], multi_cases[0]]
+    outs_ft, outs_rag = runner.run_benchmark(mixed_cases, resume=False)
+    with patch.object(scorer._client.responses, "create", side_effect=fake_create):
+        scorer.evaluate_all(
+            mixed_cases,
+            outs_ft,
+            outs_rag,
+            cache_file_path=tmp_path / "judge_ctx" / "cache.json",
+            sleep_seconds=0.0,
+        )
+    assert len(captured_prompts) == 4
+    # Monoturno no agrega bloque de historial; multiturno sí agrega historial y consulta final
+    assert "[Historial de Conversación Previo]" not in captured_prompts[0]
+    assert "[Historial de Conversación Previo]" in captured_prompts[2]
+    assert "[Consulta Final del Usuario a Responder]" in captured_prompts[2]
+    for p in captured_prompts:
+        assert "Sipán-STAIR RAG" not in p
+        assert "Gemma-4 Fine-Tuned" not in p
+
+    # 5. Runner refresh_multiturno=True preserva monoturno y re-ejecuta únicamente multiturno
+    with (
+        patch.object(gemma_client, "query", wraps=gemma_client.query) as spy_ft,
+        patch.object(rag_client, "query", wraps=rag_client.query) as spy_rag,
+    ):
+        runner.run_benchmark(
+            mixed_cases,
+            resume=True,
+            only_rag=True,
+            refresh_multiturno=True,
+        )
+    assert spy_ft.call_count == 0
+    assert spy_rag.call_count == 1
+    called_case_obj = spy_rag.call_args.args[0]
+    assert called_case_obj.id == multi_cases[0].id

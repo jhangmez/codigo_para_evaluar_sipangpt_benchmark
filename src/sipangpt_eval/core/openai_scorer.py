@@ -38,6 +38,7 @@ Directivas Obligatorias de Mitigación de Sesgos (Gu et al., 2026):
 - Evaluación Ciega (Compassion-Fade Bias): No conoces qué arquitectura o familia de modelo generó la respuesta evaluada ni debes intentar inferirlo; juzga únicamente el contenido frente al Ground Truth.
 - Neutralidad de Longitud y Estilo (Length & Style Bias): No favorezcas respuestas más largas, elegantes, extensas o con formato llamativo (viñetas, negritas o emojis) sobre respuestas concisas pero fácticamente completas, ni penalices la concisión cuando cubre todos los datos esenciales.
 - Rigor Fáctico sobre Autoridad Aparente (Concreteness / Citation Bias): Las citas normativas, enlaces o terminología técnica nunca compensan omisiones de pasos clave ni errores fácticos. Evalúa exclusivamente la exactitud y completitud procedimental verificable.
+- Contexto Multiturno: Cuando [Pregunta del Usuario] incluya [Historial de Conversación Previo] y [Consulta Final del Usuario a Responder], evalúa la respuesta generada considerando todo el historial previo frente al Ground Truth correspondiente a esa consulta final.
 """
 
 JUDGE_JSON_SCHEMA: Dict[str, object] = {
@@ -294,12 +295,13 @@ class OpenAIBenchmarkScorer:
         for idx, (case, out_ft, out_rag) in enumerate(zip(cases, gemma_outputs, rag_outputs), 1):
             key_ft: str = f"case_{case.id}_ft"
             key_rag: str = f"case_{case.id}_rag"
+            judge_question: str = case.format_for_judge()
 
             if key_ft in cached_evals:
                 judge_ft = JudgeEvaluationOutput.model_validate(cached_evals[key_ft])
             else:
                 judge_ft = self.evaluate_with_llm_judge(
-                    pregunta=case.pregunta_usuario,
+                    pregunta=judge_question,
                     respuesta_referencia=case.respuesta_esperada,
                     respuesta_candidata=out_ft.respuesta_generada,
                 )
@@ -312,7 +314,7 @@ class OpenAIBenchmarkScorer:
                 judge_rag = JudgeEvaluationOutput.model_validate(cached_evals[key_rag])
             else:
                 judge_rag = self.evaluate_with_llm_judge(
-                    pregunta=case.pregunta_usuario,
+                    pregunta=judge_question,
                     respuesta_referencia=case.respuesta_esperada,
                     respuesta_candidata=out_rag.respuesta_generada,
                 )

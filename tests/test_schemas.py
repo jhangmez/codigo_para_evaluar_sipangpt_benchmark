@@ -66,3 +66,80 @@ def test_evaluation_schemas() -> None:
     )
     assert metrics.total_preguntas == 50
     assert metrics.exactitud_rag_pct > metrics.exactitud_finetuned_pct
+
+
+def test_benchmark_case_multiturno_helpers() -> None:
+    # 1. Monoturno normalizado con role='system'
+    mono = BenchmarkCase(
+        id=1,
+        modulo=ModuleCategory.PAGOS,
+        tipo=TurnType.MONOTURNO,
+        pregunta_usuario="¿Cómo pago con Yape?",
+        respuesta_esperada="Ingrese a la pasarela y elija Pago con Yape.",
+        conversacion_completa=[
+            ConversationMessage(role="system", content="Eres SipánGPT."),
+            ConversationMessage(role="human", content="¿Cómo pago con Yape?"),
+            ConversationMessage(role="gpt", content="Ingrese a la pasarela y elija Pago con Yape."),
+        ],
+    )
+    assert len(mono.get_dialogue_turns()) == 2
+    assert len(mono.get_inference_messages()) == 1
+    assert mono.get_final_user_message() == "¿Cómo pago con Yape?"
+    assert mono.format_for_judge() == "¿Cómo pago con Yape?"
+
+    # 2. Multiturno normalizado con historial real (system + H1 + G1 + H2 + G2)
+    multi = BenchmarkCase(
+        id=6,
+        modulo=ModuleCategory.CAMPUS_VIRTUAL,
+        tipo=TurnType.MULTITURNO,
+        pregunta_usuario="¿Cómo configuro la tarea? -> Ya estoy en Calificación, ¿qué valores pongo?",
+        respuesta_esperada="Tipo: Puntuación, Máxima: 20, Método: Rúbrica.",
+        conversacion_completa=[
+            ConversationMessage(role="system", content="Eres SipánGPT."),
+            ConversationMessage(role="human", content="¿Cómo configuro la tarea?"),
+            ConversationMessage(role="gpt", content="¿Ya visualizas Calificación?"),
+            ConversationMessage(role="human", content="Ya estoy en Calificación, ¿qué valores pongo?"),
+            ConversationMessage(role="gpt", content="Tipo: Puntuación, Máxima: 20, Método: Rúbrica."),
+        ],
+    )
+    multi_inf = multi.get_inference_messages()
+    assert [m.role for m in multi_inf] == ["human", "gpt", "human"]
+    assert multi.get_final_user_message() == "Ya estoy en Calificación, ¿qué valores pongo?"
+    formatted = multi.format_for_judge()
+    assert "[Historial de Conversación Previo]" in formatted
+    assert "Usuario: ¿Cómo configuro la tarea?" in formatted
+    assert "Asistente: ¿Ya visualizas Calificación?" in formatted
+    assert "[Consulta Final del Usuario a Responder]" in formatted
+    assert "Ya estoy en Calificación, ¿qué valores pongo?" in formatted
+
+    # 3. Formato legado con system prompt guardado como role='gpt'
+    legacy_multi = BenchmarkCase(
+        id=8,
+        modulo=ModuleCategory.MATRICULA,
+        tipo=TurnType.MULTITURNO,
+        pregunta_usuario="Necesito ayuda con mi matrícula",
+        respuesta_esperada="¿Ya viste la advertencia?",
+        conversacion_completa=[
+            ConversationMessage(role="gpt", content="Eres SipánGPT."),
+            ConversationMessage(role="human", content="Necesito ayuda con mi matrícula"),
+            ConversationMessage(role="gpt", content="¿Ya viste la advertencia?"),
+            ConversationMessage(role="human", content="Sí, ya hice clic en aceptar."),
+            ConversationMessage(role="gpt", content="Ahora haga clic en Registrar Curso Integrado."),
+        ],
+    )
+    assert [m.role for m in legacy_multi.get_dialogue_turns()] == ["human", "gpt", "human", "gpt"]
+    assert [m.role for m in legacy_multi.get_inference_messages()] == ["human", "gpt", "human"]
+    assert legacy_multi.get_final_user_message() == "Sí, ya hice clic en aceptar."
+
+    # 4. Sin conversacion_completa (respaldo seguro)
+    no_conv = BenchmarkCase(
+        id=99,
+        modulo=ModuleCategory.BIBLIOTECA,
+        tipo=TurnType.MONOTURNO,
+        pregunta_usuario="¿Cómo accedo a Scopus?",
+        respuesta_esperada="Desde el Catálogo en Línea.",
+        conversacion_completa=None,
+    )
+    assert [m.role for m in no_conv.get_inference_messages()] == ["human"]
+    assert no_conv.get_final_user_message() == "¿Cómo accedo a Scopus?"
+    assert no_conv.format_for_judge() == "¿Cómo accedo a Scopus?"

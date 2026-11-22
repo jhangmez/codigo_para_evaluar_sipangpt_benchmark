@@ -6,7 +6,7 @@ from rich.console import Console
 
 from sipangpt_eval.clients.base import BaseLLMClient
 from sipangpt_eval.config import settings
-from sipangpt_eval.schemas.benchmark import BenchmarkCase
+from sipangpt_eval.schemas.benchmark import BenchmarkCase, TurnType
 from sipangpt_eval.schemas.inference import InferenceOutput
 
 console = Console()
@@ -76,6 +76,7 @@ class BenchmarkRunner:
         cases: Sequence[BenchmarkCase],
         resume: bool = True,
         only_rag: bool = False,
+        refresh_multiturno: bool = False,
         save_checkpoints: bool = True,
     ) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
         """Ejecuta inferencia con persistencia continua, pausa anti-rate-limit y reutilización de checkpoints."""
@@ -108,6 +109,13 @@ class BenchmarkRunner:
                             cached_rag[case_id] = out
             except Exception:
                 pass
+
+        if refresh_multiturno:
+            for case in cases:
+                if case.tipo == TurnType.MULTITURNO:
+                    cached_rag.pop(case.id, None)
+                    if not only_rag:
+                        cached_gemma.pop(case.id, None)
 
         gemma_outputs: List[InferenceOutput] = []
         rag_outputs: List[InferenceOutput] = []

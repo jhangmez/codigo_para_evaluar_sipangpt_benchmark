@@ -6,7 +6,7 @@ from rich.console import Console
 
 from sipangpt_eval.clients.base import BaseLLMClient
 from sipangpt_eval.config import settings
-from sipangpt_eval.schemas.benchmark import BenchmarkCase
+from sipangpt_eval.schemas.benchmark import BenchmarkCase, ConversationMessage
 from sipangpt_eval.schemas.inference import CitationSource, InferenceOutput
 
 console = Console()
@@ -89,6 +89,39 @@ class SipanRAGClient(BaseLLMClient):
         full_answer = "".join(text_chunks).strip()
         return full_answer, citas, retrieval_ms, sse_error
 
+    def _build_payload(
+        self, case: BenchmarkCase
+    ) -> Dict[str, Union[str, List[Dict[str, Union[str, List[Dict[str, str]]]]]]]:
+        """Construye el payload multi-turno compatible con la ruta Next.js /api/chat (Vercel AI SDK)."""
+        inference_turns: List[ConversationMessage] = case.get_inference_messages()
+        final_user_msg: str = case.get_final_user_message()
+
+        sdk_messages: List[Dict[str, Union[str, List[Dict[str, str]]]]] = []
+        for turn_idx, msg in enumerate(inference_turns, 1):
+            sdk_role: str = "user" if msg.role == "human" else "assistant"
+            msg_id: str = (
+                f"msg_{case.id}"
+                if len(inference_turns) == 1
+                else f"msg_{case.id}_{turn_idx}"
+            )
+            sdk_messages.append(
+                {
+                    "id": msg_id,
+                    "role": sdk_role,
+                    "parts": [{"type": "text", "text": msg.content}],
+                }
+            )
+
+        payload: Dict[str, Union[str, List[Dict[str, Union[str, List[Dict[str, str]]]]]]] = {
+            "message": final_user_msg,
+            "modelCode": settings.sipan_rag_model_code,
+            "provider": "GEMINI",
+            "messages": sdk_messages,
+        }
+        if self.thinking_level:
+            payload["thinking_level"] = self.thinking_level
+        return payload
+
     def query(self, case: BenchmarkCase) -> InferenceOutput:
         start_time: float = time.perf_counter()
         headers: Dict[str, str] = {
@@ -110,23 +143,8 @@ class SipanRAGClient(BaseLLMClient):
             )
             headers["Cookie"] = cookie_header
 
-        # Payload para la ruta Next.js /api/chat (Next.js AI SDK)
-        payload: Dict[str, Union[str, List[Dict[str, Union[str, List[Dict[str, str]]]]]]] = {
-            "message": case.pregunta_usuario,
-            "modelCode": settings.sipan_rag_model_code,
-            "provider": "GEMINI",
-            "messages": [
-                {
-                    "id": f"msg_{case.id}",
-                    "role": "user",
-                    "parts": [
-                        {"type": "text", "text": case.pregunta_usuario}
-                    ]
-                }
-            ]
-        }
-        if self.thinking_level:
-            payload["thinking_level"] = self.thinking_level
+        # Payload para la ruta Next.js /api/chat (Next.js AI SDK) con historial multi-turno real
+        payload = self._build_payload(case)
 
         # Intentar hasta max_retries veces con backoff exponencial real para 429/503 si hay URL configurada
         last_exception: Exception | None = None
