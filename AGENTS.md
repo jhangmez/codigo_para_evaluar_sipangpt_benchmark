@@ -80,7 +80,13 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── tanda_4/                 # Cuarta Tanda (Endpoint remoto ai-desa.sipangpt.com, RAG 99% exactitud)
+│       ├── tanda_4/                 # Cuarta Tanda (Histórico auditado con 45/50 fallback RAG)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       └── tanda_5/                 # Quinta Tanda (gemini-4-hydrogen RAG + Juez ciego gpt-6.2-astra)
 │           ├── run_gemma4_finetuned.json
 │           ├── run_sipan_stair_rag.json
 │           ├── judge_evaluations_cache.json
@@ -100,7 +106,10 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_3/                 # Figuras Tercera Tanda (Gemini 3.8 Flash, 5 módulos)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── tanda_4/                 # Figuras Cuarta Tanda (Endpoint remoto, 5 módulos)
+│   │   ├── tanda_4/                 # Figuras Cuarta Tanda (Histórico auditado, 5 módulos)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   └── tanda_5/                 # Figuras Quinta Tanda (gpt-6.2-astra, 5 módulos, coma española)
 │   │       ├── curva_exactitud_comparada.png
 │   │       └── latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el informe de Tesis
@@ -110,7 +119,9 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_3/                 # Tabla de exactitud Tercera Tanda
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── tanda_4/                 # Tabla de exactitud Cuarta Tanda
+│       ├── tanda_4/                 # Tabla de exactitud Cuarta Tanda
+│       │   └── tabla_exactitud_50_preguntas.md
+│       └── tanda_5/                 # Tabla de exactitud Quinta Tanda (gpt-6.2-astra)
 │           └── tabla_exactitud_50_preguntas.md
 │
 ├── src/
@@ -124,12 +135,13 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       ├── clients/                 # Conectores desacoplados para inferencia
 │       │   ├── base.py              # BaseLLMClient (clase abstracta con query())
 │       │   ├── local_gemma.py       # Conector HTTP/Ollama/LM Studio para Gemma-4 con System Prompt oficial
-│       │   └── sipan_rag.py         # Conector HTTP Next.js (/api/chat) con bypass de testing o sesión NextAuth
+│       │   └── sipan_rag.py         # Conector HTTP Next.js (/api/chat) con backoff 429/503, SSE errors y thinking_level
 │       ├── extraction/              # Carga y partición del conjunto de prueba
-│       │   └── hf_loader.py         # load_or_generate_test_benchmark() desde ussipan/sipangpt-V2
+│       │   └── hf_loader.py         # load_or_generate_test_benchmark() y load_local_benchmark_cases()
 │       ├── core/                    # Lógica de inferencia y evaluación
-│       │   ├── runner.py            # BenchmarkRunner con persistencia continua por caso
-│       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Gemini 3.5 Flash con rubric C/P/I
+│       │   ├── runner.py            # BenchmarkRunner con persistencia continua, pausa anti-429 y --only-rag
+│       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Google Gemini con rubric C/P/I
+│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (OpenAI / Azure OpenAI)
 │       │   └── jev_scorer.py        # JevScorer: Evaluador experimental TypeSafe AI Jev vía Vercel AI Gateway
 │       └── reporting/               # Exportadores y graficadores
 │           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl
@@ -146,8 +158,9 @@ codigo_para_evaluar_sipangpt_benchmark/
 
 El benchmark implementa un enfoque de evaluación dual riguroso:
 
-### 4.1. Juez Principal: Reference-Guided LLM Judge (`Gemini 3.5 Flash`)
-* **Fundamento**: Basado en el estándar de oro de NeurIPS 2023 (*Judging LLM-as-a-Judge*, Zheng et al., UC Berkeley / LMSYS).
+### 4.1. Juez Principal: Reference-Guided LLM Judge (`Gemini` y Juez Independiente `OpenAI / Azure`)
+* **Fundamento**: Basado en el estándar de oro de NeurIPS 2023 (*Judging LLM-as-a-Judge*, Zheng et al., UC Berkeley / LMSYS) y el marco de mitigación de sesgos de **Gu et al. (2026)** (*The Innovation*, 7(6), 101253).
+* **Protocolo Cross-Provider Ciego (`openai_scorer.py`)**: Para eliminar el *self-enhancement bias* (cuando un modelo de la familia Gemini evalúa respuestas generadas por Gemini), `OpenAIBenchmarkScorer` invoca un juez de proveedor independiente (`gpt-6.2-astra` vía Azure OpenAI Responses API) en evaluación anónima/ciega de una sola pasada, mitigando sesgos de compasión (*compassion-fade*), longitud/estilo y citación aparente sin ocultar deficiencias fácticas ni penalizar citas normativas consistentes con la referencia. Note que `gpt-6.2-astra` es un modelo de razonamiento que no acepta `temperature`.
 * **Rúbrica Cualitativa y Cuantitativa**:
   * **`CORRECTA` (`C` - 1.0 punto)**: La respuesta es precisa fáctica y documentalmente, cubre los puntos clave requeridos y no contiene contradicciones ni inventa procedimientos.
   * **`PARCIAL` (`P` - 0.5 puntos)**: La respuesta contiene información correcta pero omite detalles normativos esenciales, pasos clave o condicionantes institucionales.
@@ -178,11 +191,12 @@ El banco de pruebas oficial (`data/ground_truth/benchmark_test_50.jsonl`) contie
 | **Total General** | **50** | **35 preguntas monoturno y 15 diálogos multiturno.** |
 
 ### 5.1. Organización por Tandas de Evaluación
-El repositorio conserva los datos de cuatro tandas experimentales completas:
+El repositorio conserva los datos de cinco tandas experimentales completas:
 * **Primera Tanda (`tanda_1`)**: Evaluación fundacional inicial. Incluyó tanto el Juez Principal Gemini LLM como el evaluador experimental TypeSafe AI Jev. Ejecutada en condiciones de latencia de red variable (~91.76 s media en RAG).
 * **Segunda Tanda (`tanda_2`)**: Evaluación con red de alta velocidad y memoria precargada (*pre-warming*). Evaluó las 50 preguntas completas con el Juez LLM Gemini 3.5 Flash sin Jev (por indisponibilidad de API externa), demostrando una latencia real de ~7.47 s en Sipán-STAIR RAG y ratificando la ventaja fáctica (+39.00% exactitud respecto a Gemma-4).
 * **Tercera Tanda (`tanda_3`)**: Evaluación avanzada integrando **`gemini-3.8-flash`** tanto en la inferencia del asistente RAG SipánGPT (con razonamiento medium y recuperación vectorial) como en el Juez LLM Reference-Guided (NeurIPS 2023), alcanzando una latencia media de ~8.43 s en RAG frente a ~11.47 s en Gemma-4 (+7.00% exactitud fáctica bajo el estándar más estricto del evaluador).
-* **Cuarta Tanda (`tanda_4`)**: Evaluación integral con modelo Fine-Tuned remoto en `https://ai-desa.sipangpt.com/api/generate` (`sipangpt` sobre Ollama) y asistente RAG SipánGPT con pipeline multietapa completo (`gemini-3.8-flash`). Evaluado con el Juez LLM `gemini-3.8-flash` (NeurIPS 2023). Resultados categóricos: Sipán-STAIR RAG alcanzó **99.00%** de exactitud global (49 C, 1 P, 0 I) con **0 alucinaciones fácticas**, frente al **5.00%** de exactitud de Gemma-4 Fine-Tuned (1 C, 3 P, 46 I).
+* **Cuarta Tanda (`tanda_4` — Histórico Auditado)**: Evaluación con modelo Fine-Tuned remoto en `https://ai-desa.sipangpt.com/api/generate` (50/50 reales, **5.00%**) y asistente RAG (`gemini-3.8-flash`), evaluado con `gemini-3.8-flash` (**99.00%**). La auditoría posterior reveló que solo 5/50 respuestas RAG fueron reales y 45/50 activaron el fallback del cliente por errores `503`/timeouts, motivo por el cual se desactivó el fallback silencioso y se ejecutó `tanda_5`.
+* **Quinta Tanda (`tanda_5` — Vigente Oficial)**: Inferencia completa **50/50 real sin truncamiento** en Sipán-STAIR RAG usando **`gemini-4-hydrogen`** (`thinking_level='low'`, media `12.09 s`, `2,068.5` chars, `4` citas/caso, `0` fallbacks) frente a las **50/50 respuestas reales** de Gemma-4 Fine-Tuned (`ai-desa.sipangpt.com`, media `13.64 s`), evaluada ciegamente por el juez independiente **`gpt-6.2-astra`** (Azure OpenAI). Resultados: Sipán-STAIR RAG alcanzó **38.00%** de exactitud global (5 C, 28 P, 17 I; apenas 8/50 alucinaciones explícitas = `16.0%`) frente al **2.00%** de Gemma-4 Fine-Tuned (1 C, 0 P, 49 I; 46/50 alucinaciones explícitas = `92.0%`), logrando RAG **+36.00%** de ventaja fáctica (**19×**) y **11.4% menor latencia**, con `94.00%` de concordancia inter-juez en FT respecto a `tanda_4` ($\kappa = 0.3878$).
 
 > [!IMPORTANT]
 > Todos los gráficos comparativos (`curva_exactitud_comparada.png`, `latencia_boxplots.png`, `jev_exactitud_comparada.png`, `jev_calidad_tecnica.png`) DEBEN mostrar sin excepción los **5 módulos académicos**.
@@ -199,14 +213,21 @@ GEMMA_MODEL_NAME=sipangpt
 
 SIPAN_RAG_API_URL=http://localhost:3000/api/chat
 SIPAN_RAG_API_KEY="sipangpt-local-perf-key"
-SIPAN_RAG_MODEL_CODE=gemini-3.8-flash
+SIPAN_RAG_MODEL_CODE="gemini-4-hydrogen"
+SIPAN_RAG_THINKING_LEVEL="low"
 
 # Hugging Face Hub
 HF_DATASET_NAME=ussipan/sipangpt-V2
 
-# Juez Principal: Gemini 3.8 Flash
-GEMINI_API_KEY="AIzaSy..."
+# Juez Principal: Gemini
+GEMINI_API_KEY="tu_gemini_api_key_aqui"
 JUDGE_MODEL_NAME=gemini-3.8-flash
+
+# Juez Independiente Cross-Provider: OpenAI / Azure OpenAI Responses API
+JUDGE_PROVIDER="openai"
+OPENAI_JUDGE_BASE_URL="https://tu-recurso.services.ai.azure.com/openai/v1"
+OPENAI_JUDGE_API_KEY="tu_azure_openai_api_key_aqui"
+OPENAI_JUDGE_MODEL_NAME="gpt-6.2-astra"
 
 # Evaluador Experimental: TypeSafe AI Jev
 VERCEL_AI_GATEWAY_KEY="vck_..."
@@ -228,16 +249,22 @@ python main.py extract
 # 2. Ejecutar inferencia en ambos modelos (aprovecha checkpoints en disco)
 python main.py run
 
-# 3. Evaluar con Gemini 3.8 Flash (Juez LLM)
+# 2b. Ejecutar inferencia únicamente en RAG (con prueba rápida --limit 3 --no-save)
+python main.py run --only-rag --fresh-rag --delay 2.5
+
+# 3. Evaluar con Gemini (Juez LLM)
 python main.py evaluate
 
-# 4. Generar reportes Markdown, Excel y gráficos 300 DPI (soporta subdirectorio opcional)
+# 4. Evaluar de forma ciega e independiente con OpenAI / Azure OpenAI (sin re-inferencia)
+python main.py evaluate-openai --source-dir tanda_5 --output-dir tanda_5
+
+# 5. Generar reportes Markdown, Excel y gráficos 300 DPI (soporta subdirectorio opcional)
 python main.py report --output-dir tanda_4
 
-# 5. [Opcional] Ejecutar evaluación con TypeSafe AI Jev
+# 6. [Opcional] Ejecutar evaluación con TypeSafe AI Jev
 python main.py evaluate-jev
 
-# 6. Pipeline completo
+# 7. Pipeline completo
 python main.py all
 ```
 
@@ -251,11 +278,11 @@ Antes de enviar cualquier commit o push a la rama `main`:
 # 1. Verificación estricta de tipos (0 Any)
 source .venv/bin/activate
 mypy src/
-# Salida requerida: "Success: no issues found in 20 source files"
+# Salida requerida: "Success: no issues found in 21 source files"
 
 # 2. Suite de pruebas unitarias e integración
 pytest -v
-# Salida requerida: "5 passed in ..."
+# Salida requerida: "8 passed in ..."
 ```
 
 > [!CAUTION]
@@ -272,6 +299,8 @@ Cualquier agente o investigador que cite, extienda o documente este proyecto DEB
   > *Rol en el proyecto*: Base metodológica para la cuantización y ajuste eficiente en 4-bit de Gemma-4 mediante adaptadores LoRA.
 * **Gemma Team, Mesnard, T., Hardin, C., Dadashi, R., Bhupatiraju, S., Pathak, S., Sifre, L., Rivière, M., Kale, M. S., Love, J., Tafti, P., Léonard, L., & Google DeepMind. (2024)**. *Gemma: Open models based on Gemini research and technology*. arXiv preprint arXiv:2403.08295. https://doi.org/10.48550/arXiv.2403.08295
   > *Rol en el proyecto*: Arquitectura base del modelo open-weights seleccionado para el fine-tuning institucional.
+* **Gu, J., Jiang, X., Shi, Z., Tan, H., Zhai, X., Xu, C., Li, W., Shen, Y., Ma, S., Liu, H., Wang, S., Zhang, K., Lin, Z., Zhang, B., Ni, L., Gao, W., Wang, Y., & Guo, J. (2026)**. *A survey on LLM-as-a-judge*. The Innovation, 7(6), 101253. https://doi.org/10.1016/j.xinn.2025.101253
+  > *Rol en el proyecto*: Marco metodológico para mitigación de sesgos en jueces LLM (auto-preferencia, compasión, longitud/estilo y citación aparente) que justifica la evaluación ciega entre proveedores con `gpt-6.2-astra`.
 * **Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021)**. *LoRA: Low-rank adaptation of large language models*. arXiv preprint arXiv:2106.09685. https://doi.org/10.48550/arXiv.2106.09685
   > *Rol en el proyecto*: Fundamento matemático de adaptación de bajo rango sobre las matrices de atención del transformer.
 * **Kahneman, D. (2011)**. *Thinking, fast and slow*. Farrar, Straus and Giroux.

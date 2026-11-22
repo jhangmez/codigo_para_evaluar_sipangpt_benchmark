@@ -106,15 +106,15 @@ def generate_accuracy_chart(
     )
 
     chart_title: str = (
-        f"Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas — Juez: {judge_name})"
+        f"Exactitud Fáctica Comparada por Módulo Académico\n(50 Preguntas — Juez: {judge_name})"
         if judge_name
         else "Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas)"
     )
     plt.title(
         chart_title,
-        fontsize=13,
+        fontsize=12 if judge_name else 13,
         fontweight="bold",
-        pad=15,
+        pad=14,
     )
     plt.xlabel("Exactitud (%)", fontsize=11, fontweight="bold")
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
