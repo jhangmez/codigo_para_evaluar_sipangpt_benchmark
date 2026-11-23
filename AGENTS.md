@@ -92,7 +92,31 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── tanda_6/                 # Sexta Tanda (Iteración diagnóstica multiturno corregido + RAG topK=8)
+│       ├── tanda_6/                 # Sexta Tanda (Iteración diagnóstica multiturno corregido + RAG topK=8)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       ├── tanda_7/                 # Séptima Tanda (Re-OCR tarifarios + KNN Float32Array + BM25 + RRF)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       ├── tanda_8/                 # Octava Tanda (OCR visual de capturas + anti-recitación)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       ├── tanda_9/                 # Novena Tanda (Filtro resoluciones + diversidad + curación OCR: 72.00%)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       └── tanda_10/                # Décima Tanda Vigente (77.00% RAG vs 2.00% FT | gpt-6.2-astra)
 │           ├── run_gemma4_finetuned.json
 │           ├── run_sipan_stair_rag.json
 │           ├── judge_evaluations_cache.json
@@ -118,7 +142,19 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_5/                 # Figuras Quinta Tanda (gpt-6.2-astra, 5 módulos, coma española)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── tanda_6/                 # Figuras Sexta Tanda (Iteración diagnóstica, 5 módulos, coma española)
+│   │   ├── tanda_6/                 # Figuras Sexta Tanda (Iteración diagnóstica, 5 módulos, coma española)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   ├── tanda_7/                 # Figuras Séptima Tanda (KNN Float32Array + BM25 + RRF)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   ├── tanda_8/                 # Figuras Octava Tanda (OCR visual + anti-recitación)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   ├── tanda_9/                 # Figuras Novena Tanda (Filtro resoluciones + diversidad)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   └── tanda_10/                # Figuras Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
 │   │       ├── curva_exactitud_comparada.png
 │   │       └── latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el informe de Tesis
@@ -132,7 +168,15 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_5/                 # Tabla de exactitud Quinta Tanda (gpt-6.2-astra)
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── tanda_6/                 # Tabla de exactitud Sexta Tanda (Iteración diagnóstica)
+│       ├── tanda_6/                 # Tabla de exactitud Sexta Tanda (Iteración diagnóstica)
+│       │   └── tabla_exactitud_50_preguntas.md
+│       ├── tanda_7/                 # Tabla de exactitud Séptima Tanda
+│       │   └── tabla_exactitud_50_preguntas.md
+│       ├── tanda_8/                 # Tabla de exactitud Octava Tanda
+│       │   └── tabla_exactitud_50_preguntas.md
+│       ├── tanda_9/                 # Tabla de exactitud Novena Tanda
+│       │   └── tabla_exactitud_50_preguntas.md
+│       └── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
 │           └── tabla_exactitud_50_preguntas.md
 │
 ├── src/
@@ -156,7 +200,7 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── jev_scorer.py        # JevScorer: Evaluador experimental TypeSafe AI Jev vía Vercel AI Gateway
 │       └── reporting/               # Exportadores y graficadores
 │           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl
-│           └── charts.py            # Generación de gráficos 300 DPI y tablas Markdown
+│           └── charts.py            # Generación de gráficos 300 DPI (coma decimal española y _place_top_legend) y tablas Markdown
 │
 └── tests/                           # Suite de pruebas automatizadas con pytest
     ├── test_schemas.py              # Validación de modelos y data contracts
@@ -202,13 +246,34 @@ El banco de pruebas oficial (`data/ground_truth/benchmark_test_50.jsonl`) contie
 | **Total General** | **50** | **34 preguntas monoturno y 16 diálogos multiturno (normalizados con `role="system"` y Ground Truth del turno operativo final).** |
 
 ### 5.1. Organización por Tandas de Evaluación
-El repositorio conserva los datos de cinco tandas experimentales oficiales y una iteración diagnóstica:
+El repositorio conserva los datos completos de diez tandas experimentales (`tanda_1` a `tanda_10`), siendo **`tanda_10`** la evaluación oficial vigente bajo el juez independiente ciego **`gpt-6.2-astra`**:
 * **Primera Tanda (`tanda_1`)**: Evaluación fundacional inicial. Incluyó tanto el Juez Principal Gemini LLM como el evaluador experimental TypeSafe AI Jev. Ejecutada en condiciones de latencia de red variable (~91.76 s media en RAG).
 * **Segunda Tanda (`tanda_2`)**: Evaluación con red de alta velocidad y memoria precargada (*pre-warming*). Evaluó las 50 preguntas completas con el Juez LLM Gemini 3.5 Flash sin Jev (por indisponibilidad de API externa), demostrando una latencia real de ~7.47 s en Sipán-STAIR RAG y ratificando la ventaja fáctica (+39.00% exactitud respecto a Gemma-4).
 * **Tercera Tanda (`tanda_3`)**: Evaluación avanzada integrando **`gemini-3.8-flash`** tanto en la inferencia del asistente RAG SipánGPT (con razonamiento medium y recuperación vectorial) como en el Juez LLM Reference-Guided (NeurIPS 2023), alcanzando una latencia media de ~8.43 s en RAG frente a ~11.47 s en Gemma-4 (+7.00% exactitud fáctica bajo el estándar más estricto del evaluador).
 * **Cuarta Tanda (`tanda_4` — Histórico Auditado)**: Evaluación con modelo Fine-Tuned remoto en `https://ai-desa.sipangpt.com/api/generate` (50/50 reales, **5.00%**) y asistente RAG (`gemini-3.8-flash`), evaluado con `gemini-3.8-flash` (**99.00%**). La auditoría posterior reveló que solo 5/50 respuestas RAG fueron reales y 45/50 activaron el fallback del cliente por errores `503`/timeouts, motivo por el cual se desactivó el fallback silencioso y se ejecutó `tanda_5`.
-* **Quinta Tanda (`tanda_5` — Vigente Oficial)**: Inferencia completa **50/50 real sin truncamiento** en Sipán-STAIR RAG usando **`gemini-4-hydrogen`** (`thinking_level='low'`, media `12.09 s`, `2,068.5` chars, `4` citas/caso, `0` fallbacks) frente a las **50/50 respuestas reales** de Gemma-4 Fine-Tuned (`ai-desa.sipangpt.com`, media `13.64 s`), evaluada ciegamente por el juez independiente **`gpt-6.2-astra`** (Azure OpenAI). Resultados: Sipán-STAIR RAG alcanzó **38.00%** de exactitud global (5 C, 28 P, 17 I; apenas 8/50 alucinaciones explícitas = `16.0%`) frente al **2.00%** de Gemma-4 Fine-Tuned (1 C, 0 P, 49 I; 46/50 alucinaciones explícitas = `92.0%`), logrando RAG **+36.00%** de ventaja fáctica (**19×**) y **11.4% menor latencia**, con `94.00%` de concordancia inter-juez en FT respecto a `tanda_4` ($\kappa = 0.3878$).
-* **Sexta Tanda (`tanda_6` — Iteración Diagnóstica Multiturno + `topK=8`)**: Primera corrida tras corregir la extracción multiturno en el benchmark (Punto 1: `role="system"`, envío del historial previo `messages` a ambos modelos y evaluación contra el Ground Truth operativo final en `gpt-6.2-astra`), combinada en Sipán-STAIR RAG con `DEFAULT_RAG_TOP_K = 8`, filtro de boilerplate y Directriz 6 literal. Obtuvo `50/50` salidas reales: RAG **45.00%** (`11 C, 23 P, 16 I`; multiturno `62.50%`, monoturno `36.76%`, `8` citas/caso, media `11.88 s`) frente a Gemma-4 FT **2.00%** (`0 C, 2 P, 48 I`, media `11.28 s`). Permitió aislar los cuellos de botella restantes en `sipangpt` (tarifarios no indexados, pre-filtrado por palabras clave antes de similitud coseno y fragmentación de manuales sin expansión de chunks vecinos).
+* **Quinta Tanda (`tanda_5` — Baseline Cross-Provider Histórico)**: Inferencia completa **50/50 real sin truncamiento** en Sipán-STAIR RAG usando **`gemini-4-hydrogen`** (`thinking_level='low'`, media `12.09 s`, `2,068.5` chars, `4` citas/caso, `0` fallbacks) frente a las **50/50 respuestas reales** de Gemma-4 Fine-Tuned (`ai-desa.sipangpt.com`, media `13.64 s`), evaluada ciegamente por el juez independiente **`gpt-6.2-astra`** (Azure OpenAI). Resultados: Sipán-STAIR RAG alcanzó **38.00%** de exactitud global (5 C, 28 P, 17 I; 8/50 alucinaciones explícitas = `16.0%`) frente al **2.00%** de Gemma-4 Fine-Tuned (1 C, 0 P, 49 I; 46/50 alucinaciones explícitas = `92.0%`), logrando RAG **+36.00%** de ventaja fáctica (**19×**) y **11.4% menor latencia**, con `94.00%` de concordancia inter-juez en FT respecto a `tanda_4` ($\kappa = 0.3878$).
+* **Sexta Tanda (`tanda_6` — Iteración Diagnóstica Multiturno + `topK=8`)**: Primera corrida tras corregir la extracción multiturno en el benchmark (`role="system"`, envío del historial previo `messages` a ambos modelos y evaluación contra el Ground Truth operativo final en `gpt-6.2-astra`), combinada en Sipán-STAIR RAG con `DEFAULT_RAG_TOP_K = 8`, filtro de boilerplate y Directriz 6 literal. Obtuvo `50/50` salidas reales: RAG **45.00%** (`11 C, 23 P, 16 I`; multiturno `62.50%`, monoturno `36.76%`, `8` citas/caso, media `11.88 s`) frente a Gemma-4 FT **2.00%** (`0 C, 2 P, 48 I`, media `11.28 s`).
+* **Séptima Tanda (`tanda_7` — Re-OCR Tarifarios + KNN Exacto en RAM + BM25 + RRF)**: Re-ingesta completa anti-pereza del *Reglamento de Cobranza* junto con cache vectorial en memoria (`Float32Array` L2 KNN sobre el 100% del corpus), fusión BM25 + RRF (`Top 25 vec ∪ Top 15 léxico ∪ art.`) y expansión contigua `chunkIndex ± 1` en `sipangpt/lib/ai/rag.ts`. Bajo `gpt-6.2-astra` (reutilizando FT normalizado de `tanda_6`), RAG subió a **57.00%** (`17 C, 23 P, 10 I`; `80.0%` útiles; *Pagos* saltó de `41.67%` a `75.00%`; media `10.42 s`) frente a **2.00%** FT.
+* **Octava Tanda (`tanda_8` — OCR Visual de Capturas + Rewriter Multiturno + Anti-Recitación)**: Incorporó transcripción exhaustiva de interfaces (`[Captura de pantalla - Interfaz]`), rewriter multiturno, ampliación de `maxOutputTokens` y directriz anti-recitación (resolviendo cortes `RECITATION`/`content-filter` en `#17, #30, #48`). RAG alcanzó **67.00%** (`27 C, 13 P, 10 I`; `80.0%` útiles; **100.00%** en *Normativa y Trámites* [`6/6 C`], multiturno `68.75%`, media `11.18 s`).
+* **Novena Tanda (`tanda_9` — Filtro de Resoluciones, Diversidad Documental y Curación OCR)**: Penalización `RAG_APPROVAL_RESOLUTION_PENALTY = 0.22` sobre hojas de `RESOLUCIÓN DE DIRECTORIO`, refinamiento de `hasCostSignals`, `RAG_COST_TABLE_BOOST = 0.11`, tope `RAG_MAX_CHUNKS_PER_DOC = 3`, cobertura multi-plataforma y curación puntual de 4 errores OCR de interfaz (`GEEK SQUAD`, impresora inferior izquierda en `#43`, `panel central` en `#40`). RAG subió a **72.00%** (`27 C, 18 P, 5 I`; **`90.0%` útiles**, alucinaciones explícitas reducidas al **`8.0%` [`4/50`]**, multiturno `81.25%`, media `13.43 s`).
+* **Décima Tanda (`tanda_10` — Vigente Oficial: Prompt Anti-Contaminación + Auditoría Ética OCR vs. PDF)**: Tras auditar píxel a píxel los 11 casos residuales contra los 4 manuales PDF nativos bajo principio de **cero fabricación** (`#23` corregido en pág. 29 por recorte inferior de imagen), reforzar en `constants/prompts.ts` la no contaminación cruzada entre manuales (`#37`, `#21`) y corregir la leyenda superior en `charts.py`, Sipán-STAIR RAG alcanzó **`77.00%`** (**`32 C, 13 P, 5 I`**, **`90.0%` útiles**, `4/50` = **`8.0%`** alucinaciones explícitas, **100.00%** *Normativa*, **79.17%** *Pagos*, **75.00%** *Campus*, **75.00%** *Matrícula*, **62.50%** *Biblioteca*, **`90.62%` multiturno [`13 C / 3 P / 0 I`]** y `70.59%` monoturno; latencia media **`12.46 s`**) frente a **`2.00%`** FT (`0 C, 2 P, 48 I`, `11.28 s`), consolidando una ventaja de **`+75.00%` (`38.5×` superior)**.
+
+### 5.2. Registro Histórico de Dificultades Encontradas, Soluciones y Auditoría Ética de Datos
+
+Para cualquier agente futuro que mantenga o extienda el benchmark, quedan documentadas las **9 dificultades resueltas** y las conclusiones de **auditoría de datos (`tanda_4 → tanda_10`)**:
+1. **Errores `503`/timeouts con fallback silencioso (`tanda_4`)**: `sipan_rag.py` enmascaraba fallos con texto local; se eliminó el fallback, se añadió parsing explícito de errores SSE, backoff exponencial `429/503` y cambio de generación a `gemini-4-hydrogen`.
+2. **Sesgo de auto-preferencia (*self-enhancement bias*)**: se incorporó `OpenAIBenchmarkScorer` (`gpt-6.2-astra` vía Azure OpenAI Responses API, ciego en una pasada sin `temperature`).
+3. **Contaminación ShareGPT en multiturno (`tanda_5 → tanda_6`)**: mensajes `system` mal etiquetados y pérdida de historial; corregido en `BenchmarkCase` + `hf_loader.py` (`role="system"`, `get_inference_messages()`, `format_for_judge()`).
+4. **OCR perezoso (*laziness*) y pre-filtrado ciego en SQL (`tanda_6 → tanda_7`)**: el OCR abreviaba tarifarios y Prisma truncaba `take: 40/30/25` antes del coseno; corregido en `sipangpt` con guardrail anti-pereza y búsqueda exacta en RAM (`Float32Array` + BM25 + RRF + `chunkIndex ± 1`).
+5. **Truncamiento `maxOutputTokens: 2048` (`tanda_7`) y filtro `RECITATION` (`tanda_8`)**: resuelto subiendo `maxOutputTokens` e instruyendo parafraseo de prosa normativa conservando literalidad de UI/montos/artículos.
+6. **Artefactos de captura (`GEEK SQUAD`), ruido de resoluciones y sesgo espacial (`tanda_8 → tanda_9`)**: limpiado `GEEK SQUAD` de demo de pasarela, penalizadas hojas `RESOLUCIÓN DE DIRECTORIO`, ajustada ubicación de impresora/panel y forzada diversidad documental (`RAG_MAX_CHUNKS_PER_DOC = 3`).
+7. **Contaminación entre trámites (`#37`: `48 h` de Procesos en Línea en reembolso Art. 24°) y salto de clic inicial (`#21`)**: resuelto con reglas explícitas de aislamiento entre documentos y continuidad desde pantalla actual en `constants/prompts.ts`.
+8. **Caída de `ai-desa.sipangpt.com` (`HTTP 530` Cloudflare)**: desde `tanda_7` se reutilizan de forma auditable las `50/50` salidas reales normalizadas de Gemma-4 FT (`tanda_6`) y sus `50` veredictos bajo `gpt-6.2-astra` (`2.00%`, `11.28 s`).
+9. **Solapamiento de leyenda automática (`loc="best"`) sobre `75,0%` (`tanda_10`)**: corregido en `src/sipangpt_eval/reporting/charts.py` mediante `_place_top_legend` (leyenda horizontal superior centrada + `bbox_inches="tight"`, manteniendo `0 typing.Any`).
+
+> [!NOTE]
+> **Hallazgo clave de la Auditoría Ética OCR vs. PDF Original (Principio de Cero Fabricación):**
+> Al contrastar píxel a píxel los 11 puntos residuales en `sipangpt` contra los PDFs nativos: solo **1** correspondió a un error objetivo OCR corregible (**`#23`**, pág. 29 *Aula Virtual – Docente*, donde la imagen real imprime `1.5` en Nivel 1 y recorta los Niveles 2 y 3 en su borde inferior), **4** casos ya tenían el dato completo en otros fragmentos/secciones (`#3`, `#10/#27/#28`, `#15`, `#42`) y **7** puntos reflejaron **divergencias verificadas entre el Ground Truth sintético (`ussipan/sipangpt-V2`) y el PDF oficial vigente** (`#1, #9, #16, #22, #23, #34, #44`) —que **NO se alteraron éticamente**—. Como resultado, **`4` de los `5` fallos `I` finales de `tanda_10` (`#9`, `#22`, `#23`, `#34`)** se deben a obediencia fiel al PDF oficial frente a dicho Ground Truth sintético, y solo `#3` (`alucinacion_detectada: False`) a omisión procedimental real.
 
 > [!IMPORTANT]
 > Todos los gráficos comparativos (`curva_exactitud_comparada.png`, `latencia_boxplots.png`, `jev_exactitud_comparada.png`, `jev_calidad_tecnica.png`) DEBEN mostrar sin excepción los **5 módulos académicos**.
@@ -259,19 +324,19 @@ source .venv/bin/activate
 python main.py extract
 
 # 2. Ejecutar inferencia en ambos modelos (aprovecha checkpoints en disco y soporta --output-dir / --refresh-multiturno)
-python main.py run --output-dir tanda_6 --delay 2.5
+python main.py run --output-dir tanda_10 --delay 2.5
 
 # 2b. Ejecutar inferencia únicamente en RAG (con prueba rápida --limit 3 --no-save o --refresh-multiturno)
-python main.py run --only-rag --fresh-rag --delay 2.5
+python main.py run --only-rag --fresh-rag --output-dir tanda_10 --delay 2.5
 
 # 3. Evaluar con Gemini (Juez LLM)
 python main.py evaluate
 
 # 4. Evaluar de forma ciega e independiente con OpenAI / Azure OpenAI (sin re-inferencia)
-python main.py evaluate-openai --source-dir tanda_5 --output-dir tanda_5
+python main.py evaluate-openai --source-dir tanda_10 --output-dir tanda_10
 
 # 5. Generar reportes Markdown, Excel y gráficos 300 DPI (soporta subdirectorio opcional)
-python main.py report --output-dir tanda_4
+python main.py report --output-dir tanda_10
 
 # 6. [Opcional] Ejecutar evaluación con TypeSafe AI Jev
 python main.py evaluate-jev

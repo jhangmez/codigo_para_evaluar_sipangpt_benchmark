@@ -1,0 +1,452 @@
+[
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Buenos días, estimado docente. Es un placer saludarle y apoyar las actividades académicas de nuestra prestigiosa casa de estudios. Para guiar a los estudiantes de la facultad en el uso de la pasarela de pagos externa, el procedimiento se detalla de la siguiente manera:\n\n1. Ingresen a su cuenta a través de la página web de su preferencia.\n2. Ubiquen el servicio o trámite deseado en el apartado de pagos y hagan clic en el botón correspondiente.\n3. Elijan la opción \"Método de pago y concepto\" y seleccionen la opción \"Pago externo\".\n4. Seleccionen el medio de pago digital deseado (Yape u orden de emergencia).\n5. Una vez allí, consulten los datos específicos: el código QR del monto a pagar, el texto de confirmación y los datos del banco del tercero.\n6. Procedan a efectuar la transferencia o pago directamente en sus dispositivos móviles.\n7. Al completar la transacción, el sistema le brindará un botón de pago de \"confirmar pago\".\n\nRecuerden revisar el detalle en detalle antes de autorizar, ya que esta acción es irrevocable. Cualquier duda adicional sobre las funcionalidades de las plataformas universitarias, estamos a su entera disposición.",
+    "tiempo_total_ms": 13441.044300001522,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13441.044300001522,
+    "tokens_totales": 190,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo de parte de SipánGPT y de la Universidad Señor de Sipán. Es un placer apoyarle en la elaboración de sus instrumentos de evaluación en nuestra Aula Virtual.\n\nPara diseñar y estructurar sus evaluaciones de manera clara y detallada, debemos tener en cuenta los siguientes puntos establecidos en nuestro manual institucional:\n\n### 1. Estructura de la Rúbrica\n\nLa herramienta de evaluación del Aula Virtual se compone de criterios de aprendizaje que guían la evaluación de las actividades propuestas. Al diseñarla, utilice los siguientes apartados obligatorios:\n\n1. **Criterios:** Son las especificaciones genéricas del proceso de aprendizaje (ej. Claridad en la presentación del tema).\n2. **Descriptores de Desempeño:** Son las descripciones detalladas de los criterios.\n3. **Niveles de Logro:** Son los niveles de desempeño (Logro Destacado, Logro Esperado, En Proceso, En Inicio).\n4. **Ponderación:** La distribución de pesos para calcular el porcentaje total de la calificación.\n\n### 2. Consideraciones Clave para el diseño\n\n*   **Criterios:** Deben ser parámetros que permitan medir el alcance y la calidad del aprendizaje del estudiante.\n*   **Ponderación:** La suma de todos los ponderados no debe superar el 100%.\n*   **Niveles de Desempeño:** Se recomienda utilizar únicamente las categorías disponibles en el menú desplegable del sistema para facilitar la calificación y el seguimiento normado por la universidad.\n\n**Ejemplo práctico:**\nPuede ubicar en su Aula Virtual los criterios pre-cargados y definirlos de acuerdo con sus necesidades pedagógicas, definiendo los niveles de logro asignando los porcentajes pertinentes a cada uno.\n\nQuedo a su entera disposición en caso requiera asistencia adicional con las funcionalidades de su plataforma. ¡Mucho éxito en sus evaluaciones!",
+    "tiempo_total_ms": 15010.002199996961,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 15010.002199996961,
+    "tokens_totales": 266,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Entiendo perfectamente tu urgencia y lo lamento, pero estoy aquí para guiarte paso a paso en este trámite. No te preocupes, vamos a solucionarlo fácilmente dentro de nuestras normativas académicas.\n\nPara gestionar correctamente los cursos fusionados en el Sistema Académico, debes tener en cuenta la siguiente información:\n\n1. **Cursos con misma sección:** En el sistema, solo se te permite elegir **UNA** de las secciones disponibles de los cursos fusionados (los curso padre y el hijo) con el mismo mismo horario. El sistema automáticamente marca la otra como deshabilitada.\n2. **Cuándo registrarte:** Debes realizar la selección y la asignación de las secciones durante el periodo académico correspondiente en tu **Campus Virtual**.\n\nPor lo tanto, te sugiero revisar nuevamente los requisitos de tu **Plan de Estudios** y el **cronograma institucional** para verificar si se requiere el tipo de cursado o el sistema te indica directamente la imposibilidad de matricularse en el horario seleccionado.\n\nSi sigues viendo la alerta de horario ocupado, te sugiero consultar de nuevo los módulos de tus cursos fusionados o contactar con la Coordinación de la Facultad de Ciencias Económicas, en caso de requerir un detalle adicional sobre tu ficha académica. ¡Mucho éxito!",
+    "tiempo_total_ms": 12092.193799995584,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12092.193799995584,
+    "tokens_totales": 195,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Entiendo tu preocupación por la gestión económica de tus estudios y me da gusto ayudarte a aclarar esta duda de manera oficial.\n\nDe acuerdo con las normativas académicas de la Universidad Señor de Sipán (USS), te informamos el detalle de los costos de matrícula por curso:\n\n* **Primera matrícula:** S/. 790.00\n* **Segunda matrícula:** S/. 590.00\n\nAdicionalmente, los costos detallados varían según el tipo de ciclo y programa de estudios (por ejemplo, S/. 150.00 por hora de curso en el ciclo de postgrado).\n\nTen en cuenta que estos valores se encuentran expresados en Soles de la República del Perú. Quedo a tu completa disposición para cualquier consulta adicional sobre los procedimientos de pago y el avance de tu trámite académico.",
+    "tiempo_total_ms": 11688.430399997742,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11688.430399997742,
+    "tokens_totales": 121,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado estudiante, reciba un cordial saludo. Es un placer asistirlo en sus trámites académicos. Para gestionar de manera satisfactoria su Ficha de Matrícula de programación regular a través del sistema académico, le solicito seguir las siguientes indicaciones, las cuales garantizan el correcto registro de sus cursos:\n\n1. **Acceso al Módulo:** Ingrese al portal institucional con sus credenciales académicas e ingrese al módulo de Matrícula.\n2. **Visualización de Asignaturas:** Ubique la sección central de la asignatura. Verifique los datos listados (código, nombre, créditos, créditos acumulados y créditos pendientes) para confirmar que se ajustan a su plan de estudios regular.\n3. **Selección:** Haga clic en el botón correspondiente a la asignatura que desea visualizar y visualizar los cursos disponibles bajo las diferentes facultades y especialidades (si aplica).\n4. **Preparación del Trámite:** Seleccione el curso correspondiente en cada sección y haga clic en el ícono de la lupa para ubicar las opciones disponibles.\n5. **Generación de la Ficha:** Finalmente, haga clic en el botón **Crear Asignatura** para generar la Ficha de Matrícula correspondiente.\n6. **Revisión Final:** Verifique las Asignaturas seleccionadas y los créditos acumulados. En caso de necesidad de corrección, haga clic en el botón rojo de acción y diríjase a la sección de rechazo y ajuste correspondiente.\n\nLe recordamos que la gestión del trámite de Matrícula es obligatoria para que se emita la Ficha de Asignaturas a partir de la cual usted podrá emitir su Tasa y PGN. Quedamos a su entera disposición para cualquier otra consulta.",
+    "tiempo_total_ms": 12729.030499998771,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12729.030499998771,
+    "tokens_totales": 245,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Para registrar correctamente su actividad de evaluación en el Aula Virtual y el Sistema de Registros Académicos, siga los parámetros establecidos por la universidad:\n\n1. **Tipo de Calificación:** Seleccione entre las opciones disponibles que corresponden al nivel académico de sus estudiantes:\n   - [A2] Evaluación Formativa (para actividades interactivas o de reflexión)\n   - [A3] Evaluación Sumativa (para actividades con valoración numérica o cualitativa)\n   - [A4] Evaluación De Estimación (para actividades de conocimiento, lógica, razonamiento, desarrollo de hipótesis, etc.)\n\n2. **Puntuación Máxima:** Complete el campo indicando el valor numérico total de puntos asignado a la actividad (por ejemplo, 200, 500, 1000).\n\n3. **Método de Calificación:** Elija el método más adecuado para determinar cómo se realizará la evaluación:\n   - Automática (calcula la calificación automáticamente si elige el método de desarrollo de evaluación)\n   - Manual (permite el registro directo de calificaciones en la plataforma)\n\nSi requiere asistencia adicional con la carga de actividades o configuraciones avanzadas, quedo a su entera disposición.",
+    "tiempo_total_ms": 10310.746700000891,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10310.746700000891,
+    "tokens_totales": 157,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, buenos días. Es un placer saludarle. Como asistente virtual institucional de la Universidad Señor de Sipán (USS), le brindo los lineamientos detallados según nuestro reglamento para la obtención del título profesional:\n\n1. **Documentos físicos requeridos:**\n   - Formulario N° 1 y Ficha Acta de Colación de Notas.\n   - Certificado de Antecedentes Académicos.\n   - Certificado de Antecedentes Disciplinarios.\n   - Cédula de Ciudadanía o Pasaporte (vigente).\n   - Sello y firma del director, director académico, jefe de la facultad de pregrado y decano de la facultad (de acuerdo a lo establecido en el artículo 36° del reglamento).\n   - Carta de carácter, Carta de recomendación y/o Carta de aval.\n   - Resolución de Colación o Resolución de Promoción.\n   - Carta No Abono.\n   - Pago de tasas judiciales por el costo del examen de grado (no reembolsable).\n\n2. **Procedimiento de solicitud:**\n   - El estudiante debe presentar todos los documentos requeridos en su conjunto en mesa de partes.\n   - Tras su revisión, la secretaría emitirá una Resolución de Aprobación.\n   - El director o jefe de la facultad registrarán su conformidad en las mismas y en el formato N°1.\n   - La resolución de graduación será elevada y aprobada por el Consejo Universitario.\n\nLe recomendamos consultar directamente los circulares emitidas por el sistema para mayor detalle sobre la normatividad aplicable. Quedamos a su completa disposición para cualquier otra consulta sobre su proceso académico en la USS.",
+    "tiempo_total_ms": 12291.639400005806,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12291.639400005806,
+    "tokens_totales": 228,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado estudiante, es un gusto continuar con su proceso. Siguiendo las pautas del sistema de matrícula de la USS, le comparto los pasos para completar las etapas restantes:\n\n1. **Etapa 1:** Examine los cursos curriculares o extracurriculares que se encuentran visibles en la tabla. Marque con una **X** todos los asignaturas y modules requeridos en el ciclo actual. Al finalizar, haga clic en el botón **Guardar y continuar a la segunda etapa**.\n\n2. **Etapa 2:**\n   - En esta pantalla visualice la **Rúbrica de cursos** con la **Matriz** de carga. Revise las asignaturas seleccionadas en la columna de la izquierda, marque con **X** el símbolo de **Confirmar matrícula** y luego haga clic en **Continuar a la siguiente etapa**.\n\n3. **Etapa 3:**\n   - En este paso final, verifique nuevamente los cursos seleccionados e ingrese las autorizaciones correspondientes en sus respectivas áreas y módulos. Haga clic en **Guardar y Continuar**.\n   - Lea detenidamente las indicaciones en Pantalla de Verificación:\n      - Acepte el aviso.\n      - Verifique la Matriz (total asignaturas: 0, 100% del módulo 1).\n      - Si todo está correctamente seleccionado, haga clic en **ACEPTAR**.\n      - Se le mostrará la matriz de resumen de cursos en el módulo en el que se encuentra. Si es correcto, haga clic en **Confirmar registro**.\n\nFinalmente, el sistema le presentará la tabla con el resumen de su ciclo académico. Revise los detalles finales (total créditos, créditos aprobados, débito de permanencia y créditos a declarar) y presione el botón **GUARDAR**. Una vez realizado esto, el sistema actualizará y finalizará el proceso.\n\nQuedo a su disposición ante cualquier otra consulta durante su desarrollo académico.",
+    "tiempo_total_ms": 15623.842300003162,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 15623.842300003162,
+    "tokens_totales": 264,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente/estudiante, reciba un cordial saludo de bienvenida. Con mucho gusto le proporciono la información solicitada para el seguimiento de los pagos académicos.\n\nPara verificar el estado y validar la información de pago directamente en el sistema, le recomendamos seguir los siguientes pasos:\n\n1. Ingrese a su **Plataforma Virtual** mediante sus credenciales (nombre de usuario y contraseña).\n2. Haga clic en la opción **SEGUIMOS PAGO**.\n3. Ubique el detalle correspondiente a su obligación académica (por ejemplo, matrícula, derechos de título, créditos académicos) y verifique las siguientes secciones:\n    * **Estado:** Confirmar si la obligación se encuentra marcada como A DERECHO, A PAGAR, O SALDADA.\n    * **Validez:** Verifique que la fecha de vencimiento no haya expirado.\n    * **Desglose:** Revise el detalle del pago realizado y verifique si el pago está efectivamente reflejado y validado por el banco.\n\nEn caso presente alguna discrepancia o inconveniente durante su consulta, le sugerimos comunicarse al área de Recaudación a través del teléfono 0523 6472.\n\nAgradeciendo su consulta, quedamos a su entera disposición.",
+    "tiempo_total_ms": 10671.85679999966,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10671.85679999966,
+    "tokens_totales": 166,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, es un gusto saludarle. En mi calidad de asistente virtual oficial de la Universidad Señor de Sipán (USS), le agradezco su interés en la utilización de nuestras herramientas pedagógicas.\n\nSegún lo establecido en el Artículo 26° de nuestro Manual de Derechos y Deberes Académicos, el sistema de nuestro catálogo en línea tiene como objetivo principal facilitar el acceso a la información científica y cultural.\n\nCon base en esta normativa, le comparto los principales alcances de las herramientas digitales para la búsqueda bibliográfica:\n\n1. **Acceso Amplio a Materiales Académicos:** El sistema permite la recuperación de obras de consulta, artículos de revistas, libros electrónicos, tesis y tesinas, tesis doctorales y predoctorales, así como otros trabajos derivados de investigación y consulta bibliográfica registrados en la USS y otras instituciones afiliadas.\n2. **Integración de Repositorios:** Centraliza el acceso a los recursos bibliográficos tanto de la institución como de repositorios externos como DOAJ, E-Libro, E-Book.\n3. **Licencias de Uso (Acceso Abierto):** Promueve el acceso libre y abierto al conocimiento, facilitando la lectura de textos académicos, tesis y materiales educativos digitales alojados en los repositorios institucionales.\n4. **Identificación de Contenidos:** Permite visualizar datos clave del autor, título, editorial, editoriales, tipo de contenido (eBook, ebook, pdf) y detalles de la licencia, facilitando su correcta orientación en la selección de lectura.\n5. **Gestión de Acceso:** El sistema gestiona el acceso mediante las credenciales institucionales de la USS para los docentes y estudiantes, facilitando la correcta vinculación de fuentes para el trabajo académico.\n\nLe sugiero consultar el recurso del manual interno y la documentación adicional alojada en el repositorio de recursos educativos digitales de la universidad para guiar los detalles exactos sobre la navegación y uso de nuestras bases de conocimiento. Quedo a su completa disposición para cualquier otra consulta sobre los recursos educativos de nuestra casa de estudios.",
+    "tiempo_total_ms": 15156.877599998552,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 15156.877599998552,
+    "tokens_totales": 302,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Claro que sí, estimado docente. En el sistema de gestión académica y financiera de la Universidad Señor de Sipán (USS), los estudiantes tienen múltiples opciones para verificar su estado antes de la matrícula, tales como:\n\n* **Estado de Deuda:** Ingresando al menú **Estado Financiero** y haciendo clic en **Consulta**, podrán consultar de forma detallada su situación económica.\n* **Contracciones de Derecho de Matrícula:** Dentro del **Panel de control**, podrán revisar el estado de la obligación económica total, la retención del segundo pago o las matrículas pendientes.\n* **Documentación:** El módulo de **Matrículas pendientes** detallará específicamente las actividades como el pago de la Primera Cuota, el pago del Costo de la matrícula, los pagos de colegios profesionales, entre otras, y visualizar los montos correspondientes a cada curso académico.\n\nEspero que esta información adicional le sea de gran utilidad para guiar a sus estudiantes de manera efectiva en su proceso. ¡Mucho éxito en su curso de Metodología!",
+    "tiempo_total_ms": 9475.385999998252,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9475.385999998252,
+    "tokens_totales": 155,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo. Es un placer asistirle en su labor académica y administrativa. Conforme a lo establecido en el reglamento de cobranzas de la Universidad Señor de Sipán y el manual de trámites institucionales, el procedimiento oficial para el egresado que requiere una gestión institucional es el siguiente:\n\n**Pasos para la solicitud de servicio institucional:**\n\n1. **Comprobante de deuda:** Debe contar con el comprobante de deuda aprobado en el módulo de pagos para dar continuidad al trámite.\n2. **Pago:** Debe abonar los servicios adeudados en las plataformas institucionales y generar el correspondiente comprobante de pago.\n3. **Solicitud electrónica:** Acceder al módulo de trámites en el Campus Virtual, ubicar el servicio de su interés (ej. expedientes, plan de estudios, egresados, certificaciones), indicar la solicitud deseada y remitirla al departamento de gestión correspondiente.\n4. **Pago de aranceles:** Pagar la tasa correspondiente por el uso de los servicios en los módulos autorizados (consultar la tarifa actual en la Sección XXI).\n\nEs importante tener en cuenta que la presentación del comprobante de pago debe realizarse dentro del plazo establecido por la normativa vigente para evitar desestimar la solicitud de atención administrativa.\n\nEspero que esta información le sea de gran utilidad para orientar adecuadamente al egresado. Quedo a su entera disposición para cualquier consulta adicional.",
+    "tiempo_total_ms": 12026.793400000315,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12026.793400000315,
+    "tokens_totales": 213,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, es un gusto atender su consulta en su calidad de docente tutor.\n\nConforme lo estipulado en el Artículo 60° del Reglamento del estudiante de la Universidad Señor de Sipán (USS), los estudiantes autorizados a cursar las asignaturas de la modalidad de segunda oportunidad, deberán cumplir las siguientes directrices de carga académica:\n\n* **Restricción de Matrícula:** No excederán la carga académica máxima de **28 Unidades** en la fase actual del plan de estudios.\n\nEste requisito tiene como finalidad asegurar el avance académico oportuno y la correcta gestión de las asignaturas que se tramitan.\n\nSi requiere mayor detalle sobre las regulaciones académicas o curriculares, no dude en consultarme.",
+    "tiempo_total_ms": 9368.216299997584,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9368.216299997584,
+    "tokens_totales": 108,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Qué gusto saludarte. No te preocupes, estoy aquí para guiarte paso a paso en el manejo de tu plataforma académica.\n\nPara realizar las modificaciones de archivos en Aula Virtual, sigue estos sencillos pasos:\n\n1. **Seleccionar el Archivo:**\n   Ubica el archivo que deseas modificar en el listado de cursos y haz clic sobre su nombre para abrir su vista de detalles.\n\n2. **Cambiar Nombre del Archivo:**\n   - En la barra superior de la interfaz de Aula Virtual, ubica la opción **Cambiar nombre** y haz clic sobre ella.\n   - Ingresa el nuevo nombre del archivo en la casilla correspondiente y haz clic en el botón **Guardar**.\n\n3. **Configurar la Descarga (Ajustes de descarga):**\n   - Para configurar las opciones de descarga (como permitir descargar la imagen o si permitir la descarga de más de un archivo), haz clic en el botón **Opciones** que se encuentra cerca del menú de descarga.\n   - Aparecerá una ventana modal con las opciones disponibles:\n     - **Permitir descarga:** Permite descargar el archivo (aparece el ícono de una flecha hacia abajo).\n     - **No permitir descarga:** No permite descargar el archivo (aparece un ícono de una flecha circular tachada).\n     - **Guardar con:** Permite descargar el archivo utilizando el nombre original con un formato Zip (para múltiples archivos, la opción es **Guardar como un archivo Zip**).\n\n¡Listo! Siguiendo estos pasos podrás gestionar perfectamente tus archivos en nuestra plataforma. Si tienes alguna otra consulta, avísame con gusto.",
+    "tiempo_total_ms": 13584.264800003439,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13584.264800003439,
+    "tokens_totales": 235,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡No te preocupes, entiendo perfectamente tu urgencia! Para ayudarte a gestionar tu préstamo de libros de manera ágil, sigue estos sencillos pasos en el Campus Virtual:\n\n1. Dirígete a la sección de la **Biblioteca**.\n2. En la pestaña **Buscar y elegir** haz clic en **Buscar en línea** para acceder al catálogo en línea (la plataforma).\n3. Utiliza el buscador de títulos y la barra de filtro lateral con opciones como asignatura o ISBN para localizar los materiales necesarios.\n4. En el panel de resultados, revisa los libros consultados y haz clic en **Añadir al carrito** para sumar los materiales que vas a solicitar al sistema.\n5. Al finalizar la selección de tus materiales, accede al resumen final, verifica el estado de disponibilidad y revisa los detalles de tus referencias antes de hacer clic en **Comprar**.\n6. El sistema te redirigirá al formulario para que elijas la modalidad de retiro en la biblioteca o puntos de entrega designados.\n\nTenmos por confirmada tu solicitud y quedo a tu entera disposición en caso te requieras de alguna otra orientación institucional.",
+    "tiempo_total_ms": 11811.534699998447,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11811.534699998447,
+    "tokens_totales": 177,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, es un placer asistirlo. Agradezco mucho su paciencia. Para validar su acceso en la plataforma del Campus Universitario y asegurarnos de que todo funcione correctamente, por favor siga los siguientes pasos según el protocolo institucional:\n\n1. Ingresé al sistema institucional ingresando la dirección URL institucional oficial.\n2. Localice y complete los campos de usuario y contraseña correspondientes, haciendo uso de los caracteres de inicio de sesión que le fueron asignados en su matrícula.\n3. Para finalizar el proceso de validación, haga clic en el botón **Ingresar**.\n4. Observe atentamente la pantalla principal para visualizar el menú de navegación (Inicio, Registros Académicos, Mensajes) y el Panel de Bienvenida en su interfaz.\n\nQuedo a su entera disposición en caso necesite asistencia adicional con sus trámites académicos o tecnológicos. ¡Que tenga un excelente día!",
+    "tiempo_total_ms": 11238.3078999992,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11238.3078999992,
+    "tokens_totales": 133,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente, muy buenos días. Con mucho gusto le brindo la información requerida para apoyar su labor docente.\n\nDe acuerdo con el Artículo 5° del reglamento académico de la Universidad Señor de Sipán, para el otorgamiento de la certificación de Bachiller, el estudiante debe cumplir con los siguientes criterios:\n\n1. Haber cursado la totalidad del plan de estudios, haber recibido todas las asignaturas y actividades correspondientes, incluyendo la realización de Proyectos de Investigación o Proyectos de Práctica Profesional en la IESS, el sector público, el sector privado o el sector social.\n2. Contar con un mínimo de 34 créditos aprobados.\n3. Haber entregado el Plan de Estudios de manera oportuna.\n4. Obtener una evaluación satisfactoria de la asignatura de Matemáticas, Realidad, Educación para la Ciudadanía y Gestión, y una calificación mínima de 60% en las asignaturas electivas (a excepción de la última).\n5. Haber verificado el otorgamiento del título de Profesor de educación básica regular o de enseñanza media de su colegio de origen o de un centro de formación técnica de acuerdo con las disposiciones del artículo 3° del Decreto Supremo 004-97-ED/MINEDU.\n\nEspero que esta información le sea de gran utilidad para su labor educativa.",
+    "tiempo_total_ms": 11550.788199994713,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11550.788199994713,
+    "tokens_totales": 196,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Con mucho gusto, estimado docente. De acuerdo con la normativa vigente en la Universidad Señor de Sipán y en concordancia con el Artículo 61 de la Ley Universitaria, los programas de educación superior incluyen la inclusión de la certificación en habilidades esenciales y el Programa de Acreditación para el programa de Informática y Tecnologías de la Información.\n\nRespecto a sus preguntas específicas, las facultades responsables de la regularización de los programas de acreditación y sus contenidos son las siguientes:\n\n1. **Facultad de Ciencias de la Salud (FCS):** Responsable del desarrollo del Programa de Acreditación en Ciencias de la Salud.\n2. **Facultad de Ciencias de Ingeniería y Desarrollo Tecnológico:** Responsable del programa de acreditación del programa académico de Ingeniería en Tecnología.\n3. **Escuela de Posgrado:** Responsable de la elaboración del plan de planes de estudios.\n\nAdicionalmente, el **Centro de Acreditación de la Universidad Señor de Sipán** es el ente encargado de la evaluación de los programas institucionales y emite las directivas del Consejo Directivo.\nQuedo a su completa disposición para cualquier consulta adicional que requiera respecto a los procesos académicos de nuestra casa de estudios.",
+    "tiempo_total_ms": 10492.906599996786,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10492.906599996786,
+    "tokens_totales": 184,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Entiendo tu preocupación, estamos aquí para aclararlo y asegurarnos de que todo esté correcto! La pantalla te muestra el detalle de tu proceso de matrícula y los créditos académicos que necesitas registrar. A continuación te detallo lo que significa cada sección:\n\n1. **Datos Generales:**\n   Aquí se ubican tu código institucional, nombre, apellidos, tipo de estudiante, género, escuela, programa académico, ciclo, periodo académico (ej. Ciclo: SIII, Periodo: III - 2024) y los datos de emergencia correspondientes.\n\n2. **Datos Escolares:**\n   Contienen la información sobre tu cédula, documento de identidad, estado civil y domicilio. Si es aplicable, también muestra los datos de tu parentesco y centro de origen.\n\n3. **Criterio Acreditación (Pre-Grado y Posgrado):**\n   Esta es una sección específica que te indica la situación en la que te encuentras en el proceso de acreditación.\n   *   **Ciclo Pre-grado:** Si ves el campo \"Acreditación\", implica que estás en los pasos iniciales de acreditación de tu pre-grado.\n   *   **Acreditación de Segunda:** Este campo aparece si aplicara tu situación al posgrado.\n\n4. **CRÉDITOS REGULARES (Pre-grado):**\n   Se refiere a los créditos que necesitas aprobar obligatoriamente para acreditar el ciclo. Esta tabla contiene tus cursos y créditos obligatorios, entre ellos los creditos de Promedio, Segunda Lectura, Segunda Continuación, Especialización, Posgrado, Tesis y Servicio Social.\n\n5. **CRÉDITOS ADICIONALES (Posgrado):**\n   Esta sección muestra los requisitos de posgrado. Incluye los créditos de posgrado, que se calculan en base a tu nota de aprobación y tus asignaturas de estudio.\n\nEspero que esta información te ayude a visualizar el proceso de matrícula. Si deseas, puedo guiarte sobre cómo descargar o visualizar tu plan de estudios directamente desde el sistema.",
+    "tiempo_total_ms": 14835.480399997323,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 14835.480399997323,
+    "tokens_totales": 265,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Entiendo tu consulta. No te preocupes, no has sido sancionado, simplemente se debe regularizar la deuda según nuestro reglamento interno. La mora académica se calcula de la siguiente manera:\n\nSe suma un monto fijo de mora diaria al total adeudado en caso de pago extemporáneo. Este recargo se calcula aplicando una tasa diaria de acuerdo a la programación establecida en nuestro reglamento de cobro. El plazo máximo para la regularización es de 20 días calendario contados desde el vencimiento. Por favor, dirígete a la sección de Cobranza del Centro de Estudiantes para revisar el cronograma específico y ponerte al día con los montos correspondientes.",
+    "tiempo_total_ms": 9059.348099995987,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9059.348099995987,
+    "tokens_totales": 104,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Excelente! No te preocupes, es muy sencillo ubicar el catálogo de nuestra universidad. Para acceder rápidamente al Catálogo en línea:\n\n1. Dirígete a la pantalla principal de tu curso.\n2. En la barra de herramientas superior, ubica el menú de secciones.\n3. Haz clic en el ícono o la etiqueta **Catálogo Online** ubicada en la sección de \"REPRODUCCIÓN/RECURSOS\".\n\nAl hacerlo, podrás usar la barra de búsqueda para buscar tus títulos bibliográficos favoritos sin salir de tu navegador. ¡Listo para que encuentres tu libro al instante!",
+    "tiempo_total_ms": 7948.183499996958,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 7948.183499996958,
+    "tokens_totales": 85,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo de parte de SipánGPT, el Asistente Virtual Oficial de la Universidad Señor de Sipán (USS). Con mucho gusto le comparto la guía oficial para realizar la rectificación en línea de su ciclo académico.\n\nPara acceder de manera correcta al servicio, es indispensable cumplir con los siguientes pasos establecidos en nuestro manual institucional:\n\n1. Ingrese al portal web oficial de la universidad: [https://www.uss.edu.pe/](https://www.uss.edu.pe/).\n2. En la página principal del sistema académico, haga clic en la opción \"Sección Académica\".\n3. Haga clic en la opción correspondiente al centro de estudiantes y seleccione \"SECCIÓN ACADEMICA\" según corresponda.\n4. Seleccione el ciclo académico vigente, ingrese a las credenciales en las interfaces correspondientes (ej. EPRESA para docentes, Student Portal para alumnos) o diríjase a su aula virtual para revisar los parámetros de larectificación.\n\nFinalmente, en la pantalla correspondiente, seleccione la opción:\n**Acepto las reglas de la Facultad de Ciencias y Negocios, Ingeniería de la Salud, Escuela Profesional de Ciencias de la Salud y/o la Facultad de Ingeniería de la Escuela Profesional de Ingeniería Industrial o Electrónica** y en el caso del primer cambio de sección la siguiente opción: **SECCIÓN ACADEMICA.**\nHaga clic en el botón **Actualizar cambios** para continuar con la modificación.\nAsegúrese de hacer clic en **ACEPTAR LAS REGLAS DE LA FACULTAD**.\n\nEsta guía de paso es el procedimiento oficial que exige la institución para dar cumplimiento al requisito de rectificación de matrícula. Quedo a su completa disposición en caso requiera asistencia adicional.",
+    "tiempo_total_ms": 14024.314599999343,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 14024.314599999343,
+    "tokens_totales": 245,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Hola. Con gusto te ayudo a revisar los detalles. Para poder verificar correctamente la calificación del Producto Académico 1, recuerda que debes fijarte en los siguientes criterios y su puntaje máximo:\n\n* **Argumentación y Estructura del Plan:** 10 puntos.\n* **Revisión bibliográfica:** 10 puntos.\n* **Criterios de presentación (uso de portadas, limpieza, fuente y tipografía):** 10 puntos.\n* **Contenido y resultados obtenidos:** 10 puntos.\n* **Argumentación, conclusiones y recomendaciones:** 10 puntos.\n\nAsegúrate de que los estudiantes comprendan que al obtener la calificación máxima en estos cinco indicadores, alcanzarán el puntaje total de 50 puntos.",
+    "tiempo_total_ms": 8846.515000004729,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 8846.515000004729,
+    "tokens_totales": 94,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, le informo que de acuerdo con el manual oficial de cobranza de la Universidad Señor de Sipán, en caso de optar por la modalidad de pago presencial, la institución habilita un máximo de 5 cuotas que pueden ser programadas por cada ciclo académico. Le sugerimos realizar el pago del valor correspondiente a su ciclo dentro de las condiciones estipuladas en el reglamento de pagos para evitar trámites administrativos adicionales. Quedamos a su entera disposición para cualquier consulta adicional.",
+    "tiempo_total_ms": 8761.210600001505,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 8761.210600001505,
+    "tokens_totales": 80,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Mucho gusto! Con mucho gusto le proporciono el detalle de las tasas correspondientes a su solicitud para la Escuela Profesional de Arquitectura (Ciclo Académico 2024-II, de acuerdo al Acuerdo de Cobranza 001-1280-2008-USS):\n\n*   **Pago al Contado con Descuento:** S/. 7,845.00\n*   **Fraccionamiento:**\n    *   **2 cuotas:** S/. 4,845.00\n    *   **3 cuotas:** S/. 2,615.00\n    *   **5 cuotas:** S/. 1,615.00\n    *   **6 cuotas:** S/. 1,307.50\n\nEspero que esta información le sea de utilidad para su planificación financiera. Quedo a su entera disposición ante cualquier consulta adicional que requiera sobre sus trámites académicos.",
+    "tiempo_total_ms": 9715.802399994573,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9715.802399994573,
+    "tokens_totales": 89,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Excelente, estimado docente! Con gusto le guiaré paso a paso para acceder a esta importante información de asistencia.\n\nEn la pantalla principal de **Gestión Docente** del Campus Virtual, usted visualizará un menú de opciones con las diferentes secciones académicas y administrativas del sistema. Para visualizar el Reporte de Asistencia:\n\n1. Haga clic en el menú lateral con la opción: **Asistencias** (este apartado se encuentra ubicado bajo la sección de Servicios Académicos y Gestión Documental).\n2. Una vez dentro de esta sección, se le presenta el historial de registro de asistencia según el periodo académico y la periodicidad. Puede visualizar los reportes por periodo o por mes seleccionado.\n\nEspero que esta guía le sea de gran utilidad para llevar un control detallado de su asistencia. Si requiere alguna otra asistencia adicional en el Campus Virtual o en las normativas institucionales, estoy a su completa disposición.",
+    "tiempo_total_ms": 9539.431199998944,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9539.431199998944,
+    "tokens_totales": 144,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) profesor(a), muy buenos días. Es un gusto saludarlo y felicitar su labor docente en la universidad. Con mucho gusto le proporciono la información detallada sobre los recursos de investigación disponibles para el uso de los estudiantes a través del Sistema de Catálogo en Línea.\n\nEl Sistema de Catálogo en Línea de la USS le permite acceder al catálogo de la biblioteca virtual, así como a las bases de datos especializadas disponibles. Entre los recursos más importantes de acceso abierto y pago que puede recomendar a sus estudiantes se incluyen:\n\n1. Bases de datos de investigación internacional:\n   - Web of Science\n   - Scopus\n   - Scopus (con acceso a artículos de vanguardia en diversas especialidades).\n2. Bases de datos de bases de datos editoriales:\n   - EBSCOhost\n   - EBSCO Business Link\n   - E-SAGE\n   - ScienceDirect\n   - JSTOR\n   - Elsevier\n   - SpringerLink\n   - ProQuest\n3. Bases de datos de repositorios y otros recursos:\n   - DOAJ (Directory of Open Access Journals)\n   - Google Scholar.\n\nAsimismo, puede realizar consultas de forma directa sobre el estado de la bibliografía académica, colecciones especializadas y también se recomienda el uso de las herramientas de gestión de referencias y citas disponibles para mejorar el manejo del trabajo de investigación en sus cursos. Quedo a su completa disposición para cualquier otra consulta académica o institucional.",
+    "tiempo_total_ms": 12338.35309999995,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12338.35309999995,
+    "tokens_totales": 215,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo de mi parte. Es un placer saludarlo y colaborar en la labor pedagógica de nuestra prestigiosa institución.\n\nEn el marco del Plan de Desarrollo Académico de la Universidad Señor de Sipán, a través de las herramientas de acceso abierto disponibles en nuestro sistema de catálogo digital (e-Revista), los estudiantes tienen la valiosa oportunidad de acceder de forma gratuita a diversas bases de datos y revistas científicas para el desarrollo de sus proyectos de investigación y el avance de sus estudios.\n\nLas plataformas disponibles incluyen entre otras:\n* **SciELO:** Base de datos y portal de revistas de Ciencias Sociales y Humanidades.\n* **Redalyc:** Plataforma de acceso abierto de investigación y producción científica en América Latina, el Caribe, España y Portugal.\n* **Google Scholar (Google Académico):** Buscador de literatura científica.\n* **REDALYC:** Portal de acceso abierto a revistas de las Américas y el Caribe, con foco en la ciencia y la tecnología.\n* **ScienceDirect:** Plataforma de acceso a revistas y congresos de las editoriales Elsevier.\n* **Discovery/EBSCO:** Otras bases de datos de referencia y literatura científica internacionales que cuentan con convenio con el sistema institucional.\n\nLos estudiantes pueden ingresar a estas plataformas desde el portal institucional en la sección de Búsqueda de Revistas científicas. Esta disposición institucional refuerza el compromiso de nuestra universidad con la promoción de la investigación y el acceso abierto.\n\nQuedo a su completa disposición para cualquier otra consulta académica o técnica.",
+    "tiempo_total_ms": 11678.99000000034,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11678.99000000034,
+    "tokens_totales": 239,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente, reciba un cordial saludo de bienvenida. Es un gusto apoyarle en su gestión institucional.\n\nPara acceder al entorno de aprendizaje AULAUSS desde la plataforma de la USS, por favor siga estos pasos:\n\n1. Ingrese a la página principal de AULAUSS (la dirección ya tiene el logotipo y la URL institucional: `https://aulaucss.uss.edu.pe`).\n2. En el cuadro de acceso ubicado en la interfaz central, ubique la ventana emergente de inicio de sesión.\n3. Haga clic en el botón verde **Ingreso** para acceder al sistema.\n4. Si le aparece alguna advertencia respecto a la seguridad SSL, ingrese a su navegador web preferido.\n\nLe recomendamos utilizar navegadores modernos como Google Chrome, Firefox, Microsoft Edge o Mozilla Firefox para una correcta visualización y funcionalidad de la interfaz.\n\nSi experimenta alguna dificultad adicional, quedo a su entera disposición para asistirlo.",
+    "tiempo_total_ms": 9683.675799999037,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9683.675799999037,
+    "tokens_totales": 136,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente, reciba un cordial saludo de mi parte. Con mucho gusto le brindo la información oficial referente a la conformación y el rol del jurado evaluador según el Reglamento de Posgrado de la Universidad Señor de Sipán.\n\nEl jurado evaluador se conforma de acuerdo al Artículo 30º del reglamento y debe contar con una composición de tres (3) miembros para garantizar la objetividad del proceso de evaluación.\n\nLos integrantes del jurado son:\n\n1.  **Presidente:** A cargo de liderar la evaluación del trabajo de investigación.\n2.  **Tesorero:** Apoyando en la revisión del contenido académico.\n3.  **Miembros restantes:** Cuatro (4) docentes universitarios o académicos, según el área y pertinencia.\n\nLas principales funciones del jurado son:\n\n*   Revisar las ponencias y propuestas de investigación ante los cuales el estudiante deberá sustentarlas.\n*   Evaluar la metodología utilizada, la pertinencia temática, la originalidad, la solidez del contenido científico, el rigor metodológico y la sustentación del alcance de las propuestas de investigación, o de las tesis de maestría y doctorado, de conformidad con el plan institucional.\n*   Proponer al director del programa el informe de evaluación correspondiente, para lo cual los miembros emiten un veredicto de aprobar o rechazar el trabajo.\n\nAgradezco su consulta académica. Quedo a su entera disposición para cualquier otra consulta.",
+    "tiempo_total_ms": 12280.69079999841,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12280.69079999841,
+    "tokens_totales": 209,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo. Es un placer apoyarle en sus labores académicas. Para informarle oficialmente sobre la normativa académica vigente en la Universidad Señor de Sipán, le comparto el artículo pertinente del Reglamento de Estudiantes:\n\nDe acuerdo con el Artículo 27°, la matrícula académica del estudiante deberá registrarse con una carga mínima de **12 unidades** (en su modalidad regular) y la máxima de **22 unidades** (en caso de estudios intensivos). Además, la matrícula se establece siempre que el estudiante se encuentre al día con los pagos correspondientes.\n\nQuedo a su completa disposición para cualquier otra consulta académica que requiera.",
+    "tiempo_total_ms": 9053.687899999204,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9053.687899999204,
+    "tokens_totales": 101,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Estimado(a) estudiante, buenos días! Qué gusto saludarle. Es un placer asistirlo con su consulta sobre el acceso a nuestras plataformas institucionales.\n\nConforme a los manuales oficiales de la universidad, los pasos y la dirección web oficial son los siguientes:\n\n1. Ingresar la dirección web oficial: `https://www.uss.edu.pe/`\n2. Ubicar la interfaz de acceso del Campus Virtual que presenta el logotipo oficial de la USS.\n3. Ingresar a la opción de acceso al sistema utilizando el nombre de usuario (ej. `USUARIO`) y la contraseña correspondiente para ingresar con éxito a sus cursos.\n\nEste proceso le permitirá acceder a todos los recursos pedagógicos y académicos del Campus Virtual. Si requiere asistencia adicional en el uso de alguna otra plataforma, estamos a su completa disposición.",
+    "tiempo_total_ms": 8559.6588000044,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 8559.6588000044,
+    "tokens_totales": 121,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Excelente, doctor. Con mucho gusto lo guiaré en estos últimos pasos de configuración de su actividad evaluativa en el Aula Virtual. Para configurar el recurso de cuestionario correctamente de acuerdo con los manuales de la USS, siga los siguientes pasos:\n\n1. **Definir las fechas y horas:** Ingrese las fechas de apertura y cierre del cuestionario según el cronograma de su asignatura y la normativa institucional.\n2. **Número de intentos:** Ingrese la cantidad máxima de intentos que podrán realizar los estudiantes.\n3. **Opciones de visualización:** Configure la vista que se mostrará a los estudiantes respecto a sus intentos anteriores (opciones como: ¿( )Mostrar resultados de intentos anteriores; 0 ( ) Mostrar lista de respuestas; o No mostrar ninguna).\n4. **Configuración de preguntas:** En la sección de \"Configuración de preguntas\", verifique que haya habilitado las opciones de visualización de respuestas.\n5. **Modo de envío:** Determine si desea o no restringir el envío de respuestas en el sistema.\n\nFinalmente, haga clic en el botón verde **Guardar cambios**. Una vez ingresada esta información, el sistema mostrará una advertencia de aviso. En caso se configure en **Mostrar opciones de revisión**, el cuestionario aparecerá al finalizar el periodo de evaluación, garantizando la seguridad y privacidad de los datos académicos conforme a los lineamientos de nuestra universidad.\n\nQuedo a su disposición para cualquier otra consulta.",
+    "tiempo_total_ms": 11806.537500000559,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11806.537500000559,
+    "tokens_totales": 218,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente, es un placer saludarle. Es una excelente labor la que está realizando para la actualización curricular de su curso. Con gusto le brindo la guía detallada para el acceso y búsqueda en el sistema digital **eBooks 7-24**:\n\n1. **Inicio de sesión:**\n   a. Ingrese a la plataforma **Campus Virtual** de la USS.\n   b. En la sección de Recursos Educativos, seleccione la opción **eBooks 7-24**.\n   c. Ingrese sus credenciales de acceso institucional.\n   d. En la pantalla de inicio, puede visualizar la lista de títulos disponibles para su búsqueda.\n\n2. **Funcionalidad de búsqueda:**\n   a. Haga clic en la pestaña **BUSCAR** para activar la barra de filtros de búsqueda.\n   b. Utilice los campos de filtrado laterales (criterios) como: `Año`, `Editorial`, `ISBN`, `Autor`, `Asignaturas` o `Tipo de texto` para refinar los resultados de acuerdo a sus requerimientos específicos.\n   c. En caso necesite realizar una búsqueda libre, despliégase al campo `Buscar: Texto` y escriba la palabra o frase que desee encontrar entre los títulos disponibles.\n\n3. **Visualización de materiales:**\n   a. Haga clic en los resultados que le interesen (por ejemplo, \"Electricidad y Magnetismo\").\n   b. Visualice la portadilla del libro (portada, datos bibliográficos y créditos).\n   c. Si requiere revisar el contenido bibliográfico, haga clic en el botón **Vista previa** o **Ver sin pagar** (si aplica) para acceder al contenido digital.\n\nLe sugiero aprovechar las herramientas de filtrado institucional para optimizar sus hallazgos. Quedo a su completa disposición en caso requiera asistencia adicional.",
+    "tiempo_total_ms": 12610.879100000602,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12610.879100000602,
+    "tokens_totales": 237,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Hola. Entiendo perfectamente tu preocupación con los sistemas en línea. No te preocupes, aquí te explico exactamente cómo gestionar el pago de manera segura y eficiente en el Campus Virtual de la universidad.\n\nPara programar los servicios académicos y de salud a través de la plataforma, sigue estos pasos:\n\n1. Ingresa al sistema **Campus Virtual** con tus credenciales.\n2. Ubica la sección de **Servicios**.\n3. Selecciona entre las opciones disponibles: **Cursos en línea** o **Atención al estudiante y matrícula**.\n4. Haz clic en la pestaña o curso deseado, visualiza el calendario de actividades del ciclo académico y haz clic en el botón **Pre-Matrícula en línea**.\n5. Revisa la solicitud de pre-matrícula en pantalla: verifica el detalle de servicios del ciclo y las fechas de la sesión de pago.\n6. Finalmente, haz clic en el botón verde con el texto **Aceptar** para continuar con la transacción de manera segura.\n\nTe sugiero estar atento a los montos a pagar y a las fechas límite establecidas en la plataforma. Si tienes alguna duda específica sobre el monto o la interfaz, avísame y lo revisamos juntos.",
+    "tiempo_total_ms": 10002.599800005555,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10002.599800005555,
+    "tokens_totales": 182,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Entiendo perfectamente que el reglamento pueda generar dudas, pero no te preocupes, aquí te aclaro los puntos clave sobre las modalidades de elaboración de tesis en la Universidad Señor de Sipán.\n\nSegún el reglamento de grado y promoción, los estudiantes de pregrado pueden optar por las siguientes modalidades:\n\n1. **Trabajo de tesis independiente:** Realizado de forma individual con apoyo docente y personal de asesoría, siendo recomendable para guiar una línea de investigación específica.\n2. **Trabajo de tesis en equipo:** Desarrollado en equipo con el acompañamiento de un docente.\n\nAdemás, es importante recordar que cualquiera de estas modalidades se debe presentar y aprobar ante el comité de grado correspondiente, por lo que es esencial seguir las disposiciones de tu director de tesis y el manual de investigación de tu facultad. ¡Mucho éxito con tu trabajo!",
+    "tiempo_total_ms": 9195.709599996917,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9195.709599996917,
+    "tokens_totales": 135,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo de parte de SipánGPT. Es un gusto orientarle en este proceso administrativo.\n\nSegún el Artículo 3° de nuestra Regulación de Cobranzas y Cobranza, la Universidad Señor de Sipán establece las siguientes directrices para el procedimiento de refundación de colegiatura por error:\n\n1. **Presentación de la Solicitud:** El estudiante podrá presentar una solicitud formal por escrito (en papel membretado de la universidad, si aplica) dirigida al Director de Servicios al Estudiante, detallando los datos correspondientes y abonando por adelantado una tasa administrativa de S/. 5.00 (con el recibo correspondiente).\n2. **Determinación del Reembolso:** El Director de Servicios al Estudiante emitirá el acta de liquidación, indicando de forma expresa y detallada el monto exacto del reembolso al que corresponde hacer referencia el Artículo 18° de la normativa.\n3. **Disposición del Pago:** La Escuela de Administración y Finanzas gestionará el depósito correspondiente del reembolso en la cuenta bancaria indicada por el estudiante.\n\nAgradecemos tener en cuenta que este proceso tiene un plazo máximo de **15 días** para su trámite y no acepta solicitudes que excedan dicho plazo de vigencia académica.\n\nQuedamos a su completa disposición en caso requiera ampliación de esta información.",
+    "tiempo_total_ms": 12830.234099994414,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12830.234099994414,
+    "tokens_totales": 195,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo institucional. Con mucho gusto le comparto los pasos oficiales para acceder al sistema de bases de datos y la plataforma E-Libro, el cual forma parte de nuestro ecosistema digital académico para la promoción de la consulta y recomendación de material bibliográfico.\n\nPara realizar sus gestiones de manera eficiente, deberá seguir los siguientes pasos:\n\n1. Ingrese a la plataforma de inicio de sesión **SIS** (Sistema de Información de Gestión Académica de la USS) con sus credenciales institucionales (usuario y contraseña).\n2. En el menú principal, diríjase a la sección de **Biblioteca Virtual** y ubique la opción **E-Libro - Bibliotecas y Bases de Datos**.\n3. En el sistema de catálogo, despliégase en la pestaña **Consulta Bibliográfica** y utilice el buscador central para explorar y descargar el material bajo la modalidad de libre acceso.\n\nEsta herramienta le permitirá realizar sus requerimientos académicos de manera sencilla y aprovechar los recursos de investigación disponibles para su trabajo académico actual. Quedo a su completa disposición para cualquier otra consulta.",
+    "tiempo_total_ms": 11635.88520000485,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11635.88520000485,
+    "tokens_totales": 169,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente, reciba un cordial saludo. Es un gusto atender su consulta institucional.\n\nPara acceder y visualizar el estado de su Evaluación de Desempeño Docente, por favor siga las siguientes indicaciones dentro de su plataforma institucional:\n\n1. Ingrese a su sistema con sus credenciales de usuario (usuario y clave) y diríjase al menú principal.\n2. Haga clic en la opción **Desempeño**.\n3. En la siguiente pantalla encontrará la tabla de evaluaciones de su ciclo académico. Al hacer clic en **Ver Resultados** podrá visualizar los indicadores según la siguiente tabla:\n    - Años y ciclos\n    - Criterios de evaluación\n    - Nivel de desarrollo alcanzado\n    - Observaciones\n    - Tipo de valoración\n    - Estado\n    - Indicadores de mejora\n    - Observaciones del evaluador\n    - Resultados de la evaluación\n\nSi requiere asistencia adicional o tuviera alguna consulta sobre la configuración de sus permisos, no dude en comunicárnosla.\n¡Mucho éxito en sus labores docentes!",
+    "tiempo_total_ms": 10292.79420000239,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10292.79420000239,
+    "tokens_totales": 147,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado estudiante, reciba un cordial saludo de parte del equipo de Soporte Técnico de la Universidad Señor de Sipán. Lamentamos los inconvenientes que experimenta en el uso de nuestra plataforma académica.\n\nRespecto al inconveniente reportado al intentar acceder a la calificación en el **Foro de Debate y Argumentación**, le informamos lo siguiente:\n\nCuando ubique un mensaje del foro con el icono de bandeja de entrada marcada con una advertencia de la SVII (por ejemplo, un candado, o un aviso de usuario), es una señal de que el docente o facilitador ha compartido material de manera exclusiva o privada con uno o varios miembros del grupo, según el reglamento interno de comunicación de la USS.\n\nLe sugerimos las siguientes acciones para visualizar el contenido:\n\n1. Compartir este detalle con el docente o apoderado del grupo a través del correo oficial USS (doc@uss.edu.pe) para la gestión de los permisos de visualización.\n2. En caso de persistir la dificultad, por favor verifique que ya haya completado la verificación en la semana correspondiente para evitar este tipo de reporte de alertas y revise su acceso a la sección de la clase.\n\nQuedamos a su entera disposición para cualquier consulta adicional.",
+    "tiempo_total_ms": 12000.646200001938,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12000.646200001938,
+    "tokens_totales": 196,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado/a docente, muy buenos días. Es un placer asistirle en su labor pedagógica en la Universidad Señor de Sipán. Con mucho gusto comparto los montos oficiales vigentes para los servicios de secretaría que solicita:\n\n1. **Constancia de Estudios:**\n    * Costo por cada una: S/ 30.00\n    * Costo por dos porotos: S/ 120.00\n\n2. **Visación de sílabos por curso:**\n    * Costo por el servicio: S/ 10.00\n    * Se otorga por cada curso que corresponda, pudiendo cancelar el servicio a través de las diferentes modalidades de cobranza vigentes (cuotas ordinarias, cuotas especiales o pagos únicos según la modalidad de pago aplicable).\n\nEstos montos se encuentran vigentes de acuerdo con el reglamento de honorarios y la normativa institucional vigente. Quedo a su entera disposición ante cualquier otra consulta sobre el sistema académico o la administración universitaria.",
+    "tiempo_total_ms": 10550.082800000382,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10550.082800000382,
+    "tokens_totales": 133,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, no se preocupe, tranquilo(a), que lo solucionamos rápidamente para que pueda avanzar con su tarea. Es un detalle muy común en el Aula Virtual.\n\nPara configurar este sistema de manera que el sistema marque automáticamente la calificación al subir el trabajo, siga estos pasos en su Aula Virtual:\n\n1. En el panel de tu curso, desplácese a la pestaña de **Parámetros del curso**.\n2. Diríjase a la sección **Revisión de trabajos** y haga clic en la pestaña **Ajustes generales**.\n3. Ubique la casilla correspondiente a la opción **Activar revisión automática de trabajos** y cántela para activarla.\n4. Finalmente, verifique que se encuentren marcadas las dos casillas de verificación: **Calificar automáticamente** y **Desactivar la revisión de revisión** y **Establecer la fórmula**.\n\nCon estos pasos, el sistema ya registrará automáticamente la nota basada en el rango de puntuación que usted haya configurado. ¡Mucho éxito con sus actividades en la USS!",
+    "tiempo_total_ms": 10347.983700004988,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10347.983700004988,
+    "tokens_totales": 150,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Hola, estimado docente. Entiendo perfectamente la urgencia de la gestión académica. Con mucho gusto le guiaré paso a paso para obtener el reporte de morosidad utilizando el **Sistema de Gestión Académica**:\n\n1. **Ingreso y Navegación:**\n   * Ingrese a su panel de gestión en el sistema USS, y haga clic en la pestaña **Criba**.\n   * Seleccione el indicador **Deuda o Mora**.\n   * En la ventana emergente que aparece, ubique el campo **Asignatura** y elija la materia correspondiente.\n   * Finalmente, haga clic en **Ver**.\n\n2. **Visualización de Resultados:**\n   * El sistema le mostrará la tabla con la información de los estudiantes, deteniendo el listado con el filtro en curso.\n   * Para visualizar el detalle académico, haga clic en el enlace **[Detalle Académico]** situado al inicio de la tabla.\n\n3. **Exportación al PDF:**\n   * En la pantalla de detalle, ubique la opción **Exportar**.\n   * Seleccione el formato **PDF** y haga clic en el botón **Exportar**.\n   * Finalmente, la solicitud se enviará directamente a su correo institucional para que pueda remitirle la información solicitada.\n\nRecuerde que esta herramienta es una herramienta oficial de gestión para el seguimiento académico y financiero de los estudiantes. ¡Espero que le sea de gran utilidad para sus labores académicas!",
+    "tiempo_total_ms": 13848.243100001127,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13848.243100001127,
+    "tokens_totales": 200,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola, colega! Con gusto te ayudo a orientar a los estudiantes. Para asegurarnos de que lo hagan correctamente según el manual de la USS, este es el procedimiento estándar que deben seguir en el sistema de matrícula:\n\n1. **Acceso al sistema:** Ingrese a la sección correspondiente en el Campus Virtual y ubique la opción de matrículas y registros académicos en el apartado correspondiente.\n2. **Selección del curso:** Haga clic en la opción ** MATRÍCULA DE CURSOS**. (Se mostrará una vista previa de cursos habilitados, disponiendo de botones de **Ingresar** o **Cambiar**)\n3. **Selección de cursos:** Elija los cursos de la especialidad, curso, periodo académico y los requisitos académicos que desee matricularse. Haga clic en el botón **Ingresar**.\n4. **Ingreso de contraseña:** Ingrese su clave y haga clic en ** Ingresar** (se le pedirá el código de seguridad de verificación correspondiente).\n5. **Revisión y Confirmación:** Haga clic en **Matricularme** y revise la tabla de cursos programados antes de ingresar su código de seguridad en el campo designado. Una vez confirmada la información, haga clic en **Ingresar**.\n\nEspero que esta información les sea de gran utilidad para sus estudiantes.",
+    "tiempo_total_ms": 11781.781699995918,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11781.781699995918,
+    "tokens_totales": 187,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Es un gusto saludarlo! Con gusto le guiaré en los pasos necesarios para acceder a la Biblioteca Virtual de la USS. Le sugiero seguir estas indicaciones:\n\n1. Desplácese hasta la sección de Bibliotecas y acceda al apartado de nuestra **Biblioteca Virtual** ubicado en el menú principal.\n2. Al hacer clic en la imagen de la biblioteca, se abrirá una nueva ventana emergente con un campo de inicio de sesión.\n3.Ingrese al campo de usuario su clave (dirección de correo electrónico institucional) y al campo de contraseña la clave de su cuenta con la **terminación @uss.edu.pe**.\n4. Haga clic en el botón \"Ingresar\".\n\nRecuerde que la autenticación en el sistema requiere la clave de usuario y contraseña institucional asignada por el Centro de Informática. Quedo a su completa disposición para cualquier otra consulta académica o técnica.",
+    "tiempo_total_ms": 9827.998200002185,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9827.998200002185,
+    "tokens_totales": 135,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡No te preocupes, vamos a resolverlo rápido para que lo logres sin complicaciones! Para asegurarte de que cumples con los requerimientos institucionales en tu rúbrica, sigue estos pasos:\n\n1. Ve a la pestaña **Requisitos** (justo debajo de la tabla de la rúbrica) y verifica que el campo **SE evalúa en formato de tabla** se encuentre activado.\n2. En el campo **Sistema de evaluación**, asegúrate de que esté seleccionado la opción **Puntuación por niveles** (esta es la opción que te permitirá usar los niveles A, B, C, etc.).\n3. Finalmente, en el campo **Número de criterios**, verifica que ingreses el número adecuado (usualmente un mínimo de 3).\n\nVerifica que todo esté configurado correctamente para que el sistema genere tu rúbrica según los lineamientos del docente. ¡Mucho éxito con tus actividades!",
+    "tiempo_total_ms": 10076.299899999867,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10076.299899999867,
+    "tokens_totales": 129,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Entendido, estimado docente. Para acceder de manera segura al portal institucional desde su navegador, por favor siga estos pasos:\n\n1. Abra su navegador (Google Chrome) y escriba o pegue la siguiente URL oficial: **https://portal.uss.edu.pe**\n2. Haga clic en el botón **Ingresar** (etiqueta en azul).\n3. En la ventana de inicio de sesión que aparecerá, ingrese su correo de estudiante como nombre de usuario.\n4. Ingrese su contraseño y haga clic en **Ingresar**.\n\nDe esta manera accederá de forma segura al sistema de gestión académica, donde podrá visualizar su cronograma docente y la gestión de cursos. Quedo a su entera disposición en caso requiera asistencia adicional.",
+    "tiempo_total_ms": 8918.364299999666,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 8918.364299999666,
+    "tokens_totales": 105,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) docente/estudiante,\n\nReciba un cordial saludo institucional. Es un honor para mí, como asistente de inteligencia artificial de la Universidad Señor de Sipán, guiarle en la orientación académica respecto a sus estudios de maestría.\n\nDe acuerdo con lo establecido en el Reglamento de Dirección Académica y el Título de Matrícula, el proceso para obtener el título de Maestro implica la aprobación de las unidades curriculares correspondientes al plan de estudios correspondiente y el pago de las tasas establecidas. A continuación, le presento las etapas normativas y requisitos esenciales:\n\n1. **Programación de estudios:** Presentación del Plan de Estudios y el Programa de Estudios, cumpliendo con los lineamientos del Directorio del Claustro y las directrices institucionales.\n2. **Registro y Matrícula:** Se procede al registro correspondiente y al pago de la colegiatura correspondiente, según el ciclo académico correspondiente.\n3. **Entrega de las tesis:** Al aprobar la tesis y realizar las labores de investigación necesarias.\n4. **Examen de promoción:** La evaluación de los conocimientos adquiridos mediante la aprobación de las asignaturas.\n5. **Otorgamiento del grado:** Finalmente, una vez evaluados y aceptados los requisitos, la Dirección Académica emite el Título de Maestro.\n\nLe recomiendo consultar el Reglamento de Matrícula de Posgrado, el cual contiene el detalle pormenorizado de las tarifas académicas y administrativas detalladas en el Artículo 17º (Artículo 148º y 149º).\n\nQuedo a su entera disposición para cualquier consulta adicional en el marco de su compromiso académico.",
+    "tiempo_total_ms": 12086.780800003908,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12086.780800003908,
+    "tokens_totales": 233,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Lamento mucho tu urgencia y entiendo perfectamente la premura de conseguir tu uniforme. Como asistente oficial de la Universidad Señor de Sipán, mi base de datos institucional se centra en los servicios académicos, administrativos y de apoyo tecnológico de la USS, no en el comercio minorista de uniformes.\n\nPor lo tanto, desafortunadamente no dispongo de los precios de tiendas externas. Te sugiero revisar los canales oficiales que la universidad facilita para la compra o el préstamo:\n\n1. **Foros de la universidad:** Te recomendamos consultar las publicaciones en el Foro de la USS, donde los estudiantes han compartido referencias de librerías y tiendas afiliadas.\n2. **Material de apoyo:** También puedes consultar el Manual de Material de Apoyo (disponible en nuestra plataforma Campus Virtual).\n\nEspero que esta información te sea de ayuda para completar tu compra de manera exitosa. ¡Mucho éxito!",
+    "tiempo_total_ms": 10349.436300006346,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10349.436300006346,
+    "tokens_totales": 140,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, no se preocupe, aquí le explico el proceso para que se sienta tranquilo(a) y sepa exactamente cómo funciona con seguridad:\n\n1. Ingrese a la sección de pagos correspondiente (por ejemplo, ESSA o ESSA-PRO).\n2. Haga clic en la opción `REALIZAR PAGO`.\n3. Seleccione su método de pago preferido (tarjeta con logo de PayEPESA, bancos, y cajero automático o POS).\n4. Complete los datos en las secciones correspondientes y seleccione `Realizar Pago`.\n\nCuando ingrese los datos, recuerde que el sistema le mostrará una pantalla de espera con el logo de PayEPESA. Es importante **no cerrar la pestaña del navegador** hasta ver la siguiente pantalla de verificación de seguridad, donde se indicará el estado de la transacción en verde o rojo.\n\nSi experimenta inconvenientes o problemas con el sistema de pago, no dude en comunicarlo a su tutor o responsable académico.",
+    "tiempo_total_ms": 10804.30680000427,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10804.30680000427,
+    "tokens_totales": 141,
+    "citas": []
+  }
+]

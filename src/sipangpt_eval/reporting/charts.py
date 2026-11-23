@@ -38,6 +38,18 @@ def _apply_es_bar_formatting(ax: Axes, decimals: int = 1, suffix: str = "") -> N
             ]
             ax.bar_label(container, labels=bar_labels, padding=4, fontsize=10, fontweight="bold")
 
+
+def _place_top_legend(ax: Axes) -> None:
+    """Ubica la leyenda horizontalmente sobre el área de barras para evitar solapamientos."""
+    ax.legend(
+        title=None,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=2,
+        frameon=True,
+        fontsize=10,
+    )
+
 def generate_accuracy_chart(
     metrics: BenchmarkSummaryMetrics,
     pairs: Sequence[EvaluatedPair],
@@ -114,16 +126,17 @@ def generate_accuracy_chart(
         chart_title,
         fontsize=12 if judge_name else 13,
         fontweight="bold",
-        pad=14,
+        pad=34,
     )
     plt.xlabel("Exactitud (%)", fontsize=11, fontweight="bold")
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
     plt.xlim(0, 112)
 
     _apply_es_bar_formatting(ax, decimals=1, suffix="%")
+    _place_top_legend(ax)
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
 
@@ -188,7 +201,7 @@ def generate_latency_boxplot(
         "Latencia Media de Inferencia por Módulo Académico (Segundos)",
         fontsize=13,
         fontweight="bold",
-        pad=15,
+        pad=34,
     )
     plt.xlabel("Tiempo de Respuesta Promedio (Segundos)", fontsize=11, fontweight="bold")
     plt.ylabel("Módulo Evaluado", fontsize=11, fontweight="bold")
@@ -197,9 +210,10 @@ def generate_latency_boxplot(
     plt.xlim(0, max(max_lat * 1.18, 15.0))
 
     _apply_es_bar_formatting(ax, decimals=1, suffix="s")
+    _place_top_legend(ax)
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
 

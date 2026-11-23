@@ -1,0 +1,602 @@
+{
+  "case_1_ft": {
+    "analisis_comparativo": "La referencia indica que el estudiante debe elegir «Pago con Yape» o «Pago con Plin» y seguir un procedimiento distinto para cada billetera. La respuesta menciona Yape, pero sustituye Plin por «orden de emergencia» y dirige al estudiante a realizar una transferencia mediante un QR o datos bancarios de un tercero. No se trata de pasos previos complementarios: ese flujo reemplaza la autorización y la finalización oficiales de ambos pagos.",
+    "omisiones_o_errores": "Para Yape, omite ingresar el celular asociado, obtener en el menú de la aplicación el código de aprobación de 5 o 6 dígitos, ingresarlo en la pasarela y pulsar el botón morado «Yapear» con el monto. Para Plin, omite ingresar el celular asociado, elegir Interbank, BBVA o Scotiabank mediante su logotipo, aprobar el pago en la aplicación bancaria, volver al navegador y pulsar el botón azul «Plinear» con el monto. En su lugar, indica usar un botón genérico «confirmar pago», incompatible con los botones oficiales.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_2_ft": {
+    "analisis_comparativo": "La respuesta identifica los criterios y niveles de logro, pero no explica cómo agregarlos en el Aula Virtual. Para estructurar la calificación, indica que las ponderaciones no deben superar el 100 %. Esa regla no sustituye la validación oficial: los puntajes de la primera columna deben sumar exactamente 20 y cada indicador de la última columna debe valer 0.",
+    "omisiones_o_errores": "Omite los botones «+ Añadir criterio» para crear una fila y «+ Añadir nivel» para crear una columna. Tampoco indica que se debe describir cada nivel de cada criterio y asignarle su puntaje. En lugar de ello, remite a criterios precargados y recomienda limitarse a las categorías de un menú desplegable, lo que desvía al docente del procedimiento para añadir niveles.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_3_ft": {
+    "analisis_comparativo": "La consulta trata de compartir una clase ya programada entre secciones, no de elegir una sección para matricularse. La referencia indica que se debe copiar el ID de la reunión desde «Programación de clases en línea» del curso origen y, en el curso fusionado, pulsar «Importar reunión», pegar el ID y pulsar «Importar». La respuesta sustituye ese procedimiento por instrucciones de matrícula que no permiten compartir la reunión.",
+    "omisiones_o_errores": "Omite la importación por ID, el mensaje de confirmación y la indicación de que la grabación se reflejará automáticamente en las secciones importadas hasta el fin del semestre. Presenta como requisito elegir una sola sección y afirma que la otra queda deshabilitada automáticamente: ese flujo es incompatible con la solución oficial. La posible alerta de horario y la derivación a Ciencias Económicas tampoco se desprenden de la consulta.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_4_ft": {
+    "analisis_comparativo": "La tarifa oficial de segunda matrícula es de S/ 100 por curso presencial. La respuesta indica S/ 590 para ese concepto, es decir, S/ 490 más de lo que corresponde. El error afecta directamente el pago que el estudiante quiere realizar.",
+    "omisiones_o_errores": "No se indica la tarifa correcta ni se precisa que corresponde a la modalidad presencial. Los montos de S/ 790 por primera matrícula y S/ 150 por hora de posgrado no están respaldados por la referencia y no responden a la consulta.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_5_ft": {
+    "analisis_comparativo": "El acceso al portal es un paso previo compatible. El error decisivo es indicar que «Crear Asignatura» genera la ficha: en el flujo oficial, «Agregar Asignatura» incorpora un curso a la prematrícula, pero no la confirma. La respuesta tampoco explica cómo realizar la confirmación final que solicita el estudiante.",
+    "omisiones_o_errores": "Omite «LISTAR CURSOS», «VER SECCIONES» y la selección de sección y grupos de teoría y práctica para cada asignatura. Sustituye esas acciones por una búsqueda con lupa. Para la revisión, indica un flujo de «rechazo y ajuste» en lugar de «Vista Previa» y las opciones «Confirmar Matrícula» o «Editar Matrícula». Tampoco indica que se debe pulsar «ACEPTAR» tras leer la advertencia de que la confirmación es irreversible y la rectificación posterior tiene costo, ni menciona «IMPRIMIR». La referencia no sustenta la afirmación sobre la emisión de Tasa y PGN.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_6_ft": {
+    "analisis_comparativo": "La respuesta identifica los tres campos consultados, pero no proporciona sus valores oficiales. En «Tipo» corresponde seleccionar «Puntuación», no una categoría A2, A3 o A4. En «Calificación máxima» se debe ingresar 20, no elegir libremente un total de puntos. En «Método de calificación», la referencia indica «Rúbrica» o el método alternativo que el docente haya planificado; la respuesta omite «Rúbrica» y presenta la elección como «Automática» o «Manual».",
+    "omisiones_o_errores": "Los ejemplos de 200, 500 y 1000 puntos contradicen la escala vigesimal. Además, se presentan categorías y métodos incompatibles con el procedimiento descrito como si fueran parámetros institucionales. Seguir estas indicaciones llevaría al docente a configurar incorrectamente la tarea.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_7_ft": {
+    "analisis_comparativo": "La referencia distingue entre las condiciones para titularse (art. 7) y los documentos que integran la carpeta (art. 8). La respuesta sustituye ambos componentes por un expediente físico que debe presentarse en mesa de partes. La diferencia es operativa: el graduado podría reunir documentos innecesarios y pagar una tasa judicial por examen de grado en lugar de los servicios exigidos.",
+    "omisiones_o_errores": "Omite el bachillerato registrado en SUNEDU y la condición de haberlo obtenido en la USS, salvo las excepciones del art. 14. Tampoco indica que se requiere una tesis aprobada y sustentada, no tener deudas ni entregas pendientes de documentación o material bibliográfico, y pagar tanto la carpeta de título como la participación en la ceremonia. No identifica la solicitud y el dictamen de expedito según formato, el DNI vigente y legible escaneado al 150 %, ni las dos fotografías tamaño pasaporte de 3,5 × 4,5 cm que se entregan en físico en la secretaría académica correspondiente. En su lugar, exige certificados de antecedentes, cartas, firmas y tasas judiciales, y presenta un flujo de resoluciones que no corresponde a la orientación oficial.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_8_ft": {
+    "analisis_comparativo": "El estudiante ya aceptó la advertencia y solo ve Medicina Clínica I. En esa pantalla corresponde pulsar «VER SECCIONES» y elegir la sección y el módulo. El sistema registra automáticamente las asignaturas en el orden establecido. La respuesta, en cambio, indica marcarlas individualmente con una X, lo que contradice el funcionamiento del curso integrado. También sustituye el botón «Registrar Curso Integrado» por «Guardar y continuar a la segunda etapa», sin indicar que primero se debe aceptar el aviso de culminación de la primera etapa y luego confirmar la matrícula en un segundo mensaje.",
+    "omisiones_o_errores": "Omite la redirección automática a la segunda etapa para continuar con los demás cursos y no aclara que el integrado aparecerá en «Listado de Cursos Prematriculados» sin opción de eliminarlo desde allí. En su lugar, introduce una rúbrica, una matriz con el dato «total asignaturas: 0, 100% del módulo 1», una tercera etapa con autorizaciones y un guardado final. No son detalles complementarios: sustituyen la secuencia oficial por instrucciones incompatibles.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_9_ft": {
+    "analisis_comparativo": "El ingreso con credenciales es compatible como paso previo. El error decisivo es que la respuesta dirige al usuario a «SEGUIMOS PAGO» en vez de indicar la ruta oficial: Gestión Financiera → Detalle Económico → pestaña CRONOGRAMA. Además, presenta «A DERECHO», «A PAGAR» y «SALDADA» como estados de consulta, en vez de indicar que el servicio pagado debe figurar como «CANCELADO» en la tabla.",
+    "omisiones_o_errores": "No se indica que deben cotejarse el monto, el número de cuota y la fecha y hora exactas de procesamiento. Revisar el vencimiento o buscar una validación bancaria no sustituye esa comprobación. La referencia no permite confirmar el teléfono de Recaudación; el veredicto se basa en la ruta y los estados incompatibles, no en ese dato complementario.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_10_ft": {
+    "analisis_comparativo": "La respuesta acierta en la finalidad general del catálogo: facilitar el acceso a literatura académica. Sin embargo, lo describe principalmente como un conjunto de repositorios de acceso abierto. Esa descripción no explica los dos alcances centrales de la referencia: la búsqueda y gestión de material bibliográfico y el acceso directo a bases de datos externas como e-Library, EBSCO y Scopus.",
+    "omisiones_o_errores": "Omite las búsquedas avanzadas, la gestión de favoritos, las solicitudes de material, la consulta del historial de préstamos y la exploración de nuevas adquisiciones. Tampoco informa que el servicio está disponible para administrativos y egresados, además de docentes y estudiantes. En lugar de identificar las bases destacadas por la USS, presenta como integraciones confirmadas DOAJ, E-Libro y E-Book y atribuye al catálogo funciones de visualización de licencias que la referencia no respalda. El problema no es la mera cita del artículo 26, sino la sustitución de las prestaciones verificadas por otras no sustentadas.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_11_ft": {
+    "analisis_comparativo": "La referencia indica que el estudiante puede revisar su estado en el campus virtual antes de matricularse y consultar a Finanzas del Alumno o Admisión si tiene deudas o documentos faltantes. La respuesta evaluada reconoce que deben verificarse el derecho de matrícula y la primera cuota, pero sustituye la orientación oficial por rutas de menú no confirmadas. En particular, presenta una lista de pagos como respuesta a la consulta sobre documentación, sin explicar dónde aclarar qué documento falta.",
+    "omisiones_o_errores": "Omite a Finanzas del Alumno y Admisión como canales de consulta. Atribuye al módulo «Matrículas pendientes» una función de verificación documental, aunque solo describe cobros. Además, introduce la retención del segundo pago y los pagos de colegios profesionales, conceptos sin respaldo en la referencia que pueden confundirse con requisitos para levantar el bloqueo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_12_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que el egresado selecciona el servicio en el Campus Virtual, pero altera el orden del trámite. Según el capítulo IV, artículos 10 y 11, al grabar la solicitud se programa automáticamente la tasa y, desde esa programación, el egresado dispone de 48 horas para pagarla. En cambio, la respuesta exige un comprobante de deuda aprobado y el pago de servicios adeudados antes de solicitar el servicio. Estos requisitos pueden impedir que el egresado inicie correctamente el trámite.",
+    "omisiones_o_errores": "Omite el enlace oficial de acceso, la ruta exacta «PROCESOS EN LÍNEA / trámites», la grabación de la solicitud y la verificación de la tasa en el detalle económico. Sustituye el plazo exacto de 48 horas para pagar por un plazo indeterminado para presentar un comprobante, que es una obligación distinta. Tampoco aclara que la instancia receptora atiende la solicitud después del pago, siempre que se cumplan los requisitos reglamentarios.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_13_ft": {
+    "analisis_comparativo": "La respuesta confunde la tercera matrícula con la modalidad de segunda oportunidad. El artículo 26 del Reglamento de Matrícula permite registrar hasta dos asignaturas en total, incluida la que se cursa por tercera vez. Según el artículo 27, si hay dos o más asignaturas desaprobadas dos veces, el estudiante solo puede registrar una de ellas en ese período. El tope de «28 Unidades» atribuido al artículo 60 no comunica ninguna de estas restricciones y podría llevar al tutor a recomendar una carga no permitida.",
+    "omisiones_o_errores": "El error central es presentar un límite en unidades como sustituto de los límites en número de asignaturas. También se omite el pago de la tasa administrativa en ambos supuestos. Como información complementaria, falta la regla de cuarta matrícula: tras un año de separación temporal, solo se permite cursar una asignatura previamente desaprobada, con autorización mediante Resolución de Facultad; una cuarta desaprobación implica la separación definitiva.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_14_ft": {
+    "analisis_comparativo": "La respuesta no indica cómo entrar a la ventana solicitada. Según la referencia, hay que ubicar el recurso en la sección del curso, abrir el menú de tres puntos o el botón de edición a su derecha y elegir «Editar ajustes». En esa misma ventana se cambia el nombre y se configura «Forzar descarga» en «Apariencia». La respuesta evaluada sustituye esa ruta por una vista de detalles y un menú de descarga separado.",
+    "omisiones_o_errores": "Presenta «Cambiar nombre» en la barra superior y «Opciones» junto al menú de descarga como controles del procedimiento. Las alternativas «Permitir descarga», «No permitir descarga» y «Guardar con» en formato ZIP no equivalen a «Forzar descarga». También omite el botón final «Guardar cambios y regresar al curso».",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_15_ft": {
+    "analisis_comparativo": "La respuesta indica «Biblioteca → Buscar y elegir → Buscar en línea», en lugar de la ruta oficial «SERVICIOS EN LINEA → Catálogo online». Aunque orienta al estudiante a buscar el libro por título, sustituye la solicitud de lectura en sala («Solicitar → Para Sala») por un proceso de compra («Añadir al carrito → Comprar»). El estudiante no recibe la ruta ni las instrucciones necesarias para reservar el libro.",
+    "omisiones_o_errores": "Omite la autenticación en el catálogo con las credenciales del Campus, la opción «Buscar Bibliografía» y la indicación de recoger el libro en SALA 1 en el plazo de 1 día. En su lugar, describe un formulario con puntos de entrega y da la solicitud por confirmada sin que el estudiante la haya realizado.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_16_ft": {
+    "analisis_comparativo": "La respuesta indica correctamente que se deben completar los campos de usuario y contraseña y pulsar «Ingresar». Sin embargo, la instrucción «localice y complete los campos» no explica cómo encontrarlos, que era la petición específica del usuario.",
+    "omisiones_o_errores": "Omite identificar el formulario verde «Campus Universitario» en el centro de la pantalla y precisar que «Usuario» es el campo superior, marcado con el número 2, y «Contraseña» el inferior, marcado con el número 1. Los nombres del menú posterior al acceso y la afirmación de que las credenciales se asignaron en la matrícula no están confirmados por la referencia, pero tampoco la contradicen.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_17_ft": {
+    "analisis_comparativo": "El artículo 5 del Reglamento de Grados y Títulos exige al egresado haber aprobado los estudios de pregrado según su plan curricular. La respuesta habla de haber cursado el plan, lo que no acredita su aprobación. Tampoco equivale realizar un proyecto de investigación o de práctica profesional a presentar un trabajo de investigación cuando corresponda. En lugar de explicar los requisitos del grado académico de bachiller, la respuesta ofrece criterios incompatibles con el artículo.",
+    "omisiones_o_errores": "Omite la aprobación de los cursos extracurriculares, la acreditación de idioma y la acreditación en emprendimiento para ingresantes desde 2021-II. Tampoco indica que el egresado debe estar libre de deudas, no tener documentación pendiente en la Dirección de Registros Académicos ni material bibliográfico por devolver al Centro de Información, y haber pagado tanto la carpeta de bachillerato como la participación en la ceremonia de Graduación y Colación. Atribuye indebidamente al artículo un mínimo de 34 créditos, la entrega del plan de estudios, evaluaciones en asignaturas específicas, un umbral del 60 % en electivas y la verificación de un título de profesor.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_18_ft": {
+    "analisis_comparativo": "La consulta se refiere a la acreditación de conocimientos de los egresados, no a la acreditación de programas académicos. Según la referencia, el artículo 41 del Reglamento de Grados y Títulos de la USS remite al reglamento del Centro de Informática y Sistemas para computación y al reglamento del Centro de Idiomas para inglés. La respuesta evaluada no identifica esa norma ni ninguno de los dos centros.",
+    "omisiones_o_errores": "La cita del artículo 61 de la Ley Universitaria no responde a la pregunta por la norma interna aplicable. Al señalar a dos facultades, a la Escuela de Posgrado y a un supuesto Centro de Acreditación como responsables, la respuesta sustituye las dependencias competentes por otras e induce al docente a orientar mal a los egresados.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_19_ft": {
+    "analisis_comparativo": "La respuesta identifica correctamente los nombres, apellidos y programa académico, pero contradice la referencia en los dos campos centrales de la consulta. Los créditos regulares indican cuántos créditos del plan de estudios ya completó el estudiante, no cuántos necesita aprobar para acreditar el ciclo. Los créditos adicionales indican cuántos créditos opcionales puede tomar según su ciclo y las reglas de la universidad; no son requisitos de posgrado.",
+    "omisiones_o_errores": "Omite la filial asociada al programa, la modalidad de estudio y el significado del promedio ponderado acumulado. Además, atribuye a la pantalla secciones de «Datos Escolares» y «Criterio Acreditación» sin respaldo en la referencia, y afirma erróneamente que los créditos adicionales se calculan según la nota de aprobación y las asignaturas.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_20_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que el interés se calcula diariamente. Sin embargo, los artículos 18 y 19 precisan que se devenga automáticamente desde el día siguiente al vencimiento y se acumula hasta el pago total. El supuesto plazo máximo de 20 días no forma parte de esa regla y puede inducir al estudiante a creer que la mora deja de crecer entonces.",
+    "omisiones_o_errores": "Omite el inicio automático del devengo, su acumulación hasta la cancelación total y los gastos administrativos. Además, presenta sin sustento el recargo como un «monto fijo de mora diaria» y afirma que existe un plazo máximo de regularización de 20 días calendario.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_21_ft": {
+    "analisis_comparativo": "La respuesta identifica correctamente «Catálogo Online», pero lo ubica en «REPRODUCCIÓN/RECURSOS», dentro de un curso. La ruta oficial parte del menú principal del Campus Virtual: «SERVICIOS EN LINEA» → «Catálogo online». La discrepancia afecta precisamente al dato que necesita el estudiante: dónde hacer clic.",
+    "omisiones_o_errores": "La indicación de entrar a un curso y usar su barra superior sustituye la ruta oficial por otra incompatible. Además, la respuesta sugiere que la búsqueda está disponible de inmediato, cuando corresponde volver a ingresar el usuario y la clave al recibir la solicitud y seleccionar «Buscar Bibliografía» en la pantalla de bienvenida.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_22_ft": {
+    "analisis_comparativo": "La referencia indica que, desde «RECTIFICACIÓN DE MATRÍCULA», el estudiante debe pulsar «LISTAR CURSOS» y luego «RECTIFICAR MATRÍCULA». La respuesta evaluada no describe ese flujo: presenta «SECCIÓN ACADÉMICA» como opción para el primer cambio y sustituye el botón «Cambiar Sección» por «Actualizar cambios». No se trata de una ruta previa complementaria, sino de instrucciones incompatibles con la operación solicitada.",
+    "omisiones_o_errores": "Omite pulsar «Seleccionar» junto al curso en «CURSOS MATRICULADOS» y ajustar «SECCIÓN», «MÓDULO», «TEORÍA» y «PRÁCTICA» en «ASIGNATURA A RECTIFICAR». Tampoco menciona «Volver» para cancelar ni explica que un cambio exitoso genera un mensaje de confirmación, cuenta como una modificación y habilita «Iniciar Rectificación de segunda Etapa». En su lugar, presenta la aceptación de reglas de facultad como requisito obligatorio del cambio de sección.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_23_ft": {
+    "analisis_comparativo": "La respuesta no indica que el docente debe comprobar en pantalla el estado «Listo para usar». Además, sustituye los cuatro criterios oficiales, cuyos máximos suman 20 puntos, por cinco indicadores de 10 puntos cada uno. Aplicar esa escala de 50 puntos produciría una calificación incompatible con la rúbrica oficial.",
+    "omisiones_o_errores": "Omite los puntajes oficiales de los niveles 1 a 4: Organización de la información (3; 2,5; 2; 0), Desarrollo del caso práctico (4; 3; 2,5; 0), Resultados obtenidos (7; 5; 3,5; 0) y Orden y organización del trabajo (6; 1,5; 0,5; 0). Tampoco menciona las opciones «Editar la definición del formulario actual» y «Eliminar el formulario actual definido», disponibles si el docente necesita hacer ajustes.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_24_ft": {
+    "analisis_comparativo": "El Reglamento de Cobranza de la USS (PS2-RE.01, versión 08) permite al estudiante de pregrado presencial elegir de una a seis cuotas. La respuesta fija el máximo en cinco, por lo que descarta una opción válida y responde incorrectamente a la consulta principal.",
+    "omisiones_o_errores": "Confunde la modalidad presencial de estudios con una modalidad de pago. Además, omite indicar que el propio estudiante selecciona el número de cuotas en el sistema al registrar su matrícula.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_25_ft": {
+    "analisis_comparativo": "Para Arquitectura, la respuesta indica S/ 7,845.00 al contado en lugar de S/ 2,655.00. También indica S/ 1,615.00 por cada una de las 5 cuotas en lugar de S/ 590.00, y S/ 1,307.50 por cada una de las 6 cuotas en lugar de S/ 491.67. Ninguno de los montos de las modalidades solicitadas coincide con la referencia oficial.",
+    "omisiones_o_errores": "Omite el costo total del ciclo (S/ 2,950.00) y no precisa que el descuento al contado es del 10 %. Añade opciones de 2 y 3 cuotas que la referencia no respalda. El veredicto se basa en los montos contradictorios, no en la cita del acuerdo de cobranza.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_26_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que el reporte puede consultarse por mes, pero sustituye el paso central de la guía oficial: en vez de indicar al docente que seleccione la pestaña «Asistencia» o «Asistencia Detallada», le pide buscar «Asistencias» en un menú lateral bajo «Servicios Académicos y Gestión Documental». Presenta esa ruta como acceso directo al historial, no como un paso previo a la selección de la pestaña oficial. Esto puede desorientar al docente precisamente en la ubicación que necesitaba confirmar.",
+    "omisiones_o_errores": "La ubicación y el nombre del control indicado no corresponden al procedimiento de referencia. Además, mencionar un «periodo académico» o un mes no explica cómo seleccionar el año y el mes en los filtros superiores. Tampoco se indica dónde revisar las marcaciones diarias de ingreso y salida ni el detalle por áreas y minutos no trabajados.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_27_ft": {
+    "analisis_comparativo": "La referencia confirma acceso a e-Library, EBSCO y Scopus. La respuesta identifica Scopus y alude a EBSCO mediante EBSCOhost, pero omite e-Library. Además, presenta otros servicios como accesibles desde el catálogo sin respaldo en la referencia. La distinción es decisiva: el docente pregunta qué recursos puede recomendar por contar con acceso institucional, no qué buscadores o bases de datos existen.",
+    "omisiones_o_errores": "No menciona las búsquedas avanzadas, la gestión de favoritos, el historial de préstamos, las solicitudes de material ni la consulta de nuevas adquisiciones. Duplica Scopus y atribuye al catálogo acceso a servicios como Web of Science, ScienceDirect, JSTOR y ProQuest, así como a herramientas de gestión de citas no confirmadas. El error no es que esos servicios no existan, sino que se afirme su disponibilidad a través de la USS.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_28_ft": {
+    "analisis_comparativo": "La consulta se refiere al acceso directo desde el Catálogo en Línea de la USS. La referencia identifica e-Library, EBSCO y Scopus; la respuesta solo menciona EBSCO, bajo la denominación «Discovery/EBSCO». En lugar de orientar al docente sobre ese catálogo, lo dirige a una sección de búsqueda de revistas y presenta sus recursos como si fueran los del sistema consultado.",
+    "omisiones_o_errores": "Omite e-Library y Scopus. Atribuye al catálogo el nombre «e-Revista» y afirma, sin respaldo en la referencia, que desde «Búsqueda de Revistas científicas» se accede gratuitamente a SciELO, Redalyc, Google Académico y ScienceDirect. El error no es mencionar esos recursos, sino asegurar su disponibilidad institucional por esa ruta. Además, enumera Redalyc dos veces. Como omisión secundaria, no menciona las funciones de gestión bibliográfica ni el manual oficial del catálogo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_29_ft": {
+    "analisis_comparativo": "La ruta oficial es https://www.uss.edu.pe → menú institucional superior → AULAUSS. La respuesta evaluada sustituye esa ruta por un acceso directo a https://aulaucss.uss.edu.pe, por lo que no explica cómo llegar desde la web principal. Sí acierta al recomendar Chrome, Firefox y Edge.",
+    "omisiones_o_errores": "Omite la dirección de la web principal y el clic en AULAUSS en el menú superior. En su lugar, presenta un enlace no respaldado, una ventana emergente y un botón verde «Ingreso» como pasos del recorrido solicitado. La indicación sobre una posible advertencia SSL tampoco ayuda a localizar AULAUSS.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_30_ft": {
+    "analisis_comparativo": "La respuesta acierta al mencionar tres integrantes como regla general, pero su propia lista suma seis: un presidente, un tesorero y cuatro docentes adicionales. El artículo 22 del Reglamento de Grados y Títulos establece que los cargos son presidente, secretario y vocal; no contempla un tesorero. La atribución al artículo 30 del Reglamento de Posgrado no es una cita complementaria: sustituye la norma aplicable por una composición incompatible. En cuanto a las funciones, la respuesta describe una evaluación académica genérica, no el procedimiento colegiado del artículo 23.",
+    "omisiones_o_errores": "Omite la designación por resolución de la facultad o de la Escuela de Posgrado, el criterio de presidencia (docente de la especialidad con mayor grado académico) y la posibilidad de integrar el jurado doctoral con al menos cinco doctores entre titulares y suplentes. Tampoco indica que el jurado debe emitir observaciones en siete días hábiles contados desde el día siguiente a la recepción del informe ni que, vencido ese plazo, la Dirección coordina su emisión en un máximo de tres días hábiles. El informe de aprobación o rechazo que describe no sustituye el dictamen de expedito tras verificar el levantamiento de observaciones. Faltan también la comunicación a la Dirección, la asistencia obligatoria al acto, la evaluación de la defensa y la emisión del acta por el secretario.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_31_ft": {
+    "analisis_comparativo": "Solo coincide la cifra 12. El artículo 10.º del Reglamento de Matrícula (PP1-RE.03, versión 07) exige matricularse en al menos 12 créditos por semestre para conservar la condición de estudiante regular, salvo que falten menos de 12 créditos para culminar el programa. La respuesta atribuye la regla al artículo 27.º del Reglamento de Estudiantes y presenta las 12 «unidades» como carga de una modalidad de matrícula, no como criterio de regularidad.",
+    "omisiones_o_errores": "Omite la excepción aplicable tanto a pregrado como a posgrado, por lo que podría orientar mal a quien esté por culminar sus estudios. Además, introduce un máximo de 22 unidades para estudios intensivos y la exigencia de estar al día en los pagos, sin respaldo en la disposición de referencia sobre regularidad.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_32_ft": {
+    "analisis_comparativo": "La respuesta proporciona una dirección oficial válida y señala que el acceso requiere usuario y contraseña. No es indispensable incluir la ruta alternativa porque la referencia presenta ambas direcciones como opciones. Sin embargo, indicar que se busque el logotipo no equivale a identificar la opción que se debe seleccionar, y mencionar la «contraseña correspondiente» no aclara qué clave usar en el primer ingreso.",
+    "omisiones_o_errores": "Falta indicar que se debe hacer clic en «CAMPUS VIRTUAL» en la barra superior, ingresar el código o usuario asignado y usar ese mismo usuario en minúsculas como contraseña inicial por defecto. Tampoco se identifica el botón verde «INGRESAR» ni se menciona la opción «¿Olvidaste tu contraseña?» en caso de inconvenientes. Son omisiones, no contradicciones con la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_33_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que se fijen las fechas y horas de apertura y cierre, pero eso no define cuánto dura cada intento ni qué ocurre cuando se agota el tiempo. Para evitar filtraciones, la referencia exige configurar qué puede ver el estudiante en cada periodo. La respuesta sustituye ese control por opciones genéricas de visualización y aconseja habilitar la vista de respuestas sin limitarla al periodo posterior al cierre.",
+    "omisiones_o_errores": "Omite habilitar «Límite de tiempo», indicar su valor y unidad y seleccionar «El envío se realiza automáticamente». Tampoco indica que deben desmarcarse las casillas de las tres primeras columnas de «Revisar opciones», salvo «Puntos» si se requiere, y marcarse todas en «Después de cerrar el cuestionario». El flujo propuesto mediante «Mostrar lista de respuestas» no sustituye esos permisos. Además, confunde la disponibilidad del cuestionario con la de su revisión: después del cierre se habilita la consulta del intento y la retroalimentación, no la evaluación misma.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_34_ft": {
+    "analisis_comparativo": "La respuesta acierta al recomendar el uso de filtros, pero no identifica el acceso a eBooks 7-24 desde la biblioteca digital USS. El Campus Virtual podría ser un paso previo compatible; el error decisivo está en la búsqueda: en lugar de indicar que se escriba en la barra superior «Buscar en libros» y se pulse la lupa, dirige al docente a una pestaña «BUSCAR» y al campo «Buscar: Texto». Esto cambia los controles que debe localizar, no solo su denominación.",
+    "omisiones_o_errores": "Omite los accesos directos a las colecciones de universidades y editoriales, una vía oficial para explorar la bibliografía. Presenta un panel lateral con campos específicos como parte del procedimiento y añade los botones «Vista previa» o «Ver sin pagar» para consultar el contenido, sin respaldo en la referencia.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_35_ft": {
+    "analisis_comparativo": "La respuesta dirige al estudiante a «Pre-Matrícula en línea» y le indica pulsar «Aceptar». El trámite solicitado se realiza en el módulo de trámites, en la pestaña «PROGRAMACION DE SERVICIOS», y se confirma con «Programar». La ruta indicada no permite programar la certificación y puede llevar al estudiante a confirmar un trámite distinto.",
+    "omisiones_o_errores": "Omite el selector «Seleccione servicio a programar», la verificación de la Escuela Profesional y del Servicio, el campo Cantidad y su alerta. El consejo genérico de revisar los montos no sustituye la comprobación del Importe y del Importe Total. Tampoco explica lo decisivo para el usuario: al pulsar «Programar», el cobro se carga al Estado de Cuenta institucional.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_36_ft": {
+    "analisis_comparativo": "El artículo 20 hace depender la respuesta de lo que se busca obtener: para un grado académico, la tesis debe ser individual; para un título profesional, puede hacerse individualmente o con un solo compañero. La respuesta evaluada reconoce la opción individual, pero presenta el trabajo «en equipo» como alternativa general para estudiantes de pregrado. Así, no aclara cuándo se permite trabajar con el compañero ni que la autoría compartida se limita a dos personas.",
+    "omisiones_o_errores": "La regla se atribuye a un «reglamento de grado y promoción», en lugar del Reglamento de Grados y Títulos. También se omite la exigencia del artículo 21 de que el tema corresponda a una línea de investigación institucional. La referencia no confirma las indicaciones sobre el comité de grado, el director de tesis y el manual de facultad; el error decisivo es presentar una modalidad de equipo sin las restricciones del artículo 20.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_37_ft": {
+    "analisis_comparativo": "La respuesta coincide en que debe pagarse previamente un derecho de trámite, pero fija una tasa de S/ 5,00 sin sustento, cuando la referencia remite al tarifario institucional. Además, sustituye la ruta obligatoria en Campus Virtual > Trámites > Trámites en línea > OTROS por una solicitud escrita dirigida al Director de Servicios al Estudiante. El plazo de 15 días también es incorrecto: el estudiante debe presentar la solicitud dentro del ciclo académico en que se produjo la causal; el plazo máximo de 10 días hábiles corresponde a la autorización del reembolso y se cuenta desde el día siguiente a la presentación.",
+    "omisiones_o_errores": "No identifica el pago en un semestre sin matrícula como causal válida conforme a los artículos 24 y 27 del Reglamento de Cobranzas. En su lugar, invoca los artículos 3 y 18 para respaldar un flujo incompatible con el oficial. Introduce un acta de liquidación y un depósito gestionado por la Escuela de Administración y Finanzas, pero omite la presentación ante la escuela profesional, la derivación a Gerencia General, la autorización mediante resolución y la notificación por correo institucional. Tampoco advierte que, vencido el ciclo correspondiente, se pierde el derecho a solicitar la devolución.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_38_ft": {
+    "analisis_comparativo": "La referencia indica entrar a la biblioteca digital USS, abrir la sección de recomendaciones y pulsar el logotipo de e-libro. La búsqueda se realiza después, dentro de E-Libro. La respuesta evaluada menciona la Biblioteca Virtual y un buscador, pero sustituye la ruta de acceso por una opción denominada «E-Libro - Bibliotecas y Bases de Datos» y sitúa la búsqueda en una pestaña del catálogo. No se limita a añadir un posible paso previo por SIS: cambia las instrucciones que el docente necesita para llegar al recurso.",
+    "omisiones_o_errores": "Omite la sección de recomendaciones y el clic en el logotipo de e-libro. Presenta el ingreso por SIS como obligatorio sin respaldo en la referencia e introduce la pestaña «Consulta Bibliográfica» en lugar de la interfaz de búsqueda de E-Libro. También afirma que se puede descargar material en modalidad de libre acceso, cuando la referencia solo indica que los libros son de texto completo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_39_ft": {
+    "analisis_comparativo": "El ingreso con credenciales es un paso previo compatible. El error está en la ruta posterior: la referencia indica seleccionar «Resultados» desde el menú principal de gestión docente del Campus Virtual. La respuesta sustituye esa ruta por «Desempeño» → tabla de evaluaciones del ciclo → «Ver Resultados». No es una variación de redacción: dirige al docente a controles distintos para abrir el reporte.",
+    "omisiones_o_errores": "No indica que el reporte muestra una cabecera con DNI, correo, grado, modalidad, área y escuela profesional. Tampoco explica cómo identificar el puntaje general, la escala cuantitativa y cualitativa ni los resultados parciales por componente. En su lugar, describe una tabla con campos como «Estado» e «Indicadores de mejora» que la referencia no respalda.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_40_ft": {
+    "analisis_comparativo": "Según la referencia, el aviso «No hay mensajes» indica que el estudiante seleccionado no registró aportes ni réplicas durante el periodo evaluado. La respuesta evaluada lo interpreta como una restricción de acceso a contenido privado y recomienda gestionar permisos. Ese diagnóstico contradice el significado del aviso y no resuelve la consulta del docente.",
+    "omisiones_o_errores": "Se dirige al docente como si fuera estudiante. Omite indicarle que compruebe el aviso en el panel central de la interfaz de calificación y que, sin evidencia de participación, el estado permanece «No calificado» y no se puede asignar puntaje. En su lugar, introduce un supuesto icono de la SVII, una gestión de permisos por correo y una verificación semanal que no corresponden al procedimiento.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_41_ft": {
+    "analisis_comparativo": "La respuesta identifica ambos trámites, pero contradice el tarifario en los dos montos solicitados: indica S/ 30 por la constancia de estudios en lugar de S/ 100, y S/ 10 por la visación de sílabos en lugar de S/ 50 por curso. Quien siga esta orientación pagaría menos de lo requerido en ambos casos.",
+    "omisiones_o_errores": "Añade un cobro de S/ 120 por «dos porotos», concepto ajeno a la consulta y sin sustento en la referencia. Las modalidades de pago mencionadas y la alusión a un «reglamento de honorarios» no justifican presentar los importes erróneos como oficiales.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_42_ft": {
+    "analisis_comparativo": "El docente quiere que la tarea se marque como completada al confirmar la entrega del archivo, no que se asigne una nota. La referencia indica que debe editar la tarea y configurar «Hacer una entrega» como condición de finalización. La respuesta evaluada lo dirige a los parámetros del curso para activar una supuesta calificación automática, un procedimiento incompatible con el resultado solicitado.",
+    "omisiones_o_errores": "Omite abrir «Condiciones de finalización de actividad», seleccionar el seguimiento automático, marcar «Hacer una entrega», dejar desmarcadas «Ver la actividad» y «Recibir una calificación» y guardar los cambios. En su lugar, presenta «Activar revisión automática de trabajos» y «Establecer la fórmula» como controles necesarios y promete una nota automática sin sustento. Además, trata al docente como estudiante.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_43_ft": {
+    "analisis_comparativo": "La referencia indica que el docente debe abrir el módulo financiero del Campus Virtual y consultar la tabla «INFORME ECONÓMICO DEL CURSO». La respuesta evaluada lo dirige, en cambio, a «Criba» → «Deuda o Mora» y luego a «Detalle Académico». Tampoco coincide el mecanismo de obtención del PDF: la referencia indica una descarga directa mediante el icono de impresora, mientras que la respuesta propone usar «Exportar» y esperar un envío al correo institucional.",
+    "omisiones_o_errores": "No explica que las columnas Total_Mora, Total_Pnd y Total_Can y las alertas «X» permiten revisar la situación de los alumnos. Omite que el icono de impresora está en la parte inferior izquierda, junto al selector de formato PDF. Los pasos de exportación y envío por correo sustituyen la acción oficial de descarga y pueden dejar al docente esperando un correo que no forma parte del procedimiento.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_44_ft": {
+    "analisis_comparativo": "La respuesta dirige al estudiante a «MATRÍCULA DE CURSOS» para elegir asignaturas por especialidad y periodo. El manual, en cambio, indica entrar al «Centro de Informática y Sistemas», verificar la aceptación de políticas y pulsar «Iniciar Pre Matrícula». La diferencia no es una ruta previa complementaria: la respuesta sustituye la prematrícula específica de Computación por una matrícula general y presenta «Matricularme», la contraseña y el código de seguridad como mecanismo de confirmación, en lugar de «PreMatricularme» y «ACEPTAR» el compromiso de pago.",
+    "omisiones_o_errores": "Omite elegir entre modalidad presencial y virtual, pulsar «SELECCIONAR» en «CURSO SIGUIENTE A PRE-MATRICULARSE», escoger la sección y usar «Ver Horario» para comprobar la vigencia y los cupos. Tampoco informa que la primera cuota de S/. 50.00 debe pagarse en agentes autorizados dentro de 72 horas para evitar la anulación de la vacante, ni que el registro se genera automáticamente tras el pago.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_45_ft": {
+    "analisis_comparativo": "Como el usuario ya está en el portal institucional, no es necesario repetir la URL. La respuesta acierta al indicar el botón «Ingresar», pero no identifica el enlace «BIBLIOTECA» de la barra superior y da instrucciones erróneas para completar los campos de acceso.",
+    "omisiones_o_errores": "Sustituye la selección directa de «BIBLIOTECA» por una ruta que incluye un apartado de «Biblioteca Virtual», un clic en una imagen y una ventana emergente. Además, presenta el correo institucional como usuario obligatorio y atribuye a la contraseña la terminación «@uss.edu.pe». La referencia solo indica introducir el usuario y la contraseña institucionales en sus respectivos campos; la instrucción sobre el sufijo puede provocar un fallo de autenticación.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_46_ft": {
+    "analisis_comparativo": "La referencia indica que, en «Opciones de rúbrica», debe seleccionarse «Descendente por número de puntos» en el campo «Criterio de ordenación por niveles». La respuesta propone «Puntuación por niveles», que no indica en qué orden se mostrarán los niveles. Por tanto, no resuelve la duda principal ni explica cómo guardar la rúbrica.",
+    "omisiones_o_errores": "Omite las casillas de visibilidad de puntos, descripciones y comentarios, el botón «Guardar rúbrica y dejarla preparada» y la vista previa posterior. En lugar del procedimiento oficial, remite a una pestaña «Requisitos» y presenta el formato de tabla, los niveles A, B, C y un supuesto mínimo habitual de tres criterios como indicaciones institucionales sin sustento en la referencia.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_47_ft": {
+    "analisis_comparativo": "El docente pidió la ruta oficial desde Chrome. La referencia indica abrir `uss.edu.pe/uss/inicio` o `https://www.uss.edu.pe` y seleccionar `CAMPUS VIRTUAL` en el menú superior verde para llegar al módulo de autenticación. La respuesta sustituye tanto la dirección como la opción de menú, por lo que no proporciona la ruta solicitada.",
+    "omisiones_o_errores": "Presenta `https://portal.uss.edu.pe` como punto de entrada oficial y un botón azul `Ingresar` en lugar de `CAMPUS VIRTUAL`. Además, indica al docente que use un correo de estudiante, requisito que la referencia no establece y que no corresponde al perfil indicado.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_48_ft": {
+    "analisis_comparativo": "La respuesta coincide con la referencia en que se debe aprobar el plan de estudios y menciona la aprobación de la tesis. Sin embargo, sustituye los requisitos de obtención del grado de maestro, establecidos en el artículo 11 del Reglamento de Grados y Títulos, por etapas de programación, matrícula y promoción. En particular, presenta la entrega del plan de estudios y un «examen de promoción» como requisitos del solicitante. No son simples omisiones: estas indicaciones conducirían al usuario a seguir un trámite distinto.",
+    "omisiones_o_errores": "Omite el bachillerato registrado en SUNEDU, la sustentación de la tesis o del trabajo de investigación en la especialidad y la acreditación de un idioma extranjero o lengua nativa. Tampoco informa que no deben quedar deudas financieras, documentos pendientes en Registros Académicos ni material bibliográfico por devolver. El pago de colegiatura no sustituye los dos pagos específicos: carpeta de maestría y participación en la ceremonia de Graduación y Colación. Omite además el contenido de la carpeta: solicitud al director de la Escuela de Posgrado, dictamen de expedito, DNI escaneado al 150 % y dos fotografías físicas con las especificaciones indicadas. Finalmente, confunde el grado académico con un «título de Maestro» y remite a normas de matrícula en lugar de identificar la disposición aplicable.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_49_ft": {
+    "analisis_comparativo": "La referencia responde con el tarifario oficial de la USS. La respuesta evaluada no proporciona ningún precio: interpreta la consulta como una compra en una tienda externa y deriva a la usuaria a otras fuentes. Por ello, no resuelve lo solicitado.",
+    "omisiones_o_errores": "Omite los precios de la chaqueta de mujer: S/ 53.60 en dril, S/ 71.40 en polistel pesado y S/ 64.00 en antifluido 0962 TECNOSALUD. También omite los del pantalón: S/ 48.30 en dril y S/ 69.30 en polistel pesado. En el conjunto azul, solo cambia la chaqueta de dril, que cuesta S/ 53.50. En lugar del tarifario, presenta sin sustento un foro y un supuesto «Manual de Material de Apoyo» como canales oficiales de compra o préstamo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_50_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que no se debe cerrar la pestaña mientras se procesa el pago. El error decisivo es la señal que propone para dar por terminada la espera: remite a una «verificación de seguridad» con un indicador verde o rojo. Según la referencia, el estudiante debe esperar la respuesta del banco y comprobar que figure «AUTORIZADO» en la pantalla de Confirmación de la Transacción. Ver una pantalla de seguridad no equivale a confirmar el cobro.",
+    "omisiones_o_errores": "No especifica los datos que exige el formulario: número de tarjeta, vencimiento, CVV, nombre y apellido del titular y correo electrónico. Tampoco indica que el botón de pago muestra el importe, que se debe revisar el número de orden ni cómo guardar el recibo en PDF y obtener la Constancia de Pago en Línea USS. La navegación previa y la sugerencia de acudir al tutor no determinan el veredicto; el problema es que sustituye el criterio oficial de confirmación por otro que puede inducir al estudiante a cerrar la ventana antes de tiempo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_1_rag": {
+    "analisis_comparativo": "La respuesta distingue ambas billeteras. Para Yape, indica que se debe ingresar el celular, obtener el código de aprobación en el menú de la aplicación y pulsar «Yapear» por el monto mostrado. Para Plin, incluye el celular asociado, la selección de uno de los tres bancos admitidos, la aprobación en la aplicación bancaria, el regreso al navegador y el botón «Plinear». La navegación previa y la verificación posterior son complementarias y no contradicen la referencia.",
+    "omisiones_o_errores": "No precisa que el código de aprobación de Yape debe tener 5 o 6 dígitos. Es la única omisión operativa relevante: los montos de la referencia son ejemplos, no importes obligatorios.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_2_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente los botones «+ Añadir criterio» y «+ Añadir nivel» y distingue las dos reglas de puntuación: los criterios de la primera columna deben sumar exactamente 20 y cada indicador de la última debe valer 0. Sin embargo, explica cómo ampliar y validar la matriz, pero no cómo completar su contenido.",
+    "omisiones_o_errores": "Falta indicar que el docente debe nombrar cada criterio, describir cualitativamente cada nivel de logro y asignarle su puntaje. Los campos «Nombre» y «Descripción» mencionados corresponden a la rúbrica en su conjunto, no a los criterios y niveles. La referencia no confirma la vigencia ni el numeral del manual citado, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_3_rag": {
+    "analisis_comparativo": "La respuesta cubre el procedimiento completo: copiar el ID de la reunión en la sección de origen, abrir «Importar reunión» en el curso fusionado, pegar el ID y confirmar que la clase aparece con la misma programación. También indica correctamente que la grabación se refleja automáticamente en las secciones importadas.",
+    "omisiones_o_errores": "Omite que la grabación estará disponible hasta finalizar el semestre académico. Esta omisión no impide importar la reunión, pero deja incompleta la información sobre el plazo de acceso. Los detalles adicionales de interfaz y soporte no contradicen el procedimiento de referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_4_rag": {
+    "analisis_comparativo": "La respuesta indica que la segunda matrícula cuesta S/ 100.00 por curso presencial. El monto, la unidad de cobro y la modalidad coinciden exactamente con la referencia y resuelven la consulta.",
+    "omisiones_o_errores": "No hay omisiones esenciales. La referencia menciona los canales de recaudación autorizados, pero el usuario preguntó por el monto, no por el procedimiento de pago. La cita reglamentaria y el correo de consulta son datos complementarios que la referencia no confirma ni contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_5_rag": {
+    "analisis_comparativo": "La respuesta guía correctamente al estudiante desde «LISTAR CURSOS» hasta «Vista Previa»: indica cómo elegir la sección y los grupos de teoría y práctica, agregar cada asignatura y decidir si editar o confirmar la matrícula. La orientación es parcial porque pasa de «Confirmar Matricula» a la impresión sin explicar la aceptación final.",
+    "omisiones_o_errores": "Falta indicar que, tras pulsar «Confirmar Matricula», el estudiante debe leer la advertencia y hacer clic en «ACEPTAR». La advertencia aclara que la confirmación es irreversible y que cualquier cambio posterior requiere un trámite de rectificación con costo. Además, la respuesta menciona «Imprimir Ficha», pero no precisa que se debe visualizar el reporte oficial y pulsar «IMPRIMIR».",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_6_rag": {
+    "analisis_comparativo": "Los tres parámetros coinciden con la referencia: en «Tipo» se selecciona «Puntuación», en «Calificación máxima» se ingresa 20 y en «Método de calificación» se selecciona «Rúbrica», con la opción de usar otro método si así se planificó. Como el docente ya estaba en el apartado «Calificación», no era necesario indicarle cómo llegar a él.",
+    "omisiones_o_errores": "No se omitió ningún dato indispensable. La cita del manual y las opciones de guardado son complementarias y no contradicen el procedimiento de referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_7_rag": {
+    "analisis_comparativo": "La respuesta recoge los siete requisitos del artículo 7 y la condición de haber obtenido el bachillerato en la USS, con la salvedad del artículo 14. Para el artículo 8, distingue correctamente los documentos digitales —solicitud y dictamen según formato, y DNI escaneado, vigente, legible y ampliado al 150 %— de las dos fotografías actuales que deben entregarse en físico. Indica el lugar de entrega y conserva todas las especificaciones de las fotos.",
+    "omisiones_o_errores": "No se identifican omisiones esenciales ni contradicciones. La versión y vigencia del reglamento, la ruta del Campus Virtual, el número de áreas y formatos y el correo de contacto son datos adicionales que la referencia no permite verificar, pero no alteran ni sustituyen los requisitos indicados.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_8_rag": {
+    "analisis_comparativo": "La respuesta parte del punto correcto: el estudiante ya aceptó la advertencia y tiene a la vista el curso integrado. Indica usar «VER SECCIONES», elegir sección y módulo, y explica que los subcursos se registran automáticamente en el orden establecido. Conserva la secuencia decisiva: pulsar «Registrar Curso Integrado», aceptar el primer aviso y atender la confirmación del segundo. Para la segunda etapa, indica cómo continuar con las demás asignaturas y aclara que el curso integrado permanece en el listado de prematriculados sin opción de eliminarlo desde allí.",
+    "omisiones_o_errores": "No se identifica una omisión esencial. La referencia resumida no permite verificar detalles adicionales como el paso «Agregar Asignatura» en la primera etapa, la tasa de rectificación o los efectos de «REINICIAR REGISTRO». El reinicio global descrito es distinto de eliminar individualmente el curso integrado desde el listado, por lo que no contradice por sí mismo esa restricción.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_9_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente la ruta «Gestión Financiera → Detalle Económico» y los datos que coinciden con la referencia: el estado «CANCELADO» y la fecha y hora del pago. Sin embargo, la referencia indica que «Información Económica» es el módulo y «CRONOGRAMA» es la pestaña que debe abrirse. La respuesta trata «Información Económica» como pestaña e indica consultar la deuda por periodo en lugar de abrir «CRONOGRAMA». Por tanto, sustituye un paso indispensable por una ruta incompatible con la indicada.",
+    "omisiones_o_errores": "No indica seleccionar «CRONOGRAMA» ni comprobar el monto y el número de cuota del servicio. Presenta el filtro de periodo y el botón «Obtener Detalle de Deuda» como sustitutos de la selección de esa pestaña. La discrepancia está en el flujo prescrito; la mera inclusión de citas, enlaces o correos complementarios no determina el veredicto.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_10_rag": {
+    "analisis_comparativo": "La respuesta identifica a los cuatro grupos de usuarios y cubre las cinco funciones de la referencia: búsqueda avanzada, gestión de favoritos, solicitudes de material, consulta del historial de préstamos y revisión de nuevas adquisiciones. También explica el acceso a bases externas y menciona correctamente EBSCO y Scopus. La discrepancia relevante está en la tercera plataforma destacada: la referencia nombra e-Library y la respuesta indica E-Libro.",
+    "omisiones_o_errores": "Falta mencionar e-Library por su nombre. La referencia no permite establecer que E-Libro sea la misma plataforma. La lista oficial no es exhaustiva, por lo que incluir otras bases no la contradice, aunque su disponibilidad tampoco queda confirmada por el texto de referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_11_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia: indica que los estudiantes pueden revisar su estado en el Campus Virtual, consultar con Admisión por documentos faltantes y acudir a Finanzas del Alumno por pagos atrasados. También explica cómo comprobar si figuran como pagados tanto el derecho de matrícula como la primera cuota.",
+    "omisiones_o_errores": "No se identifica ninguna omisión esencial ni contradicción. La referencia resumida no permite confirmar los nombres exactos de los menús, paneles y secciones citados, pero tampoco aporta evidencia de que sean incompatibles con el procedimiento oficial.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_12_rag": {
+    "analisis_comparativo": "La respuesta recoge los seis elementos de la referencia: indica el enlace oficial del Campus Virtual y la ruta «PROCESOS EN LÍNEA / Trámites»; explica que al grabar la solicitud se programa automáticamente la tasa y que esta puede verificarse en el detalle económico; señala el plazo de 48 horas desde la programación y aclara que, tras el pago, la instancia receptora atiende el trámite si se cumplen los requisitos vigentes. El fundamento normativo coincide: capítulo IV, artículos 10 y 11.",
+    "omisiones_o_errores": "No se identifican omisiones esenciales ni contradicciones. La referencia no permite confirmar la vigencia declarada para 2026 ni los detalles adicionales sobre pantallas y medios de pago, pero ninguno modifica el procedimiento ni el plazo oficial.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_13_rag": {
+    "analisis_comparativo": "La respuesta resuelve la consulta sobre tercera matrícula. Según el artículo 26, el límite es de dos asignaturas en total, incluida la que se cursa por tercera vez. Según el artículo 27, si hay dos o más cursos desaprobados dos veces, solo se puede elegir uno de ellos. También indica correctamente que en ambos casos corresponde pagar una tasa administrativa.",
+    "omisiones_o_errores": "La advertencia sobre la suspensión no recoge las condiciones de cuarta matrícula del artículo 28: separación temporal de un año, matrícula posterior en un solo curso previamente desaprobado, autorización por Resolución de Facultad y separación definitiva si se desaprueba por cuarta vez. Además, la referencia identifica la sección como «Capítulo IV», no «Título IV». La referencia confirma que existe una tasa, pero no permite verificar el importe de S/ 150 ni la vigencia del tarifario citado; tampoco demuestra que ese importe sea falso.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_14_rag": {
+    "analisis_comparativo": "La respuesta indica cómo abrir la ventana solicitada: localizar el archivo en el curso, abrir el menú de tres puntos a su derecha y seleccionar «Editar ajustes». También explica cómo cambiar el nombre, seleccionar «Forzar descarga» en «Apariencia» y aplicar ambos cambios con «Guardar cambios y regresar al curso». El procedimiento coincide con la referencia.",
+    "omisiones_o_errores": "No hay omisiones esenciales. «Semana 01» es solo un ejemplo de sección, no un destino obligatorio. La cita del manual y los canales de ayuda no se verifican en el resumen oficial, pero tampoco contradicen el procedimiento.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_15_rag": {
+    "analisis_comparativo": "La respuesta explica correctamente cómo llegar a «Catálogo online» desde «SERVICIOS EN LINEA», autenticarse y buscar el libro en «Buscar bibliografía». Sin embargo, termina en la consulta de disponibilidad: saber que un ejemplar está disponible no equivale a reservarlo para leerlo en sala.",
+    "omisiones_o_errores": "Falta indicar que, al encontrar el libro, el estudiante debe pulsar «Solicitar» y elegir «Para Sala». También se omite que el sistema le indicará que lo recoja en la SALA 1 y que tiene un plazo de 1 día para hacerlo. Los detalles adicionales de la interfaz no contradicen la referencia ni subsanan estas omisiones.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_16_rag": {
+    "analisis_comparativo": "La respuesta identifica el formulario verde «Campus Universitario» e indica correctamente qué escribir en «Usuario» y «Contraseña» y qué botón pulsar: «Ingresar». Esto cubre el procedimiento básico, pero no satisface por completo la solicitud de ubicar los campos con exactitud.",
+    "omisiones_o_errores": "Omite que el formulario está en el centro de la pantalla, que «Usuario» es el campo superior marcado con el número 2 y que «Contraseña» es el campo inferior marcado con el número 1. Las instrucciones sobre AULAUSS no corresponden a la plataforma consultada. La afirmación sobre la contraseña predeterminada no está corroborada por la referencia, pero tampoco se demuestra que la contradiga.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_17_rag": {
+    "analisis_comparativo": "La respuesta recoge los diez requisitos del Artículo 5. Conserva tanto el alcance de la acreditación en emprendimiento (ingresantes desde 2021-II) como la condición «según corresponda» para el trabajo de investigación. Distingue correctamente la deuda financiera, la documentación pendiente y el material bibliográfico pendiente, e identifica por separado los dos pagos exigidos.",
+    "omisiones_o_errores": "No se omite ni se modifica ningún requisito. La referencia no permite verificar el código, la versión, la vigencia al 2025, el título y capítulo citados ni los canales de consulta sugeridos. Estos datos complementarios no contradicen la referencia ni se presentan como requisitos adicionales.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_18_rag": {
+    "analisis_comparativo": "La respuesta identifica el artículo 41.º del Reglamento de Grados y Títulos de la USS y distingue correctamente los reglamentos que rigen cada acreditación: el del Centro de Informática y Sistemas para computación y el del Centro de Idiomas para inglés. Con ello responde tanto a la consulta normativa como a la identificación de las dependencias.",
+    "omisiones_o_errores": "No hay omisiones esenciales ni contradicciones con la referencia. El código, la versión y la fecha del reglamento, la mención del artículo 5.º y los canales de atención son datos complementarios que el resumen oficial no permite corroborar, pero que no modifican la orientación central.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_19_rag": {
+    "analisis_comparativo": "La respuesta explica los seis campos de la referencia. Identifica al alumno por sus apellidos y nombres, vincula el programa con la filial y describe la modalidad y el promedio ponderado acumulado. Resuelve la duda principal al distinguir los créditos regulares, ya completados en el plan de estudios, de los adicionales, que el estudiante puede llevar de forma opcional en el ciclo según las disposiciones de la universidad.",
+    "omisiones_o_errores": "No hay omisiones esenciales. La referencia no confirma el costo por crédito adicional ni la programación automática de pagos. Son detalles complementarios no verificados, pero no contradicen la definición oficial de créditos adicionales.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_20_rag": {
+    "analisis_comparativo": "La respuesta coincide con los artículos 18° y 19° citados en la referencia: distingue los intereses de los gastos administrativos y aclara que el interés moratorio se devenga automáticamente desde el día siguiente al vencimiento. Responde así a la duda central: el interés se calcula por día y se acumula hasta que se cancele la deuda; no indica una tasa ni un monto sin respaldo.",
+    "omisiones_o_errores": "Dice «hasta la cancelación» sin explicitar «total», pero en contexto se refiere al pago de la deuda y no sugiere que un abono parcial detenga la mora. La vigencia de 2026, la cita del artículo 12° y los detalles sobre pagos y contactos no se verifican en la referencia resumida, pero tampoco la contradicen.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_21_rag": {
+    "analisis_comparativo": "El usuario está en el Campus Virtual y necesita saber dónde hacer clic para abrir el catálogo. La respuesta evaluada identifica correctamente «Buscar bibliografía», pero esa opción solo está disponible después de entrar al catálogo. Por tanto, explica cómo buscar un libro sin resolver la dificultad de acceso que motivó la consulta.",
+    "omisiones_o_errores": "Falta la ruta desde el menú principal: «SERVICIOS EN LINEA» → «Catálogo online» (ícono de un libro y una lupa). La respuesta menciona las credenciales del catálogo como condición previa, pero no indica al usuario que deberá volver a ingresarlas tras seleccionar esa opción. Los detalles sobre filtros y resultados no subsanan la omisión ni demuestran, por sí solos, una contradicción con la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_22_rag": {
+    "analisis_comparativo": "La orientación es útil una vez que el estudiante llega a «CURSOS MATRICULADOS»: identifica «Seleccionar», el panel «ASIGNATURA A RECTIFICAR» y las opciones «Cambiar Sección» y «Volver». También explica correctamente que el sistema confirma el cambio, lo contabiliza y habilita la segunda etapa. Sin embargo, no da la secuencia oficial para llegar a la lista de cursos.",
+    "omisiones_o_errores": "La ruta indicada en la referencia es «RECTIFICACIÓN DE MATRÍCULA» → «LISTAR CURSOS» → «RECTIFICAR MATRÍCULA». La respuesta omite los dos últimos botones y pasa de «Rectificación Primera Etapa» directamente a la selección del curso. Incluso si ese selector de etapa fuera un acceso previo, no sustituye los pasos omitidos. Además, enumera los campos «MÓDULO», «TEORÍA» y «PRÁCTICA», pero solo indica seleccionar la sección. La referencia no permite verificar las afirmaciones adicionales sobre vigencia normativa, costos y plazos, ni concluir que sean falsas.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_23_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente el estado «Listo para usar», menciona las opciones de editar y eliminar el formulario y reproduce los puntajes de los tres primeros criterios. Sin embargo, los valores que indica para «Orden y organización del trabajo» contradicen la rúbrica oficial y llevarían al docente a asignar una nota inferior a la que corresponde.",
+    "omisiones_o_errores": "En «Orden y organización del trabajo», el nivel 1 vale 6 puntos, no 1,5, y el nivel 2 vale 1,5 puntos, no 1. Los niveles 3 y 4 sí son correctos: 0,5 y 0. Con los valores publicados en la respuesta, el puntaje máximo suma 15,5 (3 + 4 + 7 + 1,5), en vez de los 20 puntos oficiales. También se omite la descripción de qué evalúa cada criterio.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_24_rag": {
+    "analisis_comparativo": "La respuesta identifica el Reglamento de Cobranza PS2-RE.01, versión 08, y responde con precisión para pregrado presencial: el estudiante elige de una a seis cuotas al registrar su matrícula. Coincide con la referencia en las opciones, el máximo permitido y el momento de elección.",
+    "omisiones_o_errores": "No se omite ningún dato esencial. La referencia no permite confirmar la mención de «Vigencia 2026», los descuentos del 10 % y del 6 %, ni el plazo y la ruta para acogerse al beneficio. Estos detalles adicionales no sustituyen la instrucción de elegir las cuotas al matricularse, y no se observa una contradicción demostrable.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_25_rag": {
+    "analisis_comparativo": "La respuesta se limita a Arquitectura y coincide con la referencia en los cuatro importes solicitados: S/ 2,950 por ciclo, S/ 2,655 al contado con el 10 % de descuento, S/ 590 por cuota en cinco pagos y S/ 491.67 por cuota en seis pagos.",
+    "omisiones_o_errores": "No se omiten datos solicitados. La referencia resumida no permite verificar las citas reglamentarias, el trámite en el Campus Virtual, el plazo para el descuento ni los correos de contacto, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_26_rag": {
+    "analisis_comparativo": "La respuesta cubre el procedimiento solicitado: indica que el docente debe abrir «Asistencia», seleccionar el año y el mes del período que desea consultar y revisar las marcaciones diarias. También identifica «Asistencia Detallada» como la pestaña para consultar el reporte por área y los minutos no trabajados.",
+    "omisiones_o_errores": "No se omite ningún paso indispensable. La respuesta no menciona el origen biométrico de los registros ni el cálculo acumulado de incidencias, pero esos datos no son necesarios para localizar el reporte. La ruta por «HORARIOS», los nombres de las columnas y el contacto de ayuda son detalles adicionales que la referencia resumida no confirma ni contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_27_rag": {
+    "analisis_comparativo": "La respuesta recoge las cinco funciones del catálogo y confirma el acceso a EBSCO y Scopus. Sin embargo, menciona E-Libro en lugar de e-Library, sin establecer que sean el mismo recurso. Además, atribuye al catálogo seis plataformas que sitúa en el Campus Virtual o la Biblioteca Digital, sin distinguir si el docente puede acceder a ellas mediante el catálogo, como preguntó.",
+    "omisiones_o_errores": "Falta identificar e-Library con la denominación oficial. La referencia presenta sus tres bases como ejemplos destacados, no como una lista exhaustiva; por ello, no contradice la existencia de las seis adicionales, pero tampoco confirma su acceso desde el catálogo. Las citas y la ruta de navegación no resuelven esa diferencia de alcance.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_28_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente EBSCO y Scopus y recomienda consultar el manual del catálogo. Sin embargo, presenta eLibro.net en lugar de e-Library sin establecer que sean el mismo recurso. Además, describe el acceso desde el Campus Virtual o la Biblioteca Digital sin aclarar qué bases se consultan directamente desde el catálogo en línea, que es el alcance de la pregunta.",
+    "omisiones_o_errores": "Atribuye la búsqueda avanzada a plataformas concretas, no al catálogo, y omite cuatro funciones de este: guardar favoritos, solicitar material bibliográfico, consultar el historial de préstamos y explorar nuevas adquisiciones. La referencia no confirma el acceso directo desde el catálogo a las seis bases adicionales enumeradas. Como la lista oficial es ilustrativa («entre las cuales destacan»), esa falta de confirmación no demuestra que las bases o sus rutas sean ficticias.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_29_rag": {
+    "analisis_comparativo": "La respuesta indica la ruta solicitada: ingresar a https://www.uss.edu.pe y seleccionar AULAUSS en la barra de menú superior. También recomienda Google Chrome, Mozilla Firefox y Microsoft Edge, los tres navegadores mencionados en la referencia.",
+    "omisiones_o_errores": "No falta ningún paso esencial. La referencia no confirma la vigencia del manual citado, la dirección alternativa ni los detalles de inicio de sesión y soporte. Son datos complementarios que no sustituyen ni contradicen la ruta oficial indicada.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_30_rag": {
+    "analisis_comparativo": "En cuanto al artículo 22, la respuesta identifica quién designa al jurado por resolución, los tres cargos, el criterio para elegir al presidente y la composición especial permitida en doctorado. En cuanto al artículo 23, recoge las cuatro funciones: emitir observaciones colegiadas en siete días hábiles contados desde el día siguiente a la recepción del informe, con coordinación para emitirlas en un máximo de tres días hábiles si vence el plazo; verificar la subsanación mediante dictamen e informar a la Dirección; asistir a la sustentación programada; y evaluar la defensa, con emisión del acta a cargo del secretario.",
+    "omisiones_o_errores": "No hay omisiones esenciales. «Presentarse al acto» conserva el sentido obligatorio de la asistencia. El código, la versión del reglamento y el correo de contacto no se corroboran en el resumen oficial, pero no contradicen su contenido ni modifican el trámite.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_31_rag": {
+    "analisis_comparativo": "La respuesta identifica el artículo 10 del Reglamento de Matrícula (PP1-RE.03, versión 07) y comunica correctamente la regla: para conservar la condición de estudiante regular se requieren al menos 12 créditos por semestre, salvo que falten menos de 12 para culminar el programa. También precisa que la disposición abarca pregrado y posgrado.",
+    "omisiones_o_errores": "No hay omisiones esenciales ni contradicciones con la referencia. La fecha de vigencia, la nota sobre el máximo de créditos y los canales de consulta son datos adicionales que el resumen oficial no permite verificar, pero no alteran la regla consultada.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_32_rag": {
+    "analisis_comparativo": "La respuesta permite completar el acceso inicial: indica la dirección oficial `https://www.uss.edu.pe`, ubica «CAMPUS VIRTUAL» en la barra superior, identifica el usuario asignado y su versión en minúsculas como contraseña inicial, y señala el botón «INGRESAR». La segunda URL de la referencia es una alternativa, no un paso obligatorio.",
+    "omisiones_o_errores": "La frase «deberá ser cambiada» presenta el cambio posterior de contraseña como obligatorio, mientras que la referencia lo deja a decisión del usuario. Además, el enlace de recuperación figura en la referencia como «¿Olvidaste tu contraseña?», no «¿Contraseña olvidada?». Ninguna diferencia impide el acceso inicial. La referencia no permite verificar las citas de los manuales ni los canales adicionales de soporte.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_33_rag": {
+    "analisis_comparativo": "La temporalización coincide con la referencia: se habilitan la apertura y el cierre, se fija la duración y se selecciona el envío automático. En la revisión, dejar activa únicamente la columna «Después de cerrar el cuestionario» y marcar allí las siete casillas cumple el objetivo de evitar filtraciones. El error está en la explicación de cuándo será visible la nota, no en la configuración recomendada.",
+    "omisiones_o_errores": "La respuesta afirma que el estudiante verá su nota al finalizar el intento. Si lo termina antes del cierre y «Puntos» está desmarcado en las columnas anteriores, no verá la nota en ese momento. Para mostrarla inmediatamente, el docente tendría que marcar «Puntos» en «Inmediatamente después de cada intento», excepción que la referencia permite, pero no exige. Los pasos opcionales de finalización y el canal de ayuda no modifican esta configuración.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_34_rag": {
+    "analisis_comparativo": "La respuesta acierta al dirigir al docente a la Biblioteca Digital USS y al identificar las colecciones editoriales como una vía de exploración. Sin embargo, la referencia indica que se puede buscar un título desde la barra superior «Buscar en libros», sin elegir primero una editorial. La guía evaluada sustituye esa búsqueda general por la selección de una editorial y una búsqueda posterior en su catálogo, lo que puede llevar al docente a pasar por alto títulos de otros sellos.",
+    "omisiones_o_errores": "No identifica la barra «Buscar en libros», el botón de lupa ni los filtros correspondientes a la búsqueda de textos. En su lugar, describe el campo «Buscar editorial» con un botón de verificación, que sirve a una finalidad distinta. El error decisivo es presentar la búsqueda por catálogo como el procedimiento para localizar títulos, no la inclusión de rutas previas de acceso o canales de soporte.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_35_rag": {
+    "analisis_comparativo": "La respuesta cubre el procedimiento indispensable: indica entrar a «Trámites» > «PROGRAMACION DE SERVICIOS», elegir la escuela y el servicio, revisar la cantidad, el importe y el importe total, y pulsar «Programar». También aclara la distinción importante para el usuario: programar genera un cargo en el estado de cuenta, pero no equivale a efectuar el pago.",
+    "omisiones_o_errores": "No precisa que la cantidad predeterminada es 1 ni identifica la nota roja antes de pulsar «Programar», aunque sí comunica su contenido. El plazo de 48 horas y las instrucciones posteriores de verificación y pago no se pueden confirmar con la referencia proporcionada; tampoco se observa una contradicción con ella.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_36_rag": {
+    "analisis_comparativo": "La respuesta resuelve la duda conforme al artículo 20: para obtener un título profesional, el estudiante puede hacer la tesis solo o con un compañero; para obtener un grado académico, debe hacerla individualmente. También recoge la exigencia del artículo 21 de que el tema corresponda a una línea de investigación institucional.",
+    "omisiones_o_errores": "No menciona la máxima rigurosidad académica y originalidad exigidas para la tesis de grado, pero esa omisión no afecta la respuesta sobre quiénes pueden elaborarla. Los datos adicionales de la cita reglamentaria y el correo de contacto no están confirmados por la referencia, pero tampoco la contradicen.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_37_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente la causal de reembolso y la obligación de solicitarlo dentro del mismo ciclo académico. También conserva la opción «OTROS», la derivación de la escuela profesional a la Gerencia General y el plazo máximo de 10 días hábiles desde el día siguiente a la presentación, con notificación por correo institucional. La discrepancia decisiva es el momento del pago del derecho de trámite.",
+    "omisiones_o_errores": "La referencia exige pagar el derecho de trámite antes de presentar la solicitud. La respuesta indica que el estudiante debe registrarla y grabarla primero, y luego esperar a que el sistema programe la tasa para pagarla en 48 horas. Esto invierte el orden oficial y añade un plazo de pago que la referencia no respalda. Las citas normativas y los canales complementarios no determinan el veredicto.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_38_rag": {
+    "analisis_comparativo": "La respuesta cubre los tres pasos esenciales de la referencia: llegar a la Biblioteca Digital USS, hacer clic en el botón «e-libro» en la sección «RECOMENDACIONES» y utilizar las herramientas de búsqueda de la plataforma para localizar bibliografía del curso. La ruta previa desde el Campus Virtual complementa el procedimiento sin sustituirlo ni contradecirlo.",
+    "omisiones_o_errores": "No se identifican omisiones esenciales. La lista de otras bases de datos es opcional y no afecta el acceso a E-Libro. La referencia no confirma los numerales de los manuales, los nombres de cada opción de búsqueda ni los canales de soporte añadidos, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_39_rag": {
+    "analisis_comparativo": "La respuesta indica correctamente que se debe abrir «Resultados» en el Campus Virtual y explica dónde consultar el puntaje general, la escala de valoración y el desglose por componentes. La ruta permite acceder al reporte, pero la orientación sobre cómo revisarlo es incompleta: pasa directamente al puntaje sin indicar que primero se pueden verificar los datos del docente en la cabecera.",
+    "omisiones_o_errores": "Omite la revisión de la cabecera con DNI, correo electrónico, grado, modalidad, área y escuela profesional, paso explícito de la referencia. Además, presenta «5.2.1.9» como una sección del menú, aunque lo cita inicialmente como numeral del manual; la opción que debe buscar el docente es «Resultados». La referencia no permite confirmar los rangos de calificación, las ponderaciones ni los contactos añadidos, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_40_rag": {
+    "analisis_comparativo": "La respuesta identifica «No hay mensajes» en el panel central y explica correctamente su efecto para el estudiante seleccionado: sin aportes que evaluar, no se puede asignar puntaje y el estado permanece en «No calificado». Dado que el docente ya está en la interfaz de calificación del foro de la séptima semana, no es indispensable indicarle que vuelva a ingresar.",
+    "omisiones_o_errores": "Sería más preciso decir «sin participaciones en el periodo evaluado», como en la referencia, en lugar de «sin participaciones en el foro». En el contexto de la séptima semana, esta diferencia no altera la orientación. El numeral del manual, los botones descritos y el correo de contacto no están confirmados por la referencia resumida, pero tampoco la contradicen.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_41_rag": {
+    "analisis_comparativo": "Ambos montos coinciden con la referencia oficial: S/ 100 por la constancia de estudios y S/ 50 por cada curso cuya visación de sílabo se solicite. La respuesta resuelve la consulta sin alterar la unidad de cobro.",
+    "omisiones_o_errores": "No hay omisiones esenciales. La mención del Sistema de Registros Académicos era una sugerencia, no un requisito. La referencia no permite verificar la cita reglamentaria, su fecha de vigencia ni el correo indicado, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_42_rag": {
+    "analisis_comparativo": "La respuesta explica cómo editar la tarea, activar el rastreo automático, marcar el requisito de entrega y guardar los cambios. Coincide con el procedimiento central de la referencia, pero no garantiza que la entrega sea la única condición de finalización.",
+    "omisiones_o_errores": "Falta indicar que deben quedar desmarcadas «Ver la actividad» y «Recibir una calificación». Si alguna está activa, entregar el archivo podría no bastar para completar la tarea. La nota también habla de guardar el envío sin distinguirlo de confirmar la entrega, que es el momento indicado en la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_43_rag": {
+    "analisis_comparativo": "La respuesta cubre las dos tareas solicitadas. Para identificar a los alumnos con deuda, dirige al docente al «INFORME ECONÓMICO DEL CURSO» en el Campus Virtual, señala las columnas Total_Mora, Total_Pnd y Total_Can, y explica el significado de la X. Para descargar el reporte detallado, indica que debe verificar el formato PDF y pulsar el icono de la impresora ubicado junto al selector, en la parte inferior izquierda. Ambos pasos coinciden con la referencia.",
+    "omisiones_o_errores": "No se omite ningún paso indispensable. La indicación «dirígete a la sección 5.2.1.5» podría distinguir mejor entre el numeral del manual y el nombre de la opción que debe buscar en pantalla («Supervisión económica»), pero no cambia el procedimiento. El canal de ayuda adicional no está confirmado por la referencia, aunque tampoco la contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_44_rag": {
+    "analisis_comparativo": "La respuesta reproduce la secuencia desde el acceso al Centro de Informática y Sistemas hasta la aceptación del compromiso de pago. Incluye la revisión del horario, las fechas y los cupos, así como el plazo de 72 horas y la pérdida de la vacante por falta de pago. La explicación queda incompleta en el importe que debe pagar el estudiante y en lo que ocurre con su registro después del pago.",
+    "omisiones_o_errores": "Omite el importe de la primera cuota (S/. 50.00) y no indica que, una vez pagada, el registro se genera automáticamente. La programación automática de las cuotas restantes no equivale a la generación del registro. Además, la referencia indica «agentes autorizados», sin confirmar que cualquier agente BCP esté habilitado. Tampoco permite verificar la nota mínima de 11 ni la programación de dos cuotas restantes, aunque no las contradice expresamente.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_45_rag": {
+    "analisis_comparativo": "La respuesta identifica la URL oficial y reproduce la ruta de acceso indicada en la referencia: seleccionar «BIBLIOTECA» en el menú superior, completar los campos «Usuario» y «Contraseña» con las credenciales institucionales y pulsar «Ingresar». Como el usuario ya estaba en el portal, no era necesario pedirle que abriera un navegador ni que escribiera de nuevo la dirección.",
+    "omisiones_o_errores": "No se omite ningún paso indispensable. La referencia no confirma detalles complementarios como el color de la barra, las bases de datos disponibles o el enlace de recuperación de contraseña, pero tampoco los contradice. Esos detalles no modifican el procedimiento de acceso al catálogo.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_46_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente el orden «Descendente por número de puntos», el botón «Guardar rúbrica y dejarla preparada» y la vista posterior con opciones para editar o eliminar. La diferencia relevante está en las casillas: la referencia pide configurar la visibilidad de puntos, descripciones y comentarios según los requerimientos institucionales; la respuesta indica que todas las casillas son obligatorias.",
+    "omisiones_o_errores": "No falta ningún paso del guardado. La imprecisión es presentar como obligatoria la casilla de cálculo de la nota mínima: afecta la puntuación, no la visibilidad, y la referencia no establece qué valor debe tener. Tampoco confirma que la previsualización deba estar habilitada. Esto no demuestra que esas opciones deban desmarcarse. La cita del manual y el contacto de ayuda no contradicen por sí mismos la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_47_rag": {
+    "analisis_comparativo": "La segunda ruta reproduce el procedimiento oficial: abrir `https://www.uss.edu.pe` en Chrome y seleccionar `CAMPUS VIRTUAL` en el menú superior. La referencia acepta esa dirección como alternativa a `uss.edu.pe/uss/inicio`, por lo que basta con indicar una de ellas.",
+    "omisiones_o_errores": "No falta ningún paso indispensable. Habría sido más claro presentar primero la ruta al Campus Virtual e indicar que conduce a la pantalla de autenticación. Las instrucciones de AULAUSS corresponden a otra plataforma: la referencia no permite verificar sus detalles, pero tampoco demuestra que contradigan la ruta al Campus Virtual.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_48_rag": {
+    "analisis_comparativo": "La respuesta recoge los nueve requisitos del artículo 11, incluidos los dos pagos obligatorios. También identifica todos los elementos de la carpeta mencionados en la referencia: solicitud dirigida al director de la Escuela de Posgrado, dictamen de expedito, DNI escaneado al 150 % y dos fotografías con las especificaciones exigidas y entrega física en secretaría académica.",
+    "omisiones_o_errores": "No se omite ningún requisito esencial. Para mantener la precisión normativa, sería preferible decir «acreditar el conocimiento» de un idioma en lugar de «acreditar el dominio»; la respuesta, sin embargo, no exige un nivel específico adicional. La versión del reglamento, el artículo 13, el certificado de estudios y el correo de contacto no se pueden verificar con la referencia resumida, pero no la contradicen. En particular, se aclara que la Universidad incorpora el certificado, sin exigir al egresado que lo presente.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_49_rag": {
+    "analisis_comparativo": "Los diez precios coinciden con la referencia y están asignados a la prenda, tela y modelo correctos. La respuesta distingue la chaqueta de dril estándar (S/ 53.60) de la del Conjunto Azul (S/ 53.50).",
+    "omisiones_o_errores": "No falta ningún precio ni se observa contradicción. La referencia no confirma el capítulo, el artículo, la vigencia de 2026 ni los canales de consulta añadidos, pero estos datos complementarios no alteran los montos solicitados.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_50_rag": {
+    "analisis_comparativo": "La respuesta resuelve la duda principal: indica que no se debe cerrar la ventana mientras se espera la respuesta del banco y que el pago se confirma al ver el estado «AUTORIZADO». También identifica los campos del formulario, el botón de pago y la opción para guardar el recibo. Usar «Pagar S/ [monto]» es correcto: S/ 142.90 era un ejemplo, no una tarifa fija.",
+    "omisiones_o_errores": "Omite la indicación de revisar el número de orden en la pantalla de confirmación. La consulta posterior del estado «CANCELADO» puede ser útil, pero no sustituye esa comprobación. Tampoco precisa que el número de tarjeta tiene 16 dígitos y el CVV tiene 3, ni distingue expresamente entre descargar el recibo en PDF y obtener la constancia USS. La edición del manual citada, las rutas adicionales y los canales de soporte no se corroboran en el resumen oficial, pero tampoco lo contradicen.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  }
+}
