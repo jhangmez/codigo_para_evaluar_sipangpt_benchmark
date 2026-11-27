@@ -8,7 +8,7 @@
   <a href="https://ai-gateway.vercel.sh"><img src="https://img.shields.io/badge/Auxiliary%20Eval-TypeSafe%20AI%20Jev-8A2BE2.svg" alt="Evaluator: Jev System One"></a>
 </p>
 
-Este repositorio contiene la suite de evaluación automatizada, científica y reproducible desarrollada para el informe de tesis de la **Universidad Nacional Pedro Ruiz Gallo (UNPRG)**. El objetivo principal es evaluar cuantitativa y cualitativamente el desempeño de dos aproximaciones tecnológicas para asistentes virtuales académicos en la **Universidad Señor de Sipán (USS)**:
+Este repositorio contiene la suite de evaluación automatizada, científica y reproducible desarrollada para el informe de tesis de la **Universidad Nacional Pedro Ruiz Gallo (UNPRG)**. El objetivo principal es evaluar cuantitativa y cualitativamente el desempeño de dos aproximaciones tecnológicas para asistentes virtuales académicos en **la institución bajo estudio**:
 
 1. **Gemma-4 Fine-Tuned (LoRA):** Modelo de lenguaje adaptado localmente mediante cuantización GGUF Q4_K_M ejecutado en Apple Silicon.
 2. **Sipán-STAIR (RAG Architecture):** Sistema de Generación Aumentada por Recuperación con citación contextual, reranking y verificación fáctica sobre Next.js y PostgreSQL.
@@ -31,7 +31,7 @@ La superposición léxica (*word matching*) superaría el **90%**, pero semánti
 ### Implementación del Juez Evaluador
 Para eliminar el **sesgo de auto-preferencia (*self-enhancement bias*)** documentado en la literatura (Zheng et al., 2023; Gu et al., 2026) —donde un juez de la misma familia tiende a favorecer respuestas generadas por su propio ecosistema—, las tandas oficiales bajo evaluación cross-provider (**Tandas 5 a 10**, con la **Décima Tanda** como resultado oficial vigente) emplean un juez independiente de proveedor distinto (**`gpt-6.2-astra`** vía Azure OpenAI Responses API) bajo protocolo de **evaluación ciega (anónima)** en una sola pasada y esquema JSON estricto Pydantic v2, mitigando los sesgos de compasión (*compassion-fade*), longitud/estilo y citación aparente. Históricamente, las tandas 1–4 utilizaron **Gemini 3.5 Flash** (`gemini-3.5-flash`) y **Gemini 3.8 Flash** (`gemini-3.8-flash`) a temperatura `0.0`. El evaluador analiza:
 1. **Pregunta del Estudiante:** Contexto de la necesidad académica o técnica.
-2. **Respuesta de Referencia (Ground Truth):** Dictamen oficial extraído de reglamentos y manuales USS.
+2. **Respuesta de Referencia (Ground Truth):** Dictamen oficial extraído de los reglamentos oficiales vigentes y manuales institucionales.
 3. **Respuesta del Modelo Evaluado:** Salida real emitida por Gemma-4 Fine-Tuned o Sipán-STAIR RAG.
 4. **Razonamiento Fáctico:** Cadena de pensamiento (*Chain-of-Thought*) que identifica explícitamente omisiones y alucinaciones antes de emitir el veredicto.
 
@@ -41,7 +41,7 @@ Para eliminar el **sesgo de auto-preferencia (*self-enhancement bias*)** documen
 | :---: | :---: | :---: | :--- |
 | **C** | **Correcta** | `1.0 pt` | **Exactitud total y suficiencia operativa.** La respuesta contiene el dato fáctico exacto (fechas, montos, pasos reglamentarios) según la referencia oficial. No presenta contradicciones ni alucinaciones. En RAG, incluye las citas normativas verificadas. |
 | **P** | **Parcial** | `0.5 pt` | **Orientación coherente pero incompleta.** La guía general es adecuada con tono institucional, pero omite un paso intermedio importante (ej. indica cómo pagar pero no dónde validar el comprobante) o es imprecisa en plazos secundarios sin llegar a ser una falsedad grave. |
-| **I** | **Incorrecta** | `0.0 pt` | **Alucinación fáctica o contradicción.** El modelo inventa un procedimiento, plataforma o costo inexistente; contradice abiertamente el reglamento de la USS; o emite una respuesta evasiva que provocaría un error operativo en el estudiante. |
+| **I** | **Incorrecta** | `0.0 pt` | **Alucinación fáctica o contradicción.** El modelo inventa un procedimiento, plataforma o costo inexistente; contradice abiertamente los reglamentos oficiales vigentes; o emite una respuesta evasiva que provocaría un error operativo en el estudiante. |
 
 > 📌 **Cálculo de Exactitud Global:**
 > $$\text{Porcentaje Global de Exactitud (\%)} = \left( \frac{\sum \text{Puntos Obtenidos}}{\text{Total de Preguntas (50)} \times 1.0} \right) \times 100$$
@@ -91,7 +91,7 @@ Evaluación integral de las **50 preguntas institucionales** bajo el **Juez Inde
 
 #### 📈 Gráficos de Alta Resolución — Décima Tanda (300 DPI)
 
-Ambos gráficos visualizan el desempeño de la Décima Tanda en los **5 módulos temáticos oficiales** de la Universidad Señor de Sipán (con formato numérico de coma decimal española y leyenda horizontal superior sin solapamientos):
+Ambos gráficos visualizan el desempeño de la Décima Tanda en los **5 módulos temáticos oficiales** de la institución bajo estudio (con formato numérico de coma decimal española y leyenda horizontal superior sin solapamientos):
 
 | Exactitud Fáctica Comparada por Módulo (Décima Tanda) | Latencia Media de Inferencia por Módulo (Décima Tanda) |
 | :---: | :---: |
@@ -117,7 +117,7 @@ Ambos gráficos visualizan el desempeño de la Décima Tanda en los **5 módulos
 3. **Eliminación de Contaminación Cruzada entre Manuales (`#37`, `#21`):**
    El refuerzo de la Directriz 6 resolvió las dos regresiones de procedimiento de `tanda_9`: **`#37` (`I → C`)** dejó de mezclar el plazo de `48 h` de *Procesos en Línea* en reembolsos del Art. 24° (exigiendo el pago previo), y **`#21` (`I → C`)** inició desde el clic exacto `SERVICIOS EN LÍNEA → Catálogo online`, junto con avances `P → C` en `#13`, `#32`, `#39` y `#46`.
 4. **Evidencia Empírica sobre Gobernanza de Datos y Techo Real del Benchmark (`4/5` Fallos `I` por Divergencia GT vs. PDF):**
-   La auditoría ética píxel a píxel contra los PDFs nativos demostró que **`4` de los `5` únicos casos `I` restantes (`#9`, `#22`, `#23`, `#34`)** se producen porque Sipán-STAIR obedeció fielmente al PDF oficial vigente de la USS frente a divergencias del Ground Truth sintético (`ussipan/sipangpt-V2`), mientras solo **`#3`** (`P → I`, `alucinacion_detectada: False`) correspondió a una omisión procedimental real de los clics finales de importación en Zoom.
+   La auditoría ética píxel a píxel contra los PDFs nativos demostró que **`4` de los `5` únicos casos `I` restantes (`#9`, `#22`, `#23`, `#34`)** se producen porque Sipán-STAIR obedeció fielmente a los reglamentos oficiales vigentes en PDF frente a divergencias del Ground Truth sintético del conjunto de pruebas, mientras solo **`#3`** (`P → I`, `alucinacion_detectada: False`) correspondió a una omisión procedimental real de los clics finales de importación en Zoom.
 
 #### 🧩 Dificultades Técnicas Encontradas, Soluciones Aplicadas y Auditoría Ética de Datos
 
@@ -142,7 +142,7 @@ Durante la evolución experimental desde `tanda_4` hasta `tanda_10` se identific
 Para explicar los fallos residuales sin incurrir en sobreajuste al banco de pruebas, se auditaron los **11 puntos no-`C`** de `tanda_9` directamente contra las imágenes y páginas nativas de los 4 manuales PDF cargados en PostgreSQL, prohibiendo insertar cualquier dato ausente del documento oficial:
 
 * **1 error objetivo de OCR corregido (`#23`):** en el *Manual del Aula Virtual – Docente* (pág. 29, chunk `cmwstasoh0112gowio4nk1gx1`), la imagen JPEG nativa de la rúbrica imprime literalmente `1.5 puntos` en Nivel 1 de *«Orden y organización del trabajo»* y **recorta en su borde inferior los puntajes de los Niveles 2 y 3**; el OCR previo había alucinado `1` y `0.5 puntos`. Se corrigió el chunk dejando constancia explícita del recorte visual y recalculando su embedding (`3072` dims).
-* **7 divergencias verificadas entre el Ground Truth sintético (`ussipan/sipangpt-V2`) y el PDF oficial vigente (NO alteradas éticamente):**
+* **7 divergencias verificadas entre el Ground Truth sintético del conjunto de pruebas y el PDF oficial vigente (NO alteradas éticamente):**
   - `#23`: PDF real pág. 29 imprime `1.5` (y recorta niveles 2–3), mientras el GT asume `6 puntos` para cuadrar suma `20`.
   - `#9`: PDF *Pagos Virtuales* pág. 12 muestra `CANCELADO`, `Monto`, `NroCuota` y `Fecha de Pago` en la pestaña blanca activa **`INFORMACIÓN ECONÓMICA`** (`CRONOGRAMA` figura inactiva), mientras el GT exige abrir `CRONOGRAMA`.
   - `#34`: PDF *Biblioteca* pág. 14 solo muestra **`Buscar editorial`** con check azul y logotipos; el GT solicita `Buscar en libros` y lupa.
@@ -170,7 +170,7 @@ Con el objetivo de eliminar tanto el sesgo de auto-preferencia (*self-enhancemen
 
 #### 📈 Gráficos de Alta Resolución — Quinta Tanda (300 DPI)
 
-Ambos gráficos visualizan el desempeño de la Quinta Tanda en los **5 módulos temáticos oficiales** de la Universidad Señor de Sipán (con formato numérico de coma decimal española):
+Ambos gráficos visualizan el desempeño de la Quinta Tanda en los **5 módulos temáticos oficiales** de la institución bajo estudio (con formato numérico de coma decimal española):
 
 | Exactitud Fáctica Comparada por Módulo (Quinta Tanda) | Latencia Media de Inferencia por Módulo (Quinta Tanda) |
 | :---: | :---: |
@@ -204,7 +204,7 @@ En esta tanda oficial, el modelo ajustado **Gemma-4 Fine-Tuned (`sipangpt`)** se
 
 #### 📈 Gráficos de Alta Resolución — Cuarta Tanda (300 DPI)
 
-Ambos gráficos visualizan el desempeño de la Cuarta Tanda en los **5 módulos temáticos oficiales** de la Universidad Señor de Sipán:
+Ambos gráficos visualizan el desempeño de la Cuarta Tanda en los **5 módulos temáticos oficiales** de la institución bajo estudio:
 
 | Exactitud Fáctica Comparada por Módulo (Cuarta Tanda) | Latencia Media de Inferencia por Módulo (Cuarta Tanda) |
 | :---: | :---: |
@@ -236,7 +236,7 @@ En esta tanda, la arquitectura **Sipán-STAIR (RAG)** operó con el modelo más 
 
 #### 📈 Gráficos de Alta Resolución — Tercera Tanda (300 DPI)
 
-Ambos gráficos visualizan el desempeño de la Tercera Tanda en los **5 módulos temáticos oficiales** de la Universidad Señor de Sipán:
+Ambos gráficos visualizan el desempeño de la Tercera Tanda en los **5 módulos temáticos oficiales** de la institución bajo estudio:
 
 | Exactitud Fáctica Comparada por Módulo (Tercera Tanda) | Latencia Media de Inferencia por Módulo (Tercera Tanda) |
 | :---: | :---: |
@@ -268,7 +268,7 @@ Bajo condiciones de conexión estables y precarga en memoria (*warm-up*), la arq
 
 #### 📈 Gráficos de Alta Resolución — Segunda Tanda (300 DPI)
 
-Ambos gráficos visualizan el desempeño de la Segunda Tanda en los **5 módulos temáticos oficiales** de la Universidad Señor de Sipán:
+Ambos gráficos visualizan el desempeño de la Segunda Tanda en los **5 módulos temáticos oficiales** de la institución bajo estudio:
 
 | Exactitud Fáctica Comparada por Módulo (Segunda Tanda) | Latencia Media de Inferencia por Módulo (Segunda Tanda) |
 | :---: | :---: |
@@ -342,7 +342,7 @@ Para garantizar la **reproducibilidad científica** exigida en la sustentación 
 - **Vector Store:** PostgreSQL con extensión pgvector, consultas vía Prisma ORM y reranking contextual.
 
 ### 4. Banco de Pruebas (Ground Truth)
-- **Origen Oficial en Hugging Face:** Las 50 preguntas de prueba fueron extraídas directamente del dataset público [ussipan/sipangpt-V2](https://huggingface.co/datasets/ussipan/sipangpt-V2) (disponible en: `https://huggingface.co/datasets/ussipan/sipangpt-V2`, split `test`), garantizando un muestreo representativo de las consultas estudiantiles reales.
+- **Origen del Banco de Pruebas:** Las 50 preguntas de prueba fueron extraídas directamente del split `test` del conjunto de datos público de evaluación alojado en Hugging Face Hub (configurado técnicamente mediante `HF_DATASET_NAME` en `.env` y listado en la sección de recursos técnicos), garantizando un muestreo representativo de las consultas estudiantiles reales.
 - **Distribución y Protocolo Multiturno:** **68% Monoturno (34 preguntas)** y **32% Multiturno (16 diálogos de soporte continuo)**. Tras la normalización de formato, los prompts de sistema ShareGPT se preservan como `role="system"`, ambos clientes (`SipanRAGClient` y `LocalGemmaClient`) envían el historial conversacional real previo (`get_inference_messages()`), y los jueces evalúan en contexto completo (`format_for_judge()`) frente a la respuesta operativa final (`gpt_turns[-1]`), cubriendo los 5 módulos:
   - Campus Virtual y Aprendizaje (14 casos)
   - Pagos y Cobranzas (12 casos)
@@ -660,22 +660,22 @@ pytest -v
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems (NeurIPS 2020)*, 33, 9459–9474. https://doi.org/10.48550/arXiv.2005.11401
 * Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS 2023)*, 36, 46595–46623. https://doi.org/10.48550/arXiv.2306.05685
 
-### 2. Normativas, Reglamentos y Manuales Oficiales (Universidad Señor de Sipán)
+### 2. Normativas, Reglamentos y Manuales Oficiales Vigentes (Institución bajo Estudio)
 
-* Universidad Señor de Sipán. (2022). *Reglamento de Grados y Títulos de la Universidad Señor de Sipán*. Vicerrectorado de Investigación, Dirección de Grados y Títulos. Chiclayo, Perú.
-* Universidad Señor de Sipán. (2023). *Manual de Usuario de la Plataforma Aula Virtual y Campus Virtual USS*. Dirección de Tecnologías de Información y Comunicaciones (DTI). Chiclayo, Perú.
-* Universidad Señor de Sipán. (2023). *Reglamento de Cobranzas y Derechos Académicos*. Dirección General de Administración y Finanzas. Chiclayo, Perú.
-* Universidad Señor de Sipán. (2023). *Reglamento General de Matrícula y Registros Académicos*. Vicerrectorado Académico, Dirección de Registros Académicos. Chiclayo, Perú.
-* Universidad Señor de Sipán. (2023). *Tarifario Oficial de Tasas y Servicios Administrativos de Pregrado y Posgrado*. Chiclayo, Perú.
-* Universidad Señor de Sipán. (2024). *Guía de Acceso al Sistema de Catálogo en Línea y Recursos Bibliográficos Digitales (Scopus, EBSCO, e-Library)*. Dirección del Centro de Información y Biblioteca Central. Chiclayo, Perú.
+* Institución bajo estudio. (2022). *Reglamento de Grados y Títulos*. Vicerrectorado de Investigación, Dirección de Grados y Títulos.
+* Institución bajo estudio. (2023). *Manual de Usuario de la Plataforma Aula Virtual y Campus Virtual*. Dirección de Tecnologías de Información y Comunicaciones (DTI).
+* Institución bajo estudio. (2023). *Reglamento de Cobranzas y Derechos Académicos*. Dirección General de Administración y Finanzas.
+* Institución bajo estudio. (2023). *Reglamento General de Matrícula y Registros Académicos*. Vicerrectorado Académico, Dirección de Registros Académicos.
+* Institución bajo estudio. (2023). *Tarifario Oficial de Tasas y Servicios Administrativos de Pregrado y Posgrado*.
+* Institución bajo estudio. (2024). *Guía de Acceso al Sistema de Catálogo en Línea y Recursos Bibliográficos Digitales (Scopus, EBSCO, e-Library)*. Dirección del Centro de Información y Biblioteca Central.
 
 ### 3. Datasets y Repositorios Oficiales del Proyecto
 
-* Gomez, J. (2026). *SipánGPT Benchmark Test Dataset (ussipan/sipangpt-V2)* [Conjunto de datos]. Hugging Face Hub. https://huggingface.co/datasets/ussipan/sipangpt-V2
+* Gomez, J. (2026). *SipánGPT Benchmark Test Dataset* [Conjunto de datos]. Hugging Face Hub. https://huggingface.co/datasets/ussipan/sipangpt-V2
 * Gomez, J. (2026). *Suite de Evaluación Comparativa de Rigor Científico: Gemma-4 Fine-Tuned vs. Sipán-STAIR (RAG)* [Código fuente]. GitHub (rama main). https://github.com/jhangmez/codigo_para_evaluar_sipangpt_benchmark/tree/main
 * Gomez, J. (2026). *Pipeline de Síntesis y Transformación de Dataset Multiturno en Formato ShareGPT* [Código fuente]. GitHub. https://github.com/jhangmez/codigo_para_sintesis_dataset_sharegpt
 * Gomez, J. (2026). *Generador y Validador de Dataset para Fine-Tuning de Modelos Gemma* [Código fuente]. GitHub. https://github.com/jhangmez/codigo_para_generar_dataset_finetuning
-* Gomez, J. (2026). *SipánGPT: Asistente Virtual Oficial Inteligente de la Universidad Señor de Sipán basado en RAG y Next.js* [Código fuente]. GitHub (rama feature/V2). https://github.com/jhangmez/sipangpt/tree/feature/V2
+* Gomez, J. (2026). *SipánGPT: Asistente Virtual Inteligente para Soporte Académico basado en RAG y Next.js* [Código fuente]. GitHub (rama feature/V2). https://github.com/jhangmez/sipangpt/tree/feature/V2
 
 ### 4. Especificaciones Tecnológicas, APIs y Frameworks
 
