@@ -183,3 +183,93 @@ class BenchmarkRunner:
                 time.sleep(self.inter_case_delay_s)
 
         return gemma_outputs, rag_outputs
+
+
+class SingleModelRunner:
+    """Orquestador de inferencia para un solo modelo (ej. corrida de ablación Zero-Shot) con checkpoints."""
+
+    def __init__(
+        self,
+        client: BaseLLMClient,
+        results_dir: Path = settings.results_dir,
+        output_filename: str = "run_gemini_zeroshot.json",
+        inter_case_delay_s: float = 1.5,
+    ) -> None:
+        self.client: BaseLLMClient = client
+        self.results_dir: Path = results_dir
+        self.output_filename: str = output_filename
+        self.inter_case_delay_s: float = max(0.0, inter_case_delay_s)
+        self.results_dir.mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def load_saved_output(output_path: Path) -> List[InferenceOutput]:
+        """Carga el archivo JSON de inferencia de un único modelo desde disco."""
+        if not output_path.exists():
+            raise FileNotFoundError(
+                f"No se encontró el archivo de inferencia del modelo en: {output_path}"
+            )
+        with open(output_path, "r", encoding="utf-8") as f:
+            raw_data = json.load(f)
+        if not isinstance(raw_data, list):
+            raise ValueError(
+                f"El archivo {output_path} debe contener una lista JSON de respuestas."
+            )
+        return [InferenceOutput.model_validate(item) for item in raw_data]
+
+    @staticmethod
+    def _save_checkpoint(output_path: Path, outputs: List[InferenceOutput]) -> None:
+        """Persiste en disco las respuestas acumuladas tras cada caso procesado."""
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump([out.model_dump() for out in outputs], f, indent=2, ensure_ascii=False)
+
+    def run(
+        self,
+        cases: Sequence[BenchmarkCase],
+        resume: bool = True,
+        save_checkpoints: bool = True,
+    ) -> List[InferenceOutput]:
+        """Ejecuta inferencia de un solo brazo con checkpointing inmediato por caso."""
+        output_path: Path = self.results_dir / self.output_filename
+        cached_outputs: Dict[int, InferenceOutput] = {}
+
+        if resume and output_path.exists():
+            try:
+                loaded_list: List[InferenceOutput] = self.load_saved_output(output_path)
+                for idx_c, item in enumerate(loaded_list):
+                    case_id: int = cases[idx_c].id if idx_c < len(cases) else idx_c + 1
+                    cached_outputs[case_id] = item
+            except Exception:
+                pass
+
+        outputs: List[InferenceOutput] = []
+        total_cases: int = len(cases)
+        model_label: str = str(getattr(self.client, "display_model_name", getattr(self.client, "model_name", "Modelo")))
+        console.print(
+            f"[bold yellow]Iniciando inferencia individual ({model_label} | Total: {total_cases} casos)...[/bold yellow]"
+        )
+
+        for idx, case in enumerate(cases, 1):
+            cached_out: Optional[InferenceOutput] = cached_outputs.get(case.id)
+            is_from_cache: bool = cached_out is not None
+            out: InferenceOutput = cached_out if cached_out is not None else self.client.query(case)
+
+            outputs.append(out)
+            if save_checkpoints:
+                self._save_checkpoint(output_path, outputs)
+
+            status_tag: str = (
+                "[blue][REUTILIZADO][/blue]"
+                if is_from_cache
+                else "[bold green][PROCESADO][/bold green]"
+            )
+            console.print(
+                f"{status_tag} [bold green][{idx}/{total_cases}][/bold green] Caso #{case.id} "
+                f"({case.tipo.value}) [{case.modulo.value}] | "
+                f"{out.modelo_nombre}: [cyan]{out.tiempo_total_ms:.0f}ms[/cyan] "
+                f"(Chars: {len(out.respuesta_generada)} | Tokens: {out.tokens_totales or 0})"
+            )
+
+            if not is_from_cache and idx < total_cases and self.inter_case_delay_s > 0.0:
+                time.sleep(self.inter_case_delay_s)
+
+        return outputs

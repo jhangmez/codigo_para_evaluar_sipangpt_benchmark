@@ -102,3 +102,38 @@ class JevSummaryMetrics(BaseModel):
     promedio_calidad_finetuned: float
     promedio_calidad_rag: float
     latencia_media_ms: float
+
+
+class AblationEvaluatedCase(BaseModel):
+    """Resultado evaluado de un caso en la corrida de ablación Zero-Shot con contraste opcional."""
+
+    caso: BenchmarkCase
+    inferencia_zeroshot: InferenceOutput
+    score_zeroshot: ScoreCategory
+    judge_eval_zeroshot: JudgeEvaluationOutput
+    score_finetuned: Optional[ScoreCategory] = None
+    score_rag: Optional[ScoreCategory] = None
+    latencia_finetuned_ms: Optional[float] = None
+    latencia_rag_ms: Optional[float] = None
+
+
+class AblationSummaryMetrics(BaseModel):
+    """Métricas agregadas ceteris paribus del control de ablación Zero-Shot frente a Rama A y Rama B."""
+
+    total_preguntas: int = 50
+    modelo_base: str
+    exactitud_zeroshot_pct: float
+    correctas_zeroshot: int
+    parciales_zeroshot: int
+    incorrectas_zeroshot: int
+    alucinaciones_explicitas_zeroshot_count: int
+    alucinaciones_zeroshot_count: int
+    latencia_media_zeroshot_ms: float
+    exactitud_finetuned_pct: Optional[float] = None
+    exactitud_rag_pct: Optional[float] = None
+    alucinaciones_explicitas_finetuned_count: Optional[int] = None
+    alucinaciones_explicitas_rag_count: Optional[int] = None
+    latencia_media_finetuned_ms: Optional[float] = None
+    latencia_media_rag_ms: Optional[float] = None
+    ganancia_rag_sobre_mismo_modelo_pp: Optional[float] = None
+    ganancia_modelo_base_sin_rag_pp: Optional[float] = None

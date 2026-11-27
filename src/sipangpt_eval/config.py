@@ -53,6 +53,18 @@ class Settings(BaseSettings):
         default="low",
         description="Nivel de razonamiento ('low', 'medium', 'high') enviado al endpoint RAG /api/chat"
     )
+    gemini_zeroshot_model_name: str = Field(
+        default="gemini-4-hydrogen",
+        description="Modelo Gemini para el control de ablación Zero-Shot (SIN RAG)"
+    )
+    gemini_zeroshot_thinking_level: str = Field(
+        default="low",
+        description="Nivel de razonamiento ('minimal', 'low', 'medium', 'high') para ablación Zero-Shot"
+    )
+    gemini_zeroshot_max_output_tokens: int = Field(
+        default=8192,
+        description="Presupuesto máximo de tokens de salida (incluye tokens de pensamiento) para ablación Zero-Shot"
+    )
     hf_dataset_name: str = Field(
         default="ussipan/sipangpt-V2",
         description="Identificador del dataset oficial en HuggingFace Hub"

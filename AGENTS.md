@@ -116,12 +116,16 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── tanda_10/                # Décima Tanda Vigente (77.00% RAG vs 2.00% FT | gpt-6.2-astra)
-│           ├── run_gemma4_finetuned.json
-│           ├── run_sipan_stair_rag.json
-│           ├── judge_evaluations_cache.json
-│           ├── matriz_comparativa_final.xlsx
-│           └── banco_pruebas_50.xlsx
+│       ├── tanda_10/                # Décima Tanda Vigente (77.00% RAG vs 2.00% FT | gpt-6.2-astra)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       └── ablacion_zeroshot/       # Control de Ablación Ceteris Paribus (gemini-4-hydrogen Sin RAG | feature/V1.1)
+│           ├── run_gemini_zeroshot.json
+│           ├── ablation_judge_cache.json
+│           └── matriz_ablacion_zeroshot.xlsx
 │
 ├── reports/
 │   ├── figures/                     # Gráficos estadísticos en alta resolución (300 DPI)
@@ -154,9 +158,12 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_9/                 # Figuras Novena Tanda (Filtro resoluciones + diversidad)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── tanda_10/                # Figuras Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
-│   │       ├── curva_exactitud_comparada.png
-│   │       └── latencia_boxplots.png
+│   │   ├── tanda_10/                # Figuras Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   └── ablacion_zeroshot/       # Figuras de Ablación Ceteris Paribus 3-vías (feature/V1.1)
+│   │       ├── ablacion_exactitud_comparada.png
+│   │       └── ablacion_latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el informe de Tesis
 │       ├── tanda_1/                 # Tabla de exactitud Tanda 1
 │       │   └── tabla_exactitud_50_preguntas.md
@@ -176,8 +183,11 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_9/                 # Tabla de exactitud Novena Tanda
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
-│           └── tabla_exactitud_50_preguntas.md
+│       ├── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
+│       │   └── tabla_exactitud_50_preguntas.md
+│       └── ablacion_zeroshot/       # Defensa de validez interna H2 (Ceteris Paribus | feature/V1.1)
+│           ├── tabla_ablacion_ceteris_paribus.md
+│           └── INFORME_ABLACION_CETERIS_PARIBUS.md
 │
 ├── src/
 │   └── sipangpt_eval/
@@ -185,22 +195,23 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       ├── schemas/                 # Data contracts con tipado estricto (0 Any)
 │       │   ├── benchmark.py         # BenchmarkCase (helpers multiturno y format_for_judge), ModuleCategory, TurnType
 │       │   ├── inference.py         # InferenceOutput, DocumentCitation
-│       │   ├── evaluation.py        # ScoreCategory, JudgeEvaluationOutput, EvaluatedPair, BenchmarkSummaryMetrics
+│       │   ├── evaluation.py        # ScoreCategory, JudgeEvaluationOutput, EvaluatedPair, BenchmarkSummaryMetrics, AblationEvaluatedCase, AblationSummaryMetrics
 │       │   └── jev.py               # JevChoiceResponse, JevScoreResponse, JevEvaluationOutput, JevSummaryMetrics
 │       ├── clients/                 # Conectores desacoplados para inferencia
 │       │   ├── base.py              # BaseLLMClient (clase abstracta con query())
+│       │   ├── gemini_zeroshot.py   # Conector Zero-Shot puro (gemini-4-hydrogen SIN RAG) para ablación
 │       │   ├── local_gemma.py       # Conector HTTP/Ollama (/api/generate, /api/chat) y OpenAI con historial multiturno
 │       │   └── sipan_rag.py         # Conector HTTP Next.js (/api/chat) con historial multiturno, backoff 429/503 y SSE errors
 │       ├── extraction/              # Carga y partición del conjunto de prueba
 │       │   └── hf_loader.py         # load_or_generate_test_benchmark(), load_local_benchmark_cases() y normalize_benchmark_case()
 │       ├── core/                    # Lógica de inferencia y evaluación
-│       │   ├── runner.py            # BenchmarkRunner con checkpointing, --only-rag y --refresh-multiturno
+│       │   ├── runner.py            # BenchmarkRunner y SingleModelRunner con checkpointing continuo
 │       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Google Gemini con rubric C/P/I y contexto multiturno
-│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (OpenAI / Azure OpenAI) multiturno
+│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (2-brazos y evaluate_single_arm)
 │       │   └── jev_scorer.py        # JevScorer: Evaluador experimental TypeSafe AI Jev vía Vercel AI Gateway
 │       └── reporting/               # Exportadores y graficadores
-│           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl
-│           └── charts.py            # Generación de gráficos 300 DPI (coma decimal española y _place_top_legend) y tablas Markdown
+│           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl (incluye ablación)
+│           └── charts.py            # Generación de gráficos 300 DPI (2-vías y ablación 3-vías) y tablas Markdown
 │
 └── tests/                           # Suite de pruebas automatizadas con pytest
     ├── test_schemas.py              # Validación de modelos y data contracts
@@ -258,6 +269,12 @@ El repositorio conserva los datos completos de diez tandas experimentales (`tand
 * **Novena Tanda (`tanda_9` — Filtro de Resoluciones, Diversidad Documental y Curación OCR)**: Penalización `RAG_APPROVAL_RESOLUTION_PENALTY = 0.22` sobre hojas de `RESOLUCIÓN DE DIRECTORIO`, refinamiento de `hasCostSignals`, `RAG_COST_TABLE_BOOST = 0.11`, tope `RAG_MAX_CHUNKS_PER_DOC = 3`, cobertura multi-plataforma y curación puntual de 4 errores OCR de interfaz (`GEEK SQUAD`, impresora inferior izquierda en `#43`, `panel central` en `#40`). RAG subió a **72.00%** (`27 C, 18 P, 5 I`; **`90.0%` útiles**, alucinaciones explícitas reducidas al **`8.0%` [`4/50`]**, multiturno `81.25%`, media `13.43 s`).
 * **Décima Tanda (`tanda_10` — Vigente Oficial: Prompt Anti-Contaminación + Auditoría Ética OCR vs. PDF)**: Tras auditar píxel a píxel los 11 casos residuales contra los 4 manuales PDF nativos bajo principio de **cero fabricación** (`#23` corregido en pág. 29 por recorte inferior de imagen), reforzar en `constants/prompts.ts` la no contaminación cruzada entre manuales (`#37`, `#21`) y corregir la leyenda superior en `charts.py`, Sipán-STAIR RAG alcanzó **`77.00%`** (**`32 C, 13 P, 5 I`**, **`90.0%` útiles**, `4/50` = **`8.0%`** alucinaciones explícitas, **100.00%** *Normativa*, **79.17%** *Pagos*, **75.00%** *Campus*, **75.00%** *Matrícula*, **62.50%** *Biblioteca*, **`90.62%` multiturno [`13 C / 3 P / 0 I`]** y `70.59%` monoturno; latencia media **`12.46 s`**) frente a **`2.00%`** FT (`0 C, 2 P, 48 I`, `11.28 s`), consolidando una ventaja de **`+75.00%` (`38.5×` superior)**.
 
+#### 5.1.1. Control de Ablación *Ceteris Paribus* (`ablacion_zeroshot` — Rama `feature/V1.1`)
+Para blindar la validez interna de H2 frente a la diferencia de capacidad paramétrica entre **Rama A** (`Gemma-4 2B Q4_K_M` fine-tuned) y **Rama B** (`Sipán-STAIR RAG` sobre `gemini-4-hydrogen`), se ejecutó un control de ablación puro con **`gemini-4-hydrogen` SIN RAG (Zero-Shot)** (`thinking_level='low'`, `max_output_tokens=8192`, `0` herramientas/grounding) sobre los mismos `50` casos y bajo el mismo juez independiente ciego **`gpt-6.2-astra`**:
+* **Resultados 3-vías (`data/results/ablacion_zeroshot/`)**: Rama A (`2.00%`, `48/50` alucinaciones explícitas, `11.28 s`) vs. Control Zero-Shot (`11.00%`: `1 C, 9 P, 40 I`, `30/50` = `60.0%` alucinaciones explícitas, `11.76%` monoturno, `9.38%` multiturno, `6.29 s`, `1,759.4` chars) vs. Rama B (`77.00%`, `4/50` = `8.0%` alucinaciones explícitas, `12.46 s`).
+* **Descomposición matemática**: de los `+75.00 pp` totales entre Rama B y Rama A, solo **`+9.00 pp`** corresponden al salto de capacidad paramétrica del modelo base sin RAG (`11.00%` vs. `2.00%`), mientras que **`+66.00 pp`** (**`7×`** exactitud y reducción de alucinaciones explícitas en **`-86.7%`**, de `30` a `4` casos) constituyen el **aporte causal neto aislado de Sipán-STAIR** sobre exactamente el mismo modelo base.
+* **Hallazgo cualitativo**: Sipán-STAIR supera al Zero-Shot en `42/50` casos (`84.0%`), empata en `6/50` y solo cae por debajo en `#22` y `#34` debido a las divergencias auditadas entre el PDF oficial y el Ground Truth sintético. El único `C` de Zero-Shot (`#14`) corresponde a un procedimiento estándar de Moodle, mientras falla sistemáticamente en tarifas, botones internos y reglamentos propios de la USS. Informe completo de defensa en `reports/tables/ablacion_zeroshot/INFORME_ABLACION_CETERIS_PARIBUS.md`.
+
 ### 5.2. Registro Histórico de Dificultades Encontradas, Soluciones y Auditoría Ética de Datos
 
 Para cualquier agente futuro que mantenga o extienda el benchmark, quedan documentadas las **9 dificultades resueltas** y las conclusiones de **auditoría de datos (`tanda_4 → tanda_10`)**:
@@ -292,6 +309,11 @@ SIPAN_RAG_API_URL=http://localhost:3000/api/chat
 SIPAN_RAG_API_KEY="sipangpt-local-perf-key"
 SIPAN_RAG_MODEL_CODE="gemini-4-hydrogen"
 SIPAN_RAG_THINKING_LEVEL="low"
+
+# Control de Ablación Zero-Shot (Opcional, modelo base SIN RAG)
+GEMINI_ZEROSHOT_MODEL_NAME="gemini-4-hydrogen"
+GEMINI_ZEROSHOT_THINKING_LEVEL="low"
+GEMINI_ZEROSHOT_MAX_OUTPUT_TOKENS=8192
 
 # Hugging Face Hub
 HF_DATASET_NAME=ussipan/sipangpt-V2
@@ -341,6 +363,10 @@ python main.py report --output-dir tanda_10
 # 6. [Opcional] Ejecutar evaluación con TypeSafe AI Jev
 python main.py evaluate-jev
 
+# 6b. Control de Ablación Zero-Shot (mismo modelo base SIN RAG + contraste 3-vías contra tanda_10)
+python main.py run-ablation --output-dir ablacion_zeroshot --delay 1.5
+python main.py evaluate-ablation --ablation-dir ablacion_zeroshot --baseline-dir tanda_10 --output-dir ablacion_zeroshot
+
 # 7. Pipeline completo
 python main.py all
 ```
@@ -355,11 +381,11 @@ Antes de enviar cualquier commit o push a la rama `main`:
 # 1. Verificación estricta de tipos (0 Any)
 source .venv/bin/activate
 mypy src/
-# Salida requerida: "Success: no issues found in 21 source files"
+# Salida requerida: "Success: no issues found in 22 source files"
 
 # 2. Suite de pruebas unitarias e integración
 pytest -v
-# Salida requerida: "10 passed in ..."
+# Salida requerida: "12 passed in ..."
 ```
 
 > [!CAUTION]

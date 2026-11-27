@@ -7,6 +7,8 @@ import pandas as pd
 
 from sipangpt_eval.config import settings
 from sipangpt_eval.schemas.evaluation import (
+    AblationEvaluatedCase,
+    AblationSummaryMetrics,
     BenchmarkSummaryMetrics,
     EvaluatedPair,
     JevSummaryMetrics,
@@ -206,6 +208,98 @@ def generate_jev_comparative_excel(
     header_fill = PatternFill(
         start_color="111827", end_color="111827", fill_type="solid"
     )
+    header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+
+    for sheet in [ws_detail, ws_summary]:
+        for cell in sheet[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(horizontal="center", vertical="center")
+
+        for col in sheet.columns:
+            max_len: int = max(len(str(cell.value or "")) for cell in col)
+            col_letter = openpyxl.utils.get_column_letter(col[0].column)
+            sheet.column_dimensions[col_letter].width = min(max(max_len + 3, 12), 50)
+
+    wb.save(output_path)
+
+
+def generate_ablation_excel(
+    evaluated_cases: Sequence[AblationEvaluatedCase],
+    metrics: AblationSummaryMetrics,
+    output_path: Path = settings.results_dir / "ablacion_zeroshot" / "matriz_ablacion_zeroshot.xlsx",
+) -> None:
+    """Genera matriz Excel multi-pestaña para el control de ablación Zero-Shot (ceteris paribus)."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    rows_detail: List[Dict[str, Union[int, float, str]]] = []
+    for item in evaluated_cases:
+        c = item.caso
+        zs = item.inferencia_zeroshot
+        j_zs = item.judge_eval_zeroshot
+        rows_detail.append(
+            {
+                "ID": c.id,
+                "Modulo": c.modulo.value,
+                "Tipo": c.tipo.value.capitalize(),
+                "Pregunta_Usuario": c.pregunta_usuario,
+                "Respuesta_Esperada_GroundTruth": c.respuesta_esperada,
+                "Respuesta_ZeroShot": zs.respuesta_generada,
+                "Latencia_ZeroShot_ms": round(zs.tiempo_total_ms, 2),
+                "Calificacion_ZeroShot": item.score_zeroshot.value,
+                "Alucinacion_Explicita_ZeroShot": "Sí" if j_zs.alucinacion_detectada else "No",
+                "Calificacion_FT_Ref": item.score_finetuned.value if item.score_finetuned else "-",
+                "Calificacion_RAG_Ref": item.score_rag.value if item.score_rag else "-",
+                "Analisis_Comparativo_Juez": j_zs.analisis_comparativo,
+                "Omisiones_o_Errores": j_zs.omisiones_o_errores,
+            }
+        )
+
+    df_detail = pd.DataFrame(rows_detail)
+
+    rows_metrics: List[Dict[str, Union[int, float, str]]] = [
+        {"Métrica": "Total Preguntas Evaluadas", "Valor": metrics.total_preguntas},
+        {"Métrica": "Modelo Base Evaluado (Sin RAG)", "Valor": metrics.modelo_base},
+        {"Métrica": "Exactitud Control Zero-Shot (%)", "Valor": f"{metrics.exactitud_zeroshot_pct:.2f}%"},
+        {"Métrica": "Desglose Zero-Shot (C / P / I)", "Valor": f"{metrics.correctas_zeroshot} / {metrics.parciales_zeroshot} / {metrics.incorrectas_zeroshot}"},
+        {"Métrica": "Alucinaciones Explícitas Zero-Shot", "Valor": metrics.alucinaciones_explicitas_zeroshot_count},
+        {"Métrica": "Respuestas Erróneas o Alucinaciones Zero-Shot", "Valor": metrics.alucinaciones_zeroshot_count},
+        {"Métrica": "Latencia Media Zero-Shot (ms)", "Valor": metrics.latencia_media_zeroshot_ms},
+    ]
+
+    if metrics.exactitud_finetuned_pct is not None and metrics.exactitud_rag_pct is not None:
+        rows_metrics.extend(
+            [
+                {"Métrica": "Exactitud Rama A: Gemma-4 Fine-Tuned (%)", "Valor": f"{metrics.exactitud_finetuned_pct:.2f}%"},
+                {"Métrica": "Exactitud Rama B: Sipán-STAIR RAG (%)", "Valor": f"{metrics.exactitud_rag_pct:.2f}%"},
+                {
+                    "Métrica": "Aporte Neto Sipán-STAIR sobre mismo modelo base (pp)",
+                    "Valor": f"{metrics.ganancia_rag_sobre_mismo_modelo_pp:+.2f} pp"
+                    if metrics.ganancia_rag_sobre_mismo_modelo_pp is not None
+                    else "-",
+                },
+                {
+                    "Métrica": "Diferencia Capacidad Modelo Base sin RAG vs Rama A (pp)",
+                    "Valor": f"{metrics.ganancia_modelo_base_sin_rag_pp:+.2f} pp"
+                    if metrics.ganancia_modelo_base_sin_rag_pp is not None
+                    else "-",
+                },
+            ]
+        )
+
+    df_metrics = pd.DataFrame(rows_metrics)
+
+    wb = openpyxl.Workbook()
+    ws_detail = wb.active
+    ws_detail.title = "Ablacion_50_Casos"
+    for r in dataframe_to_rows(df_detail, index=False, header=True):
+        ws_detail.append(r)
+
+    ws_summary = wb.create_sheet(title="Resumen_Ceteris_Paribus")
+    for r in dataframe_to_rows(df_metrics, index=False, header=True):
+        ws_summary.append(r)
+
+    header_fill = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
     header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
 
     for sheet in [ws_detail, ws_summary]:

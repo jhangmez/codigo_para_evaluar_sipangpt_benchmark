@@ -12,8 +12,11 @@ from openai.types.responses import (
 from pydantic import ValidationError
 
 from sipangpt_eval.config import settings
+from sipangpt_eval.core.runner import BenchmarkRunner
 from sipangpt_eval.schemas.benchmark import BenchmarkCase
 from sipangpt_eval.schemas.evaluation import (
+    AblationEvaluatedCase,
+    AblationSummaryMetrics,
     BenchmarkSummaryMetrics,
     EvaluatedPair,
     JudgeEvaluationOutput,
@@ -133,6 +136,22 @@ def load_verdict_map(cache_path: Path) -> Dict[str, ScoreCategory]:
             parsed = JudgeEvaluationOutput.model_validate(val)
             verdicts[key] = parsed.veredicto
     return verdicts
+
+
+def load_judge_cache(cache_path: Path) -> Dict[str, JudgeEvaluationOutput]:
+    """Lee un archivo judge_evaluations_cache.json y devuelve los objetos JudgeEvaluationOutput completos."""
+    if not cache_path.exists():
+        return {}
+    with open(cache_path, "r", encoding="utf-8") as f:
+        raw_data = json.load(f)
+    if not isinstance(raw_data, dict):
+        return {}
+
+    parsed_map: Dict[str, JudgeEvaluationOutput] = {}
+    for key, val in raw_data.items():
+        if isinstance(key, str) and isinstance(val, dict):
+            parsed_map[key] = JudgeEvaluationOutput.model_validate(val)
+    return parsed_map
 
 
 class OpenAIBenchmarkScorer:
@@ -378,3 +397,192 @@ class OpenAIBenchmarkScorer:
         )
 
         return pairs, summary
+
+    def evaluate_single_arm(
+        self,
+        cases: Sequence[BenchmarkCase],
+        candidate_outputs: Sequence[InferenceOutput],
+        cache_file_path: Path | None = None,
+        modelo_base: str = "gemini-4-hydrogen",
+        cache_key_suffix: str = "zeroshot",
+        baseline_dir: Path | None = None,
+        sleep_seconds: float = 0.5,
+    ) -> Tuple[List[AblationEvaluatedCase], AblationSummaryMetrics]:
+        """Evalúa ciegamente un brazo único (ablación Zero-Shot) y lo contrasta contra una tanda base."""
+        if len(cases) != len(candidate_outputs):
+            raise ValueError(
+                "Las listas de casos y salidas candidatas deben tener la misma longitud "
+                f"({len(cases)} vs {len(candidate_outputs)})."
+            )
+
+        cache_path: Path = cache_file_path or (
+            settings.results_dir / "ablacion_zeroshot" / "ablation_judge_cache.json"
+        )
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cached_evals: Dict[str, Dict[str, object]] = self._load_cache(cache_path)
+
+        baseline_evals: Dict[str, JudgeEvaluationOutput] = {}
+        baseline_ft_outs: Dict[int, InferenceOutput] = {}
+        baseline_rag_outs: Dict[int, InferenceOutput] = {}
+        has_complete_baseline: bool = False
+
+        if baseline_dir is not None and baseline_dir.exists():
+            base_cache_path: Path = baseline_dir / "judge_evaluations_cache.json"
+            if base_cache_path.exists():
+                baseline_evals = load_judge_cache(base_cache_path)
+            try:
+                loaded_ft, loaded_rag = BenchmarkRunner.load_saved_outputs(baseline_dir)
+                if len(loaded_ft) == len(cases) and len(loaded_rag) == len(cases):
+                    for c, o_ft, o_rag in zip(cases, loaded_ft, loaded_rag):
+                        baseline_ft_outs[c.id] = o_ft
+                        baseline_rag_outs[c.id] = o_rag
+            except FileNotFoundError:
+                pass
+
+            has_complete_baseline = bool(baseline_evals) and all(
+                f"case_{c.id}_ft" in baseline_evals
+                and f"case_{c.id}_rag" in baseline_evals
+                and c.id in baseline_ft_outs
+                and c.id in baseline_rag_outs
+                for c in cases
+            )
+
+        pts_map: Dict[ScoreCategory, float] = {
+            ScoreCategory.CORRECTA: 1.0,
+            ScoreCategory.PARCIAL: 0.5,
+            ScoreCategory.INCORRECTA: 0.0,
+        }
+
+        evaluated_cases: List[AblationEvaluatedCase] = []
+        sum_points_zs: float = 0.0
+        c_zs: int = 0
+        p_zs: int = 0
+        i_zs: int = 0
+        aluc_exp_zs: int = 0
+        aluc_tot_zs: int = 0
+        latencies_zs: List[float] = []
+
+        sum_points_ft: float = 0.0
+        sum_points_rag: float = 0.0
+        aluc_exp_ft: int = 0
+        aluc_exp_rag: int = 0
+        latencies_ft: List[float] = []
+        latencies_rag: List[float] = []
+
+        total_cases: int = len(cases)
+        for idx, (case, out_zs) in enumerate(zip(cases, candidate_outputs), 1):
+            key_zs: str = f"case_{case.id}_{cache_key_suffix}"
+            judge_question: str = case.format_for_judge()
+
+            if key_zs in cached_evals:
+                judge_zs = JudgeEvaluationOutput.model_validate(cached_evals[key_zs])
+            else:
+                judge_zs = self.evaluate_with_llm_judge(
+                    pregunta=judge_question,
+                    respuesta_referencia=case.respuesta_esperada,
+                    respuesta_candidata=out_zs.respuesta_generada,
+                )
+                cached_evals[key_zs] = judge_zs.model_dump(mode="json")
+                self._save_cache(cache_path, cached_evals)
+                if sleep_seconds > 0.0:
+                    time.sleep(sleep_seconds)
+
+            score_zs: ScoreCategory = judge_zs.veredicto
+            sum_points_zs += pts_map[score_zs]
+            if score_zs == ScoreCategory.CORRECTA:
+                c_zs += 1
+            elif score_zs == ScoreCategory.PARCIAL:
+                p_zs += 1
+            else:
+                i_zs += 1
+
+            if judge_zs.alucinacion_detectada:
+                aluc_exp_zs += 1
+            if judge_zs.alucinacion_detectada or score_zs == ScoreCategory.INCORRECTA:
+                aluc_tot_zs += 1
+            latencies_zs.append(out_zs.tiempo_total_ms)
+
+            score_ft: ScoreCategory | None = None
+            score_rag: ScoreCategory | None = None
+            lat_ft: float | None = None
+            lat_rag: float | None = None
+
+            if has_complete_baseline:
+                j_ft = baseline_evals[f"case_{case.id}_ft"]
+                j_rag = baseline_evals[f"case_{case.id}_rag"]
+                score_ft = j_ft.veredicto
+                score_rag = j_rag.veredicto
+                lat_ft = baseline_ft_outs[case.id].tiempo_total_ms
+                lat_rag = baseline_rag_outs[case.id].tiempo_total_ms
+
+                sum_points_ft += pts_map[score_ft]
+                sum_points_rag += pts_map[score_rag]
+                if j_ft.alucinacion_detectada:
+                    aluc_exp_ft += 1
+                if j_rag.alucinacion_detectada:
+                    aluc_exp_rag += 1
+                latencies_ft.append(lat_ft)
+                latencies_rag.append(lat_rag)
+
+            evaluated_cases.append(
+                AblationEvaluatedCase(
+                    caso=case,
+                    inferencia_zeroshot=out_zs,
+                    score_zeroshot=score_zs,
+                    judge_eval_zeroshot=judge_zs,
+                    score_finetuned=score_ft,
+                    score_rag=score_rag,
+                    latencia_finetuned_ms=lat_ft,
+                    latencia_rag_ms=lat_rag,
+                )
+            )
+
+            ref_info: str = (
+                f" | FT(ref): {score_ft.value} | RAG(ref): {score_rag.value}"
+                if score_ft is not None and score_rag is not None
+                else ""
+            )
+            print(
+                f"[JUEZ {self.model_name} {idx}/{total_cases}] "
+                f"Caso #{case.id} | Zero-Shot: {score_zs.value}{ref_info}"
+            )
+
+        exactitud_zs_pct: float = round((sum_points_zs / max(1, total_cases)) * 100.0, 2)
+        mean_lat_zs: float = round(sum(latencies_zs) / max(1, len(latencies_zs)), 2)
+
+        exactitud_ft_pct: float | None = None
+        exactitud_rag_pct: float | None = None
+        mean_lat_ft: float | None = None
+        mean_lat_rag: float | None = None
+        ganancia_rag_pp: float | None = None
+        ganancia_base_pp: float | None = None
+
+        if has_complete_baseline:
+            exactitud_ft_pct = round((sum_points_ft / max(1, total_cases)) * 100.0, 2)
+            exactitud_rag_pct = round((sum_points_rag / max(1, total_cases)) * 100.0, 2)
+            mean_lat_ft = round(sum(latencies_ft) / max(1, len(latencies_ft)), 2)
+            mean_lat_rag = round(sum(latencies_rag) / max(1, len(latencies_rag)), 2)
+            ganancia_rag_pp = round(exactitud_rag_pct - exactitud_zs_pct, 2)
+            ganancia_base_pp = round(exactitud_zs_pct - exactitud_ft_pct, 2)
+
+        summary = AblationSummaryMetrics(
+            total_preguntas=total_cases,
+            modelo_base=modelo_base,
+            exactitud_zeroshot_pct=exactitud_zs_pct,
+            correctas_zeroshot=c_zs,
+            parciales_zeroshot=p_zs,
+            incorrectas_zeroshot=i_zs,
+            alucinaciones_explicitas_zeroshot_count=aluc_exp_zs,
+            alucinaciones_zeroshot_count=aluc_tot_zs,
+            latencia_media_zeroshot_ms=mean_lat_zs,
+            exactitud_finetuned_pct=exactitud_ft_pct,
+            exactitud_rag_pct=exactitud_rag_pct,
+            alucinaciones_explicitas_finetuned_count=aluc_exp_ft if has_complete_baseline else None,
+            alucinaciones_explicitas_rag_count=aluc_exp_rag if has_complete_baseline else None,
+            latencia_media_finetuned_ms=mean_lat_ft,
+            latencia_media_rag_ms=mean_lat_rag,
+            ganancia_rag_sobre_mismo_modelo_pp=ganancia_rag_pp,
+            ganancia_modelo_base_sin_rag_pp=ganancia_base_pp,
+        )
+
+        return evaluated_cases, summary

@@ -5,8 +5,11 @@ from sipangpt_eval.schemas.benchmark import (
     TurnType,
 )
 from sipangpt_eval.schemas.evaluation import (
+    AblationEvaluatedCase,
+    AblationSummaryMetrics,
     BenchmarkSummaryMetrics,
     EvaluatedPair,
+    JudgeEvaluationOutput,
     ScoreCategory,
 )
 from sipangpt_eval.schemas.inference import CitationSource, InferenceOutput
@@ -143,3 +146,60 @@ def test_benchmark_case_multiturno_helpers() -> None:
     assert [m.role for m in no_conv.get_inference_messages()] == ["human"]
     assert no_conv.get_final_user_message() == "¿Cómo accedo a Scopus?"
     assert no_conv.format_for_judge() == "¿Cómo accedo a Scopus?"
+
+
+def test_ablation_schemas() -> None:
+    case = BenchmarkCase(
+        id=1,
+        modulo=ModuleCategory.PAGOS,
+        tipo=TurnType.MONOTURNO,
+        pregunta_usuario="¿Cuánto cuesta la segunda matrícula?",
+        respuesta_esperada="S/ 100 por curso presencial.",
+    )
+    out = InferenceOutput(
+        modelo_nombre="gemini-4-hydrogen-ZeroShot",
+        respuesta_generada="El monto aproximado depende del reglamento vigente.",
+        tiempo_total_ms=1450.0,
+        tiempo_busqueda_ms=0.0,
+        tiempo_generacion_ms=1450.0,
+        tokens_totales=12,
+        citas=[],
+    )
+    judge = JudgeEvaluationOutput(
+        analisis_comparativo="No indica el monto exacto.",
+        omisiones_o_errores="Omite S/ 100.",
+        alucinacion_detectada=False,
+        veredicto=ScoreCategory.INCORRECTA,
+    )
+    item = AblationEvaluatedCase(
+        caso=case,
+        inferencia_zeroshot=out,
+        score_zeroshot=ScoreCategory.INCORRECTA,
+        judge_eval_zeroshot=judge,
+        score_finetuned=ScoreCategory.INCORRECTA,
+        score_rag=ScoreCategory.CORRECTA,
+        latencia_finetuned_ms=11200.0,
+        latencia_rag_ms=12400.0,
+    )
+    summary = AblationSummaryMetrics(
+        total_preguntas=50,
+        modelo_base="gemini-4-hydrogen",
+        exactitud_zeroshot_pct=12.0,
+        correctas_zeroshot=2,
+        parciales_zeroshot=8,
+        incorrectas_zeroshot=40,
+        alucinaciones_explicitas_zeroshot_count=32,
+        alucinaciones_zeroshot_count=41,
+        latencia_media_zeroshot_ms=1850.0,
+        exactitud_finetuned_pct=2.0,
+        exactitud_rag_pct=77.0,
+        alucinaciones_explicitas_finetuned_count=49,
+        alucinaciones_explicitas_rag_count=4,
+        latencia_media_finetuned_ms=11280.0,
+        latencia_media_rag_ms=12460.0,
+        ganancia_rag_sobre_mismo_modelo_pp=65.0,
+        ganancia_modelo_base_sin_rag_pp=10.0,
+    )
+    assert item.score_zeroshot == ScoreCategory.INCORRECTA
+    assert item.score_rag == ScoreCategory.CORRECTA
+    assert summary.ganancia_rag_sobre_mismo_modelo_pp == 65.0

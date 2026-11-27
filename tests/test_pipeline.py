@@ -516,3 +516,230 @@ def test_multiturno_normalization_clients_and_judge(tmp_path: Path) -> None:
     assert spy_rag.call_count == 1
     called_case_obj = spy_rag.call_args.args[0]
     assert called_case_obj.id == multi_cases[0].id
+
+
+def test_zeroshot_ablation_pipeline(tmp_path: Path) -> None:
+    import json
+    from dataclasses import dataclass
+    from typing import Dict, List
+    import pytest
+    from sipangpt_eval.clients.gemini_zeroshot import GeminiZeroShotClient
+    from sipangpt_eval.core.runner import SingleModelRunner
+    from sipangpt_eval.reporting.charts import generate_ablation_reports_and_charts
+    from sipangpt_eval.reporting.excel_generator import generate_ablation_excel
+    from sipangpt_eval.schemas.benchmark import ModuleCategory, TurnType
+
+    all_cases = load_local_benchmark_cases()
+    # Seleccionar 1 caso representativo de cada uno de los 5 módulos + 1 multiturno
+    selected_cases = []
+    seen_mods: set[ModuleCategory] = set()
+    for c in all_cases:
+        if c.modulo not in seen_mods:
+            selected_cases.append(c)
+            seen_mods.add(c.modulo)
+    multi_case = next(c for c in all_cases if c.tipo == TurnType.MULTITURNO)
+    if all(c.id != multi_case.id for c in selected_cases):
+        selected_cases.append(multi_case)
+
+    # 1. Validar _build_contents en monoturno y multiturno (human -> user, gpt -> model)
+    zs_mock_client = GeminiZeroShotClient(api_key="", model_name="gemini-4-hydrogen")
+    mono_case = next(c for c in all_cases if c.tipo == TurnType.MONOTURNO)
+    mono_contents = zs_mock_client._build_contents(mono_case)
+    assert len(mono_contents) == 1
+    assert mono_contents[0].role == "user"
+
+    multi_contents = zs_mock_client._build_contents(multi_case)
+    assert len(multi_contents) == 3
+    assert [c.role for c in multi_contents] == ["user", "model", "user"]
+
+    # Modo sin api_key devuelve simulación determinística sin citas
+    sim_out = zs_mock_client.query(mono_case)
+    assert sim_out.modelo_nombre == "gemini-4-hydrogen-ZeroShot"
+    assert sim_out.citas == []
+    assert sim_out.tiempo_busqueda_ms == 0.0
+
+    # 2. Validar reintentos 429/503 y fail-fast 401 en GeminiZeroShotClient
+    from dataclasses import field
+
+    @dataclass
+    class DummyUsage:
+        candidates_token_count: int = 18
+
+    @dataclass
+    class DummyGenResponse:
+        text: str
+        usage_metadata: DummyUsage = field(default_factory=DummyUsage)
+
+    zs_live_client = GeminiZeroShotClient(
+        api_key="test-gemini-key",
+        model_name="gemini-4-hydrogen",
+        thinking_level="low",
+        max_retries=4,
+        rate_limit_backoff_base_s=10.0,
+        transient_backoff_base_s=3.0,
+    )
+    assert zs_live_client._client is not None
+
+    retry_sleeps: List[float] = []
+    with (
+        patch.object(
+            zs_live_client._client.models,
+            "generate_content",
+            side_effect=[
+                RuntimeError("429 RESOURCE_EXHAUSTED"),
+                RuntimeError("503 UNAVAILABLE"),
+                DummyGenResponse(text="Respuesta Zero-Shot de prueba"),
+            ],
+        ),
+        patch("time.sleep", side_effect=lambda s: retry_sleeps.append(float(s))),
+    ):
+        ok_out = zs_live_client.query(mono_case)
+    assert ok_out.respuesta_generada == "Respuesta Zero-Shot de prueba"
+    assert ok_out.tokens_totales == 18
+    assert ok_out.citas == []
+    assert retry_sleeps == [10.0, 20.0]
+
+    auth_sleeps: List[float] = []
+    with (
+        patch.object(
+            zs_live_client._client.models,
+            "generate_content",
+            side_effect=RuntimeError("401 UNAUTHENTICATED"),
+        ),
+        patch("time.sleep", side_effect=lambda s: auth_sleeps.append(float(s))),
+    ):
+        with pytest.raises(RuntimeError, match="HTTP 401"):
+            zs_live_client.query(mono_case)
+    assert auth_sleeps == []
+
+    # 3. SingleModelRunner: checkpointing y reanudación idempotente
+    ablation_dir = tmp_path / "ablacion_zeroshot"
+    single_runner = SingleModelRunner(
+        client=zs_mock_client,
+        results_dir=ablation_dir,
+        output_filename="run_gemini_zeroshot.json",
+        inter_case_delay_s=0.0,
+    )
+    zs_outs = single_runner.run(selected_cases, resume=False)
+    assert len(zs_outs) == len(selected_cases)
+    assert (ablation_dir / "run_gemini_zeroshot.json").exists()
+
+    with patch.object(zs_mock_client, "query", wraps=zs_mock_client.query) as spy_zs:
+        zs_reused = single_runner.run(selected_cases, resume=True)
+    assert spy_zs.call_count == 0
+    assert len(zs_reused) == len(selected_cases)
+
+    # 4. Baseline mock en tmp_path + OpenAIBenchmarkScorer.evaluate_single_arm ciego
+    baseline_dir = tmp_path / "baseline_mock"
+    baseline_runner = BenchmarkRunner(
+        LocalGemmaClient(api_url=""),
+        SipanRAGClient(api_url=""),
+        results_dir=baseline_dir,
+        inter_case_delay_s=0.0,
+    )
+    baseline_runner.run_benchmark(selected_cases, resume=False)
+
+    base_cache: Dict[str, Dict[str, object]] = {}
+    for c in selected_cases:
+        base_cache[f"case_{c.id}_ft"] = JudgeEvaluationOutput(
+            analisis_comparativo="FT mock",
+            omisiones_o_errores="Error FT",
+            alucinacion_detectada=True,
+            veredicto=ScoreCategory.INCORRECTA,
+        ).model_dump(mode="json")
+        base_cache[f"case_{c.id}_rag"] = JudgeEvaluationOutput(
+            analisis_comparativo="RAG mock",
+            omisiones_o_errores="Sin errores",
+            alucinacion_detectada=False,
+            veredicto=ScoreCategory.CORRECTA,
+        ).model_dump(mode="json")
+    (baseline_dir / "judge_evaluations_cache.json").write_text(
+        json.dumps(base_cache, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    @dataclass
+    class DummyResp:
+        output_text: str
+        status: str = "completed"
+
+    captured_kwargs: List[Dict[str, object]] = []
+    zs_judge_json = JudgeEvaluationOutput(
+        analisis_comparativo="Falla por falta de manuales internos.",
+        omisiones_o_errores="No conoce el flujo interno.",
+        alucinacion_detectada=True,
+        veredicto=ScoreCategory.PARCIAL,
+    ).model_dump_json()
+
+    def fake_create(**kwargs: object) -> DummyResp:
+        captured_kwargs.append(kwargs)
+        return DummyResp(output_text=zs_judge_json)
+
+    scorer = OpenAIBenchmarkScorer(
+        api_key="test-key",
+        base_url="https://example.invalid/openai/v1",
+        model_name="gpt-6.2-astra",
+    )
+    assert scorer._client is not None
+    ablation_cache = ablation_dir / "ablation_judge_cache.json"
+
+    with patch.object(scorer._client.responses, "create", side_effect=fake_create):
+        eval_cases, ab_metrics = scorer.evaluate_single_arm(
+            cases=selected_cases,
+            candidate_outputs=zs_reused,
+            cache_file_path=ablation_cache,
+            modelo_base="gemini-4-hydrogen",
+            cache_key_suffix="zeroshot",
+            baseline_dir=baseline_dir,
+            sleep_seconds=0.0,
+        )
+        assert len(captured_kwargs) == len(selected_cases)
+        for call_kw in captured_kwargs:
+            assert "temperature" not in call_kw
+            prompt_text = str(call_kw.get("input", ""))
+            assert "ZeroShot" not in prompt_text
+            assert "Sipán-STAIR" not in prompt_text
+
+        # Segunda pasada reutiliza caché sin nuevas llamadas
+        eval_cached, ab_metrics_cached = scorer.evaluate_single_arm(
+            cases=selected_cases,
+            candidate_outputs=zs_reused,
+            cache_file_path=ablation_cache,
+            modelo_base="gemini-4-hydrogen",
+            cache_key_suffix="zeroshot",
+            baseline_dir=baseline_dir,
+            sleep_seconds=0.0,
+        )
+        assert len(captured_kwargs) == len(selected_cases)
+
+    assert len(eval_cases) == len(eval_cached) == len(selected_cases)
+    assert ab_metrics.exactitud_zeroshot_pct == 50.0
+    assert ab_metrics.exactitud_finetuned_pct == 0.0
+    assert ab_metrics.exactitud_rag_pct == 100.0
+    assert ab_metrics.ganancia_rag_sobre_mismo_modelo_pp == 50.0
+    assert ab_metrics.ganancia_modelo_base_sin_rag_pp == 50.0
+    assert ab_metrics_cached == ab_metrics
+
+    # 5. Reportes Excel, gráficos 300 DPI y tabla Markdown aislados en tmp_path
+    excel_file = ablation_dir / "matriz_ablacion_zeroshot.xlsx"
+    generate_ablation_excel(eval_cases, ab_metrics, output_path=excel_file)
+    assert excel_file.exists()
+
+    acc_file = tmp_path / "reports" / "figures" / "ablacion_exactitud_comparada.png"
+    lat_file = tmp_path / "reports" / "figures" / "ablacion_latencia_boxplots.png"
+    tab_file = tmp_path / "reports" / "tables" / "tabla_ablacion_ceteris_paribus.md"
+
+    generate_ablation_reports_and_charts(
+        ab_metrics,
+        eval_cases,
+        accuracy_path=acc_file,
+        latency_path=lat_file,
+        table_path=tab_file,
+        judge_name="gpt-6.2-astra (Azure OpenAI)",
+    )
+    assert acc_file.exists()
+    assert lat_file.exists()
+    assert tab_file.exists()
+    md_text = tab_file.read_text(encoding="utf-8")
+    assert "Descomposición Matemática" in md_text
+    assert "+50.00 pp" in md_text

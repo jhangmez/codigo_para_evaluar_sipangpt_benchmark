@@ -15,10 +15,11 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+from sipangpt_eval.clients.gemini_zeroshot import GeminiZeroShotClient
 from sipangpt_eval.clients.local_gemma import LocalGemmaClient
 from sipangpt_eval.clients.sipan_rag import SipanRAGClient
 from sipangpt_eval.config import settings
-from sipangpt_eval.core.runner import BenchmarkRunner
+from sipangpt_eval.core.runner import BenchmarkRunner, SingleModelRunner
 from sipangpt_eval.core.scorer import BenchmarkScorer
 from sipangpt_eval.core.openai_scorer import (
     OpenAIBenchmarkScorer,
@@ -30,13 +31,19 @@ from sipangpt_eval.extraction.hf_loader import (
     load_local_benchmark_cases,
     load_or_generate_test_benchmark,
 )
-from sipangpt_eval.reporting.charts import generate_all_reports_and_charts
+from sipangpt_eval.reporting.charts import (
+    generate_ablation_reports_and_charts,
+    generate_all_reports_and_charts,
+)
 from sipangpt_eval.reporting.excel_generator import (
+    generate_ablation_excel,
     generate_comparative_excel,
     generate_jev_comparative_excel,
 )
 from sipangpt_eval.schemas.benchmark import BenchmarkCase
 from sipangpt_eval.schemas.evaluation import (
+    AblationEvaluatedCase,
+    AblationSummaryMetrics,
     BenchmarkSummaryMetrics,
     EvaluatedPair,
     JevSummaryMetrics,
@@ -387,6 +394,203 @@ def evaluate_openai(
     console.print(f"[bold green][OK] Gráficos 300 DPI en:[/bold green] {sub_fig_dir}")
     console.print(f"[bold green][OK] Tabla Markdown en:[/bold green] {tab_path}")
     return pairs, metrics
+
+
+@app.command(name="run-ablation")
+def run_ablation(
+    limit: Annotated[
+        Optional[int],
+        typer.Option(help="Limita el número de preguntas a ejecutar (ej. 3 para prueba rápida)"),
+    ] = None,
+    fresh: Annotated[
+        bool,
+        typer.Option(help="Ignora caché previo de Zero-Shot para forzar nuevas consultas"),
+    ] = False,
+    delay: Annotated[
+        float,
+        typer.Option(help="Pausa en segundos entre consultas reales para evitar 429"),
+    ] = 1.5,
+    no_save: Annotated[
+        bool,
+        typer.Option(help="Ejecuta prueba sin sobreescribir run_gemini_zeroshot.json"),
+    ] = False,
+    output_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio destino en data/results/ (ej. 'ablacion_zeroshot')"),
+    ] = "ablacion_zeroshot",
+    model: Annotated[
+        str,
+        typer.Option(help="Modelo Gemini a evaluar en modo Zero-Shot (SIN RAG)"),
+    ] = "",
+    thinking_level: Annotated[
+        str,
+        typer.Option(help="Nivel de razonamiento ('minimal', 'low', 'medium', 'high')"),
+    ] = "",
+) -> List[InferenceOutput]:
+    """Ejecuta corrida de ablación de control Zero-Shot (modelo base Gemini SIN RAG)."""
+    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
+    cases: List[BenchmarkCase] = (
+        load_local_benchmark_cases(local_jsonl)
+        if local_jsonl.exists()
+        else load_or_generate_test_benchmark()
+    )
+    if limit is not None:
+        cases = cases[: max(1, limit)]
+
+    zs_client = GeminiZeroShotClient(
+        model_name=model or settings.gemini_zeroshot_model_name,
+        thinking_level=thinking_level or settings.gemini_zeroshot_thinking_level,
+    )
+    target_results_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
+    runner = SingleModelRunner(
+        client=zs_client,
+        results_dir=target_results_dir,
+        output_filename="run_gemini_zeroshot.json",
+        inter_case_delay_s=delay,
+    )
+
+    save_checkpoints: bool = not no_save
+    if no_save:
+        console.print(
+            "[bold cyan]Modo prueba (--no-save): no se modificará run_gemini_zeroshot.json.[/bold cyan]"
+        )
+
+    outputs: List[InferenceOutput] = runner.run(
+        cases,
+        resume=not fresh,
+        save_checkpoints=save_checkpoints,
+    )
+    mean_lat_s: float = (
+        sum(o.tiempo_total_ms for o in outputs) / max(1, len(outputs)) / 1000.0
+    )
+    mean_chars: float = sum(len(o.respuesta_generada) for o in outputs) / max(1, len(outputs))
+    console.print(
+        f"[bold green][OK] Ablación Zero-Shot completada:[/bold green] {len(outputs)} casos | "
+        f"Latencia media: {mean_lat_s:.2f}s | Longitud media: {mean_chars:.1f} chars"
+    )
+    if save_checkpoints:
+        console.print(f"-> Outputs Zero-Shot: {target_results_dir / 'run_gemini_zeroshot.json'}")
+    return outputs
+
+
+@app.command(name="evaluate-ablation")
+def evaluate_ablation(
+    ablation_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio en data/results/ con run_gemini_zeroshot.json"),
+    ] = "ablacion_zeroshot",
+    baseline_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio de tanda base para contraste 3-vías (ej. 'tanda_10')"),
+    ] = "tanda_10",
+    output_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio destino para cache, Excel, figuras y tabla Markdown"),
+    ] = "ablacion_zeroshot",
+) -> Tuple[List[AblationEvaluatedCase], AblationSummaryMetrics]:
+    """Evalúa ciegamente la corrida Zero-Shot con OpenAI/Azure y genera el contraste ceteris paribus."""
+    src_ablation_dir: Path = settings.results_dir / ablation_dir if ablation_dir else settings.results_dir
+    base_dir_path: Optional[Path] = (
+        settings.results_dir / baseline_dir if baseline_dir else None
+    )
+    out_res_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
+    out_res_dir.mkdir(parents=True, exist_ok=True)
+
+    cases: List[BenchmarkCase] = load_local_benchmark_cases()
+    zeroshot_outputs: List[InferenceOutput] = SingleModelRunner.load_saved_output(
+        src_ablation_dir / "run_gemini_zeroshot.json"
+    )
+    modelo_base: str = (
+        zeroshot_outputs[0].modelo_nombre.removesuffix("-ZeroShot")
+        if zeroshot_outputs
+        else settings.gemini_zeroshot_model_name
+    )
+
+    scorer = OpenAIBenchmarkScorer()
+    console.print(
+        f"[bold yellow]Iniciando evaluación ciega de ablación ({modelo_base} Sin RAG) "
+        f"con Juez '{scorer.model_name}'...[/bold yellow]"
+    )
+    cache_path: Path = out_res_dir / "ablation_judge_cache.json"
+    evaluated_cases, metrics = scorer.evaluate_single_arm(
+        cases=cases,
+        candidate_outputs=zeroshot_outputs,
+        cache_file_path=cache_path,
+        modelo_base=modelo_base,
+        cache_key_suffix="zeroshot",
+        baseline_dir=base_dir_path,
+    )
+
+    excel_path: Path = out_res_dir / "matriz_ablacion_zeroshot.xlsx"
+    generate_ablation_excel(evaluated_cases, metrics, output_path=excel_path)
+
+    sub_fig_dir: Path = settings.figures_dir / output_dir if output_dir else settings.figures_dir
+    sub_tab_dir: Path = settings.tables_dir / output_dir if output_dir else settings.tables_dir
+    sub_fig_dir.mkdir(parents=True, exist_ok=True)
+    sub_tab_dir.mkdir(parents=True, exist_ok=True)
+
+    acc_path: Path = sub_fig_dir / "ablacion_exactitud_comparada.png"
+    lat_path: Path = sub_fig_dir / "ablacion_latencia_boxplots.png"
+    tab_path: Path = sub_tab_dir / "tabla_ablacion_ceteris_paribus.md"
+
+    generate_ablation_reports_and_charts(
+        metrics,
+        evaluated_cases,
+        accuracy_path=acc_path,
+        latency_path=lat_path,
+        table_path=tab_path,
+        judge_name=f"{scorer.model_name} (Azure OpenAI)",
+        judge_label=(
+            f"Juez LLM Independiente {scorer.model_name} "
+            "(Azure OpenAI; Zheng et al., 2023; Gu et al., 2026)"
+        ),
+    )
+
+    table = Table(title=f"Resumen Control de Ablación Ceteris Paribus ({scorer.model_name})")
+    table.add_column("Métrica", style="cyan", no_wrap=True)
+    if metrics.exactitud_finetuned_pct is not None and metrics.exactitud_rag_pct is not None:
+        table.add_column("Rama A: Gemma-4 FT", style="magenta")
+        table.add_column(f"Control: {modelo_base} (Sin RAG)", style="yellow")
+        table.add_column("Rama B: Sipán-STAIR RAG", style="green")
+        table.add_row(
+            "Exactitud Global (%)",
+            f"{metrics.exactitud_finetuned_pct:.2f}%",
+            f"{metrics.exactitud_zeroshot_pct:.2f}%",
+            f"{metrics.exactitud_rag_pct:.2f}%",
+        )
+        table.add_row(
+            "Alucinaciones Explícitas",
+            str(metrics.alucinaciones_explicitas_finetuned_count),
+            str(metrics.alucinaciones_explicitas_zeroshot_count),
+            str(metrics.alucinaciones_explicitas_rag_count),
+        )
+        table.add_row(
+            "Latencia Media (ms)",
+            f"{(metrics.latencia_media_finetuned_ms or 0.0):.2f} ms",
+            f"{metrics.latencia_media_zeroshot_ms:.2f} ms",
+            f"{(metrics.latencia_media_rag_ms or 0.0):.2f} ms",
+        )
+        console.print(table)
+        console.print(
+            f"[bold cyan]Aporte neto aislado de Sipán-STAIR sobre {modelo_base}:[/bold cyan] "
+            f"{(metrics.ganancia_rag_sobre_mismo_modelo_pp or 0.0):+.2f} pp | "
+            f"[bold cyan]Efecto capacidad base sin RAG vs FT:[/bold cyan] "
+            f"{(metrics.ganancia_modelo_base_sin_rag_pp or 0.0):+.2f} pp"
+        )
+    else:
+        table.add_column(f"Control: {modelo_base} (Sin RAG)", style="yellow")
+        table.add_row("Total Preguntas Evaluadas", str(metrics.total_preguntas))
+        table.add_row("Desglose C / P / I", f"{metrics.correctas_zeroshot} / {metrics.parciales_zeroshot} / {metrics.incorrectas_zeroshot}")
+        table.add_row("Exactitud Global (%)", f"{metrics.exactitud_zeroshot_pct:.2f}%")
+        table.add_row("Alucinaciones Explícitas", str(metrics.alucinaciones_explicitas_zeroshot_count))
+        table.add_row("Latencia Media (ms)", f"{metrics.latencia_media_zeroshot_ms:.2f} ms")
+        console.print(table)
+
+    console.print(f"[bold green][OK] Cache de ablación guardado en:[/bold green] {cache_path}")
+    console.print(f"[bold green][OK] Matriz Excel generada:[/bold green] {excel_path}")
+    console.print(f"[bold green][OK] Gráficos 300 DPI en:[/bold green] {sub_fig_dir}")
+    console.print(f"[bold green][OK] Tabla Markdown en:[/bold green] {tab_path}")
+    return evaluated_cases, metrics
 
 
 @app.command()
