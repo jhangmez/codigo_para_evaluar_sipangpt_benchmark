@@ -586,3 +586,163 @@ class OpenAIBenchmarkScorer:
         )
 
         return evaluated_cases, summary
+
+    def evaluate_heldout(
+        self,
+        cases: Sequence[BenchmarkCase],
+        zeroshot_outputs: Sequence[InferenceOutput],
+        rag_outputs: Sequence[InferenceOutput],
+        gemma_outputs: Sequence[InferenceOutput] | None = None,
+        cache_file_path: Path | None = None,
+        modelo_base: str = "gemini-4-hydrogen",
+        sleep_seconds: float = 0.5,
+    ) -> Tuple[List[AblationEvaluatedCase], AblationSummaryMetrics]:
+        """Evalúa ciegamente un conjunto Held-Out (2 vías: Zero-Shot vs RAG, o 3 vías si se incluye FT)."""
+        if not (len(cases) == len(zeroshot_outputs) == len(rag_outputs)):
+            raise ValueError(
+                "Las listas de casos, Zero-Shot y RAG deben tener la misma longitud "
+                f"({len(cases)}, {len(zeroshot_outputs)}, {len(rag_outputs)})."
+            )
+        if gemma_outputs is not None and len(gemma_outputs) != len(cases):
+            raise ValueError(
+                f"La lista de salidas Fine-Tuned ({len(gemma_outputs)}) debe coincidir con casos ({len(cases)})."
+            )
+
+        cache_path: Path = cache_file_path or (
+            settings.results_dir / "heldout_ciego" / "heldout_judge_cache.json"
+        )
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cached_evals: Dict[str, Dict[str, object]] = self._load_cache(cache_path)
+
+        pts_map: Dict[ScoreCategory, float] = {
+            ScoreCategory.CORRECTA: 1.0,
+            ScoreCategory.PARCIAL: 0.5,
+            ScoreCategory.INCORRECTA: 0.0,
+        }
+
+        def _eval_cached(key: str, judge_q: str, ref_ans: str, cand_ans: str) -> JudgeEvaluationOutput:
+            if key in cached_evals:
+                return JudgeEvaluationOutput.model_validate(cached_evals[key])
+            verdict = self.evaluate_with_llm_judge(
+                pregunta=judge_q,
+                respuesta_referencia=ref_ans,
+                respuesta_candidata=cand_ans,
+            )
+            cached_evals[key] = verdict.model_dump(mode="json")
+            self._save_cache(cache_path, cached_evals)
+            if sleep_seconds > 0.0:
+                time.sleep(sleep_seconds)
+            return verdict
+
+        evaluated_cases: List[AblationEvaluatedCase] = []
+        sum_zs: float = 0.0
+        sum_rag: float = 0.0
+        sum_ft: float = 0.0
+        c_zs = p_zs = i_zs = 0
+        aluc_exp_zs = aluc_tot_zs = 0
+        aluc_exp_rag = 0
+        aluc_exp_ft = 0
+        lats_zs: List[float] = []
+        lats_rag: List[float] = []
+        lats_ft: List[float] = []
+
+        total_cases: int = len(cases)
+        for idx, case in enumerate(cases, 1):
+            out_zs: InferenceOutput = zeroshot_outputs[idx - 1]
+            out_rag: InferenceOutput = rag_outputs[idx - 1]
+            judge_q: str = case.format_for_judge()
+
+            judge_zs = _eval_cached(
+                f"case_{case.id}_zeroshot", judge_q, case.respuesta_esperada, out_zs.respuesta_generada
+            )
+            judge_rag = _eval_cached(
+                f"case_{case.id}_rag", judge_q, case.respuesta_esperada, out_rag.respuesta_generada
+            )
+
+            score_zs: ScoreCategory = judge_zs.veredicto
+            score_rag: ScoreCategory = judge_rag.veredicto
+            sum_zs += pts_map[score_zs]
+            sum_rag += pts_map[score_rag]
+
+            if score_zs == ScoreCategory.CORRECTA:
+                c_zs += 1
+            elif score_zs == ScoreCategory.PARCIAL:
+                p_zs += 1
+            else:
+                i_zs += 1
+
+            if judge_zs.alucinacion_detectada:
+                aluc_exp_zs += 1
+            if judge_zs.alucinacion_detectada or score_zs == ScoreCategory.INCORRECTA:
+                aluc_tot_zs += 1
+            if judge_rag.alucinacion_detectada:
+                aluc_exp_rag += 1
+
+            lats_zs.append(out_zs.tiempo_total_ms)
+            lats_rag.append(out_rag.tiempo_total_ms)
+
+            score_ft: ScoreCategory | None = None
+            lat_ft: float | None = None
+            if gemma_outputs is not None:
+                out_ft = gemma_outputs[idx - 1]
+                judge_ft = _eval_cached(
+                    f"case_{case.id}_ft", judge_q, case.respuesta_esperada, out_ft.respuesta_generada
+                )
+                score_ft = judge_ft.veredicto
+                sum_ft += pts_map[score_ft]
+                if judge_ft.alucinacion_detectada:
+                    aluc_exp_ft += 1
+                lat_ft = out_ft.tiempo_total_ms
+                lats_ft.append(lat_ft)
+
+            evaluated_cases.append(
+                AblationEvaluatedCase(
+                    caso=case,
+                    inferencia_zeroshot=out_zs,
+                    score_zeroshot=score_zs,
+                    judge_eval_zeroshot=judge_zs,
+                    score_finetuned=score_ft,
+                    score_rag=score_rag,
+                    latencia_finetuned_ms=lat_ft,
+                    latencia_rag_ms=out_rag.tiempo_total_ms,
+                )
+            )
+            ft_tag: str = f" | FT: {score_ft.value}" if score_ft is not None else ""
+            print(
+                f"[JUEZ {self.model_name} {idx}/{total_cases}] "
+                f"Caso #{case.id} | Zero-Shot: {score_zs.value} | RAG: {score_rag.value}{ft_tag}"
+            )
+
+        ex_zs: float = round((sum_zs / max(1, total_cases)) * 100.0, 2)
+        ex_rag: float = round((sum_rag / max(1, total_cases)) * 100.0, 2)
+        mean_zs: float = round(sum(lats_zs) / max(1, len(lats_zs)), 2)
+        mean_rag: float = round(sum(lats_rag) / max(1, len(lats_rag)), 2)
+
+        ex_ft: float | None = None
+        mean_ft: float | None = None
+        gain_base: float | None = None
+        if gemma_outputs is not None:
+            ex_ft = round((sum_ft / max(1, total_cases)) * 100.0, 2)
+            mean_ft = round(sum(lats_ft) / max(1, len(lats_ft)), 2)
+            gain_base = round(ex_zs - ex_ft, 2)
+
+        summary = AblationSummaryMetrics(
+            total_preguntas=total_cases,
+            modelo_base=modelo_base,
+            exactitud_zeroshot_pct=ex_zs,
+            correctas_zeroshot=c_zs,
+            parciales_zeroshot=p_zs,
+            incorrectas_zeroshot=i_zs,
+            alucinaciones_explicitas_zeroshot_count=aluc_exp_zs,
+            alucinaciones_zeroshot_count=aluc_tot_zs,
+            latencia_media_zeroshot_ms=mean_zs,
+            exactitud_finetuned_pct=ex_ft,
+            exactitud_rag_pct=ex_rag,
+            alucinaciones_explicitas_finetuned_count=aluc_exp_ft if gemma_outputs is not None else None,
+            alucinaciones_explicitas_rag_count=aluc_exp_rag,
+            latencia_media_finetuned_ms=mean_ft,
+            latencia_media_rag_ms=mean_rag,
+            ganancia_rag_sobre_mismo_modelo_pp=round(ex_rag - ex_zs, 2),
+            ganancia_modelo_base_sin_rag_pp=gain_base,
+        )
+        return evaluated_cases, summary

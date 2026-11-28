@@ -62,11 +62,13 @@ class BenchmarkRunner:
         path_gemma: Path,
         path_rag: Path,
         gemma_outputs: List[InferenceOutput],
-        rag_outputs: List[InferenceOutput]
+        rag_outputs: List[InferenceOutput],
+        save_gemma: bool = True,
     ) -> None:
         """Persiste los resultados de inferencia tras cada caso procesado."""
-        with open(path_gemma, "w", encoding="utf-8") as f:
-            json.dump([out.model_dump() for out in gemma_outputs], f, indent=2, ensure_ascii=False)
+        if save_gemma:
+            with open(path_gemma, "w", encoding="utf-8") as f:
+                json.dump([out.model_dump() for out in gemma_outputs], f, indent=2, ensure_ascii=False)
 
         with open(path_rag, "w", encoding="utf-8") as f:
             json.dump([out.model_dump() for out in rag_outputs], f, indent=2, ensure_ascii=False)
@@ -78,6 +80,7 @@ class BenchmarkRunner:
         only_rag: bool = False,
         refresh_multiturno: bool = False,
         save_checkpoints: bool = True,
+        allow_missing_gemma: bool = False,
     ) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
         """Ejecuta inferencia con persistencia continua, pausa anti-rate-limit y reutilización de checkpoints."""
         path_gemma: Path = self.results_dir / "run_gemma4_finetuned.json"
@@ -133,14 +136,14 @@ class BenchmarkRunner:
             out_rag: Optional[InferenceOutput] = cached_rag.get(case.id)
 
             if only_rag and out_gemma is None:
-                if save_checkpoints:
+                if save_checkpoints and not allow_missing_gemma:
                     raise FileNotFoundError(
                         f"No existe respuesta persistida de Gemma-4 para el caso #{case.id} en {path_gemma}. "
                         "Asegúrate de tener run_gemma4_finetuned.json completo antes de usar only_rag=True."
                     )
                 out_gemma = InferenceOutput(
                     modelo_nombre="Gemma-4-Placeholder",
-                    respuesta_generada="[Omitido en prueba --only-rag --no-save]",
+                    respuesta_generada="[Omitido en ejecución solo-RAG]",
                     tiempo_total_ms=0.0,
                     tiempo_busqueda_ms=0.0,
                     tiempo_generacion_ms=0.0,
@@ -168,7 +171,13 @@ class BenchmarkRunner:
             rag_outputs.append(out_rag)
 
             if save_checkpoints:
-                self._save_checkpoint(path_gemma, path_rag, gemma_outputs, rag_outputs)
+                self._save_checkpoint(
+                    path_gemma,
+                    path_rag,
+                    gemma_outputs,
+                    rag_outputs,
+                    save_gemma=not (only_rag and allow_missing_gemma and not path_gemma.exists()),
+                )
 
             status_tag = "[blue][REUTILIZADO][/blue]" if is_from_cache else "[bold green][PROCESADO][/bold green]"
             console.print(

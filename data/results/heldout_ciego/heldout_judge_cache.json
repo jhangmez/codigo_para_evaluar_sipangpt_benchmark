@@ -1,0 +1,452 @@
+{
+  "case_1_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica correctamente el trámite de reincorporación por el Campus Virtual. Sin embargo, afirma que el sistema asigna la condición de «Reincorporado» después de aprobar la solicitud, cuando asigna automáticamente «vigente» al registrarla. También confunde dos funciones: el Director de Escuela evalúa la continuidad académica, salvo disposición diferente, y la Dirección de Registros Académicos ejecuta la adecuación curricular.",
+    "omisiones_o_errores": "Al superar los seis semestres de interrupción, la adecuación al plan vigente es obligatoria. La respuesta no explica ese umbral y atribuye al Director de Escuela la determinación de equivalencias que corresponde ejecutar a Registros Académicos mediante la tabla del plan vigente, según el ciclo y la carga académica. El pago y la subruta de Mesa de Partes Virtual tampoco están confirmados por la referencia; el veredicto se basa en las contradicciones sobre la condición asignada y las funciones institucionales.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_1_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia: ocho semestres superan el umbral de seis, por lo que corresponde solicitar la reincorporación por el Campus Virtual. Indica que el sistema asigna automáticamente la condición de «vigente» al registrar la solicitud. Distingue correctamente las funciones: el Director de Escuela evalúa la continuidad académica, salvo disposición diferente, y la Dirección de Registros Académicos ejecuta la adecuación al plan vigente aplicando la tabla de equivalencias según el ciclo y la carga académica.",
+    "omisiones_o_errores": "No hay omisiones esenciales ni contradicciones. La mención de que Registros Académicos actúa a pedido del director no añade un trámite para el estudiante, y el correo de consulta no sustituye al Campus Virtual como canal de solicitud.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_1_ft": {
+    "analisis_comparativo": "Ocho semestres superan el umbral de seis: según los artículos 35° y 36° del Reglamento de Matrícula (PP1-RE.03), corresponde solicitar la reincorporación por el Campus Virtual. La respuesta menciona una solicitud en línea, pero no identifica el trámite por su nombre. Además, atribuye al sistema los estados «recuperación» y «no procede la admisión directa», cuando la condición automática es «vigente». Tampoco distingue las funciones: el Director de Escuela evalúa la continuidad académica, salvo disposición diferente, y la Dirección de Registros Académicos ejecuta la adecuación al plan vigente.",
+    "omisiones_o_errores": "La respuesta invoca el artículo 31° para exigir el registro de cinco semestres y presenta el pago y la cita como pasos del trámite, sin sustento en la referencia. Identifica a un director de áreas específicas sin conocer la carrera del estudiante y omite que Registros Académicos aplica la tabla de equivalencias según el ciclo a cursar y la carga académica.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_2_zeroshot": {
+    "analisis_comparativo": "La respuesta remite al estudiante a canales institucionales, pero no indica cuántos créditos puede solicitar, qué promedio necesita ni qué tasas debe pagar. Por tanto, no resuelve la consulta.",
+    "omisiones_o_errores": "Omite el máximo de 4 créditos adicionales, el promedio ponderado acumulado mínimo hasta el último semestre estudiado (15 en Ciencias de la Salud y 14 en los demás programas de pregrado) y la nota mínima de 15 en posgrado. Tampoco aclara que la matrícula excepcional no reduce el tiempo mínimo de permanencia. En materia de pagos, la referencia exige tasas de tramitación y registro, sin indicar montos. La respuesta omite el registro y menciona un posible cobro por crédito adicional que la referencia no confirma.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_2_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia en el máximo de 4 créditos adicionales, el promedio acumulado mínimo de 15 en Ciencias de la Salud y de 14 en los demás programas de pregrado, y la nota mínima de 15 en posgrado. También indica correctamente que no cambia la permanencia mínima y que se deben pagar las tasas de tramitación y registro.",
+    "omisiones_o_errores": "La imprecisión está en los pagos: presenta importes de S/ 150 a S/ 490 por crédito como cargos aplicables, pero la referencia solo confirma las tasas de tramitación y registro. Tampoco confirma que el sistema programe los pagos automáticamente. Estos detalles pueden afectar lo que el estudiante espera pagar; con la información disponible no se puede verificar su aplicabilidad ni afirmar que los importes sean falsos.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_2_ft": {
+    "analisis_comparativo": "El artículo 25 del Reglamento de Matrícula (PP1-RE.03) permite hasta 4 créditos adicionales, no 60. En pregrado, el promedio ponderado acumulado hasta el último semestre estudiado debe ser de al menos 15 en Ciencias de la Salud y 14 en los demás programas. En posgrado, la nota mínima es 15. Al indicar 1.50 para todos los estudiantes, la respuesta contradice los tres umbrales. En cuanto al pago, la referencia exige tasas de tramitación y registro, sin precisar importes.",
+    "omisiones_o_errores": "La respuesta atribuye a los artículos 33(a) y 34 un límite y un esquema de cobros que no corresponden a la regla de referencia. Presenta sin sustento cobros de S/ 175, S/ 60 y S/ 80, más el 12 % del valor del crédito, y afirma que pueden cubrirse con pagos adelantados de matrícula y pensión. También omite que la matrícula excepcional no modifica el tiempo mínimo de permanencia exigido por la Ley Universitaria.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_3_zeroshot": {
+    "analisis_comparativo": "La respuesta advierte que conviene evitar un reinicio innecesario, pero no explica correctamente su efecto. Según el manual, Reiniciar Registro elimina automáticamente tanto la matrícula del curso integrado de la Primera Etapa como la de los cursos de la Segunda Etapa. Al decir «en esta etapa» y «podrías perder», la respuesta presenta como incierta una pérdida que es segura y no aclara que afecta a ambas etapas.",
+    "omisiones_o_errores": "Omite que, tras el reinicio, se debe volver a Listar Cursos para comenzar todo el proceso. Si el cruce persiste e impide registrar el curso deseado, el manual indica acudir personalmente a la Escuela Profesional; la respuesta sustituye esa indicación por cambios de grupo o asignatura y condiciona la consulta a que el curso sea obligatorio. Tampoco indica que, si la matrícula está correcta y sin cruces, Aceptar confirma ambas etapas y permite generar o imprimir la Ficha de Matrícula.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_3_rag": {
+    "analisis_comparativo": "La respuesta explica correctamente que «Reiniciar Registro» elimina tanto el curso integrado de la Primera Etapa como los demás cursos de la Segunda Etapa, y que se debe volver a «Listar Cursos» para empezar de nuevo. También indica correctamente que, si el cruce persiste, corresponde acudir a la Escuela Profesional.",
+    "omisiones_o_errores": "Falta indicar que, si la matrícula está correcta y sin cruces, se debe pulsar «Aceptar» para confirmar ambas etapas y generar o imprimir la Ficha de Matrícula. La explicación de «Cancelar» no cubre ese paso. No se identifica ninguna contradicción con la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_3_ft": {
+    "analisis_comparativo": "La respuesta acierta al indicar que el reinicio borra cursos. Sin embargo, «te permitirá borrar» no deja claro que la eliminación es automática al pulsar el botón. Tampoco advierte que se pierde la matrícula ya registrada en el curso integrado de la Primera Etapa, además de los cursos de la Segunda Etapa.",
+    "omisiones_o_errores": "Falta indicar que, tras el borrado, se debe volver a «Listar Cursos» para comenzar de nuevo. Ante un cruce persistente, corresponde acudir a la Escuela Profesional; reiniciar no garantiza que el cruce se resuelva. Si la matrícula está correcta y sin cruces, la opción es «Aceptar» para confirmar ambas etapas y generar o imprimir la Ficha de Matrícula.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_4_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica correctamente dos verificaciones del retiro definitivo: no tener deudas económicas ni bienes prestados pendientes de devolución. Sin embargo, los artículos 40 y 41 del Reglamento de Matrícula (PP1-RE.03) señalan que ambos trámites se presentan ante la Facultad o la Dirección de la Escuela de Posgrado. Indicar que la solicitud se dirija a la Dirección de Escuela Profesional o a Registros Académicos sustituye al destinatario oficial; no es una mera sugerencia de un canal de consulta. Además, remitir al calendario vigente no precisa qué plazo debe consultar el estudiante.",
+    "omisiones_o_errores": "Para el retiro del semestre, omite que se requiere Ficha de Matrícula y que la solicitud debe presentarse durante el plazo de registro de matrícula regular o extemporánea. Tampoco menciona que, una vez atendido el retiro, se puede pedir a la Gerencia General que evalúe la devolución o anulación de tasas. Para el retiro definitivo, omite que se deben exponer y sustentar las razones y que, si el estudiante tiene Ficha de Matrícula y solicita el retiro fuera del plazo anterior, este se registra una vez finalizado el semestre. Añade una validación de identidad como requisito y afirma consecuencias sobre la vacante y la readmisión que la referencia no sustenta.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_4_rag": {
+    "analisis_comparativo": "La respuesta identifica la Facultad o la Dirección de la Escuela de Posgrado como instancia para ambos trámites. Para el retiro del semestre, precisa que se requiere Ficha de Matrícula y que el plazo es el fijado para la matrícula regular o extemporánea. También distingue la solicitud posterior de evaluación de tasas ante la Gerencia General de una devolución automática. Para el retiro definitivo, recoge la sustentación de los motivos, la verificación de deudas económicas y de bienes pendientes de devolución. Explica correctamente que, si el estudiante tiene Ficha de Matrícula y solicita el retiro definitivo fuera del plazo del retiro semestral, el registro se efectúa al finalizar el semestre.",
+    "omisiones_o_errores": "No hay omisiones esenciales. La expresión «bienes pendientes de devolución» sería más precisa que «utilizados en actividades», pues lo que se verifica es la obligación pendiente de devolverlos, no su mero uso. Los canales de consulta adicionales no se presentan como vías para solicitar el retiro ni alteran el trámite.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_4_ft": {
+    "analisis_comparativo": "Los artículos 40 y 41 establecen que ambas solicitudes se presentan ante la Facultad o la Dirección de la Escuela de Posgrado. La respuesta no identifica ese canal común. Para el retiro del semestre, indicar «dentro del ciclo académico» amplía indebidamente el plazo: solo procede con Ficha de Matrícula y dentro del periodo que el cronograma fija para el registro de matrícula regular o extemporánea. Para el retiro definitivo, la mención genérica de bienes y obligaciones no precisa las verificaciones exigidas: no tener deudas económicas ni devoluciones pendientes de material bibliográfico, equipos o instrumentos prestados. Tampoco aclara que, si el estudiante tiene Ficha de Matrícula y solicita el retiro definitivo fuera del plazo del retiro semestral, este se registra una vez finalizado el semestre.",
+    "omisiones_o_errores": "La respuesta presenta como obligatorios un flujo en el Campus Virtual, la confirmación con DNI y código y una carta docente. Para el retiro definitivo, introduce autorizaciones de representantes legales, avales administrativos y documentos ante Activos y Bienes en lugar de indicar que el estudiante debe exponer y sustentar sus razones. También omite que, una vez atendido el retiro semestral, se puede solicitar a la Gerencia General que evalúe la devolución o anulación de tasas administrativas; el retiro no garantiza por sí mismo una liberación económica.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_5_zeroshot": {
+    "analisis_comparativo": "La respuesta reconoce que, al pulsar «Seleccionar», se puede consultar la asistencia y el sílabo. Sin embargo, el usuario pidió las opciones exactas del «Menu Cursos Act. Integradoras»: «Asistencia a Clases», «Consultas», «Mis Notas», «Ver Sílabo» y «Cerrar». La respuesta no reproduce esa lista y sugiere opciones ajenas al menú.",
+    "omisiones_o_errores": "Abrevia «Asistencia a Clases» y «Ver Sílabo», y no identifica «Consultas», «Mis Notas» ni «Cerrar» como opciones. Sugiere que el menú puede incluir el horario o las evaluaciones, aunque ninguno figura en la lista oficial. Además, afirma que se puede descargar el sílabo, cuando la referencia solo confirma que se puede ver.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_5_rag": {
+    "analisis_comparativo": "La respuesta identifica el «Menu Cursos Act. Integradoras» que se abre al pulsar «Seleccionar» y reproduce sus cinco opciones con los nombres y el orden de la referencia: «Asistencia a Clases», «Consultas», «Mis Notas», «Ver Sílabo» y «Cerrar». También indica correctamente cuáles permiten revisar la asistencia y el sílabo del taller.",
+    "omisiones_o_errores": "No hay omisiones ni contradicciones. La cita de la sección 4.2.6 no se verifica en la referencia resumida, pero tampoco la contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_5_ft": {
+    "analisis_comparativo": "El usuario ya ubicó su taller y pregunta qué opciones aparecen al pulsar «Seleccionar». Según la referencia, se abre el «Menu Cursos Act. Integradoras». La respuesta enumera trámites de matrícula que no corresponden a ese menú, por lo que no permite al estudiante localizar su asistencia ni su sílabo.",
+    "omisiones_o_errores": "Omite las cinco opciones oficiales: «Asistencia a Clases», «Consultas», «Mis Notas», «Ver Sílabo» y «Cerrar». En su lugar, presenta «Solicitud de pre-matrícula (Modalidad presencial)», «Matrícula virtual», «Cambios de horarios», «Otros cursos» y «Cambios de sección» como si fueran las opciones del taller.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_6_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica el ajuste de votación en «En la reunión (Básico)» y la secuencia dentro de la reunión: pulsar «Votaciones» en la barra inferior y luego «Agregar una pregunta», equivalente a «Añadir una pregunta» en el manual. En el formulario, cubre el título, el anonimato opcional, el enunciado, la selección única o múltiple y las alternativas. También explica cómo añadir otra pregunta y finalizar con «Guardar».",
+    "omisiones_o_errores": "No menciona que las respuestas quedan grabadas en la nube. Es una nota sobre el resultado, no un paso necesario para crear o guardar la votación.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_6_rag": {
+    "analisis_comparativo": "La respuesta identifica el ajuste «Votación» en «En la reunión (básico)» y conserva la secuencia de la referencia: pulsar «Votaciones» en la barra inferior y luego «Añadir una pregunta». En el formulario incluye el título, la casilla opcional de anonimato, la pregunta, el tipo de selección y las alternativas de respuesta. También indica cómo añadir otra pregunta y finalizar con «Guardar».",
+    "omisiones_o_errores": "No falta ningún paso esencial. La mención a «Grupos» en la descripción del interruptor puede resultar confusa, pero la instrucción indica activar «Votación», no «Grupos». El número de alternativas y el canal de ayuda no se verifican en el resumen oficial, pero tampoco contradicen el procedimiento.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_6_ft": {
+    "analisis_comparativo": "La indicación de pulsar «Polls» en los controles de la reunión corresponde al botón «VOTACIONES». Sin embargo, la respuesta no explica la activación previa en «En la reunión (básico)» y sustituye «Añadir una pregunta», que abre el formulario web, por un supuesto icono «¿Poner una encuesta?». Aunque menciona la opción múltiple, presenta la respuesta de texto como alternativa en lugar de la opción única.",
+    "omisiones_o_errores": "No indica que se debe introducir un título, marcar «¿Anónimo?» si se desea confidencialidad, completar las alternativas de respuesta y pulsar «Guardar». Tampoco explica cómo añadir otra pregunta. El icono inventado desvía al docente del procedimiento oficial y la respuesta no le permite completar la votación.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_7_zeroshot": {
+    "analisis_comparativo": "En Elección de Grupo, la respuesta explica cómo crear la actividad, seleccionar los grupos y guardar los cambios, pero no completa la configuración de los cupos. En Tarea, acierta al indicar «Sí» tanto en «Entrega por grupos» como en «Se requiere formar parte de un grupo para realizar la entrega». Sin embargo, omite el ajuste oficial «Ajustes comunes del módulo → Modo de grupo → Grupos visibles».",
+    "omisiones_o_errores": "En Elección de Grupo, llama «Opciones» o «Configuración de la elección» a la sección «Ajustes Varios». Omite mostrar los nombres de los integrantes, presenta el límite de participantes como opcional y no indica ingresar la cantidad por grupo ni pulsar «Aplicar para todos los grupos». Describe la incorporación de los grupos sin identificar el botón «Añadir grupos». En Tarea, los ajustes adicionales no sustituyen «Grupos visibles», y la referencia no confirma que la nota y el comentario se repliquen automáticamente en todos los casos.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_7_rag": {
+    "analisis_comparativo": "En «Elección de Grupo», la respuesta indica cómo permitir cambios de elección, fijar y aplicar el cupo a todos los grupos, añadir los grupos disponibles y guardar. Sin embargo, no indica cómo mostrar los nombres de quienes ya integran cada grupo. En «Tarea», coincide con los tres ajustes de la referencia: «Entrega por grupos» = Sí, «Se requiere formar parte de un grupo para realizar la entrega» = Sí y «Modo de grupo» = Grupos visibles.",
+    "omisiones_o_errores": "Mostrar a los alumnos que no han respondido no equivale a mostrar los nombres de quienes ya eligieron cada grupo. La primera opción no sustituye a la segunda. La mención de una «vigencia 2026» no está respaldada por la referencia. El ajuste «Se requiere que todos los miembros del grupo entreguen» = No es compatible con una entrega por equipo, pero la referencia no lo enumera como obligatorio.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_7_ft": {
+    "analisis_comparativo": "En «Elección de Grupo», la respuesta indica que el docente debe seleccionar un grupo para asignarle un ejercicio. Esto no permite que los alumnos elijan su grupo, que es el objetivo de la sección 16.2. En la Tarea, reconoce la necesidad de una entrega grupal, pero sustituye los ajustes de la sección 16.3 por una supuesta opción «Replicar trabajo» y un «nivel de réplica». El error es operativo: seguir esas instrucciones no configura ninguna de las dos actividades según el manual.",
+    "omisiones_o_errores": "Para la elección, falta la ruta «+ Añadir una actividad o un recurso» → «Elección de Grupo». Se omiten los ajustes para permitir modificar la elección, mostrar los nombres de los integrantes, activar el límite de participantes, fijar el cupo y pulsar «Aplicar para todos los grupos». Tampoco se indica seleccionar los grupos disponibles, pulsar «Añadir grupos» y «Guardar cambios y regresar al curso». Para la Tarea, corresponde marcar «Sí» tanto en «Entrega por grupos» como en «Se requiere formar parte de un grupo para realizar la entrega» y seleccionar «Grupos visibles» en «Modo de grupo». «Replicar trabajo» no sustituye estos ajustes.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_8_zeroshot": {
+    "analisis_comparativo": "La respuesta acierta en el mínimo de 8 caracteres y en la duración de 30 minutos, aunque presenta el plazo como habitual («por lo general») cuando el manual lo establece como fijo. Reconoce la alternativa de Google SSO, pero añade reglas de contraseña y una opción de cuenta que no corresponden a las instrucciones oficiales.",
+    "omisiones_o_errores": "Presenta la combinación de mayúsculas, minúsculas, números y un carácter especial como una exigencia de la plataforma, cuando la referencia solo establece una longitud mínima de 8 caracteres. Omite confirmar la clave en «Nueva contraseña (de nuevo)» y pulsar «Guardar cambios»; tampoco menciona el cierre opcional de otras sesiones. Para SSO, indica botones genéricos y ofrece el dominio @crece.uss.edu.pe como alternativa, en vez de dirigir al usuario a «Identifíquese usando su cuenta en» → «Google con @uss.edu.pe». Esto puede llevarlo a elegir una cuenta distinta de la indicada.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_8_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia en los tres puntos consultados: el enlace es válido durante 30 minutos, la nueva contraseña exige al menos 8 caracteres y el acceso por SSO se inicia en «Identifíquese usando su cuenta en», mediante «Google con @uss.edu.pe». También indica que se debe escribir la nueva contraseña en ambos campos y pulsar «Guardar cambios».",
+    "omisiones_o_errores": "No menciona la casilla «Log out all other browser sessions» para cerrar las demás sesiones activas. Es opcional, por lo que omitirla no impide restablecer la contraseña ni afecta al acceso por SSO. Los detalles complementarios no contradicen la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_8_ft": {
+    "analisis_comparativo": "La respuesta acierta en la vigencia del enlace (30 minutos), pero contradice el mínimo oficial de 8 caracteres al indicar 6. Ese error es operativo: una contraseña de 6 o 7 caracteres no cumple el requisito. Reconoce Google SSO como alternativa, pero no identifica la opción institucional que debe elegir el usuario.",
+    "omisiones_o_errores": "Añade sin respaldo la obligación de incluir una letra, un número y un símbolo. Omite confirmar la contraseña en «Nueva contraseña (de nuevo)» y pulsar «Guardar cambios». Sustituye la casilla opcional «Log out all other browser sessions», que permite cerrar otras sesiones activas, por una supuesta casilla «Entrace una vez» y le atribuye un cierre tras 30 días de inactividad. Para SSO, describe un botón por su color en vez de indicar la ruta «Identifíquese usando su cuenta en» → «Google con @uss.edu.pe» para ingresar con el correo institucional.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_9_zeroshot": {
+    "analisis_comparativo": "La respuesta acierta en el máximo de tres verificaciones y en la ruta Extensiones → Turnitin Draft Coach → Turnitin Draft Coach. También identifica el botón Run Similarity Check, la confirmación y los resultados: porcentaje y fuentes. El error decisivo está en cómo llegar a ese botón: la sección 13 indica pulsar Get Feedback Now y luego, en Similarity Check, Go to Similarity. La respuesta dirige al estudiante a una pestaña Similarity sin pasar por esos dos controles.",
+    "omisiones_o_errores": "Omite las rutas iniciales cuadrícula de aplicaciones → Documentos y Archivo → Abrir. En el panel lateral, presenta Get Started y la aceptación de términos como pasos de primer uso no acreditados por la referencia. Aunque fueran pasos previos compatibles, no sustituyen a Get Feedback Now ni a Go to Similarity. También describe la confirmación sin identificar el botón Confirm.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_9_rag": {
+    "analisis_comparativo": "La respuesta acierta en el máximo de tres verificaciones. Desde Google Docs, indica correctamente «Archivo → Abrir» y «Extensiones → Turnitin Draft Coach™ → Turnitin Draft Coach». También identifica, en orden, los controles «Get Feedback Now», «Go to Similarity», «Run Similarity Check» y «Confirm», y explica que el resultado muestra el porcentaje general y las fuentes coincidentes.",
+    "omisiones_o_errores": "La respuesta comienza con Google Docs ya abierto y omite la indicación de acceso de la referencia: ingresar desde el correo institucional y seleccionar «Documentos» en la cuadrícula de aplicaciones. La omisión relevante es no identificar qué cuenta usar. Los detalles adicionales de la interfaz no contradicen el flujo oficial.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_9_ft": {
+    "analisis_comparativo": "La respuesta acierta en el máximo de tres verificaciones, pero indica que se abra una pestaña superior «Turnitin Draft Coach» en lugar de seguir la ruta «Extensiones → Turnitin Draft Coach™ → Turnitin Draft Coach». Después sustituye el asistente lateral por una selección de tres pestañas. Con esas instrucciones, el estudiante no llega a ejecutar ni confirmar el análisis.",
+    "omisiones_o_errores": "No precisa el acceso desde el correo institucional mediante la cuadrícula de aplicaciones → Documentos ni la apertura del archivo mediante Archivo → Abrir. Presenta «Originality», «Similarity Check» y «Draft Coach» como pestañas alternativas con funciones que no corresponden al flujo oficial. Omite la secuencia Get Feedback Now → Go to Similarity (en Similarity Check) → Run Similarity Check → Confirm tras leer la advertencia de consumo de un intento. Tampoco indica que, al finalizar, se muestran el porcentaje general y las fuentes detectadas.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_10_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica el área OCDE y solicita correctamente el enlace de CTI Vitae. Sin embargo, no distingue los tres desplegables, admite un formato de ORCID distinto del solicitado e indica un botón que no coincide con el del manual.",
+    "omisiones_o_errores": "Presenta «Subárea / Disciplina» como una sola selección, cuando Área, Sub Área y Disciplina son tres desplegables independientes. El campo «URL DE SU ORCID» requiere el enlace, por lo que es incorrecto ofrecer el identificador solo como alternativa. El botón oficial es «Grabar», no «Guardar» ni «Actualizar».",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_10_rag": {
+    "analisis_comparativo": "La respuesta identifica los cinco campos de la referencia: los tres desplegables de clasificación OCDE (área, subárea y disciplina) y los dos campos de URL (CTI Vitae, antes DINA, y ORCID). También indica correctamente que se debe pulsar «Grabar» al finalizar.",
+    "omisiones_o_errores": "En los tres rótulos OCDE se escribe «CLASIFICIACIÓN» en lugar de «CLASIFICACIÓN». La errata no impide identificar los campos. No se omite ningún requisito ni paso.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_10_ft": {
+    "analisis_comparativo": "Tras aceptar la Declaración Jurada, el docente debe seleccionar tres valores de clasificación OCDE e ingresar dos enlaces. La respuesta evaluada no identifica ninguno de esos cinco campos y, en su lugar, solicita datos personales e institucionales que no corresponden al trámite.",
+    "omisiones_o_errores": "Omite los desplegables «CLASIFICACIÓN OCDE ÁREA», «CLASIFICACIÓN OCDE SUB ÁREA» y «CLASIFICACIÓN OCDE DISCIPLINA», así como los campos «URL DE SU CTI VITAE (ANTES DINA)» y «URL DE SU ORCID». Introduce trece campos ajenos al procedimiento, entre ellos fecha de nacimiento, domicilio y teléfono, y sustituye el botón «Grabar» por un supuesto «botón de pantalla de confirmación».",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_11_zeroshot": {
+    "analisis_comparativo": "La respuesta no resuelve ninguno de los tres puntos centrales: no indica los porcentajes, no identifica el trámite en el Campus Virtual y no comunica la regla de vencimiento. La falta de acceso al cronograma podría impedir precisar una fecha de calendario, pero no impide explicar que el plazo termina al vencer la primera cuota.",
+    "omisiones_o_errores": "Omite el descuento del 10 % del costo total para carreras generales y del 6 % para FACSA, salvo variación aprobada por el Directorio. En vez de indicar la opción «reprogramación de pensión a una sola cuota», sugiere buscar posibles opciones o consultar a Tesorería. Esas sugerencias son tentativas, no pasos confirmados del trámite. Tampoco indica que el pago debe efectuarse, como máximo, al vencimiento de la primera cuota del cronograma vigente.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_11_rag": {
+    "analisis_comparativo": "La respuesta coincide con el artículo 8° en los tres puntos consultados: el descuento sobre el costo total del semestre es del 10% para las escuelas generales y del 6% para FACSA, salvo modificación aprobada por el Directorio; en el Campus Virtual se selecciona «reprogramación de pensión a una sola cuota»; y el pago debe realizarse a más tardar al vencimiento de la primera cuota del cronograma vigente.",
+    "omisiones_o_errores": "No hay errores operativos. No se explicita que Psicología y Trabajo Social están incluidas en FACSA según el tarifario, pero la consulta no pide clasificar carreras concretas. El correo de ayuda se ofrece como contacto opcional, no como requisito para obtener el descuento.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_11_ft": {
+    "analisis_comparativo": "La respuesta indica un 5% para carreras generales y un 8% para FACSA, mientras que el artículo 8° del Reglamento de Cobranza establece un 10% y un 6%, respectivamente, salvo variación aprobada por el Directorio. Identifica correctamente el Campus Virtual como canal, pero no indica que se debe seleccionar «reprogramación de pensión a una sola cuota». También contradice el plazo oficial: el límite es el vencimiento de la primera cuota según el cronograma vigente, no el último día del mes.",
+    "omisiones_o_errores": "Además de dar dos porcentajes y un plazo erróneos, atribuye el descuento de FACSA a convenios con escuelas públicas y privadas, cuando FACSA se refiere a la Facultad de Ciencias de la Salud. Sustituye la opción de reprogramación por instrucciones sobre «PASE 2024», «Disposiciones Financieras» y «ACEPTAR CONDICIONES», sin identificar la acción necesaria para solicitar el beneficio.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_12_zeroshot": {
+    "analisis_comparativo": "La respuesta remite al estudiante a canales de consulta, pero no contesta ninguna de sus cuatro preguntas. El artículo 9 del Reglamento de Cobranza permite responderlas sin conocer la fecha exacta del calendario ni el importe vigente del tarifario: establece el plazo por referencia a la matrícula extemporánea y explica la regla de cobro sin fijar un monto.",
+    "omisiones_o_errores": "Omite que el pago por creditaje se permite directamente hasta 11 créditos; que puede solicitarse hasta el último día del registro de matrícula extemporánea; y que con 12 créditos se requiere autorización expresa de la Gerencia General. Tampoco explica que el costo por crédito del tarifario aplica solo al contado y que, al fraccionar el pago, el sistema añade el valor correspondiente por cuota desde la segunda. El defecto es de omisión, no de invención de cifras o requisitos.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_12_rag": {
+    "analisis_comparativo": "La respuesta acierta en el tope de 11 créditos, el plazo hasta el último día del registro de matrícula extemporánea y la necesidad de solicitar autorización a la Gerencia General para llevar 12 créditos. También distingue el pago al contado del pago en cuotas e identifica correctamente que el recargo empieza en la segunda cuota. El error decisivo es afirmar que ese recargo es de S/ 10 por crédito.",
+    "omisiones_o_errores": "La referencia indica que se añade el valor correspondiente por cada cuota a partir de la segunda; no fija un monto de S/ 10 ni establece que el recargo se calcule por crédito. Presentar esa cifra y esa base de cálculo como oficiales puede llevar al estudiante a presupuestar mal su pensión.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_12_ft": {
+    "analisis_comparativo": "Según el artículo 9 del Reglamento de Cobranza, el trámite directo se permite hasta 11 créditos y puede solicitarse hasta el último día del registro de matrícula extemporánea. La respuesta no indica ese tope y confunde el plazo de solicitud con fechas de vencimiento de pagos. Para 12 créditos, presenta el cálculo del costo como automático sin advertir que se requiere autorización expresa de la Gerencia General. Tampoco explica la diferencia de costo: la tarifa por crédito corresponde al pago al contado y, si se fracciona, se añade el valor correspondiente por cuota desde la segunda.",
+    "omisiones_o_errores": "La fecha del «primer día del mes siguiente» y las opciones de 3, 6, 9 o 12 cuotas carecen de respaldo en la referencia y no responden a las preguntas sobre el plazo de solicitud y el recargo. El error operativo más grave es dar a entender que basta ingresar 12 créditos en el sistema, omitiendo la autorización obligatoria.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_13_zeroshot": {
+    "analisis_comparativo": "La respuesta reconoce ambas dudas, pero remite al estudiante a Cobranzas y al Campus Virtual sin indicar el límite de efectivo ni explicar qué cambia al atrasarse en las cuotas. La derivación no resuelve ninguna de las dos consultas.",
+    "omisiones_o_errores": "Omite el límite de S/ 120.00 inclusive para pagos en efectivo en el campus (art. 13). Tampoco aclara que la mora no suspende las clases del ciclo en curso, pero restringe las solicitudes de certificados, constancias, diplomas y retiros, impide registrar una nueva matrícula y activa acciones de recuperación de deuda (arts. 15 y 17). El defecto es de omisión: no se identifica un monto ni una regla que contradiga la referencia.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_13_rag": {
+    "analisis_comparativo": "La respuesta acierta en la primera consulta: el artículo 13° permite pagar en efectivo en el campus hasta S/ 120.00 inclusive. En la segunda, afirma que la normativa no detalla los efectos del atraso sobre las clases y los trámites. Esto contradice los artículos 15° y 17°, que distinguen entre la continuidad del servicio educativo y las restricciones administrativas por deuda.",
+    "omisiones_o_errores": "No informa que el estudiante puede continuar sus clases durante el ciclo vigente pese al atraso. Omite que se restringe la atención de solicitudes de certificados, constancias, diplomas y retiros, que se impide registrar una nueva matrícula y que se activan acciones de recuperación de deuda. La mención de intereses y la derivación a soporte no responden a esa duda.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_13_ft": {
+    "analisis_comparativo": "La respuesta contradice la referencia en ambos puntos centrales. El artículo 13° del Reglamento de Cobranza (PS2-RE.01) permite pagar en efectivo en el campus hasta S/ 120.00 inclusive, no hasta S/ 500,000.00 por transacción. Respecto de la mora, la respuesta sugiere que el impago puede dar lugar a una suspensión, cuando los artículos 15° y 17° distinguen entre la continuidad de las clases del ciclo en curso, que no se suspenden, y las restricciones administrativas.",
+    "omisiones_o_errores": "No informa que la mora restringe las solicitudes de certificados, constancias, diplomas y retiros, impide registrar una nueva matrícula y activa acciones de recuperación de deuda. Además, atribuye el límite erróneo al artículo 27° y presenta una tasa de interés moratorio de 1.25 % mensual con un tope de 12 % que la referencia no respalda.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_14_zeroshot": {
+    "analisis_comparativo": "El usuario ya había confirmado que seguía en el mismo ciclo académico. La respuesta no resuelve ninguna de sus tres preguntas: no indica la ruta, no identifica ante quién se presenta la solicitud y no da el plazo de autorización. Menciona Tesorería como canal de consulta, no como instancia oficial de presentación, por lo que el problema es de omisión y no de invención.",
+    "omisiones_o_errores": "Según los artículos 25° y 27°, la ruta es Campus Virtual → Trámites en línea → OTROS. La solicitud se presenta virtualmente ante la Escuela Profesional, previo pago del derecho según tarifario, dentro del mismo ciclo académico; vencido ese plazo, se pierde el derecho. La Escuela deriva la solicitud a la Gerencia General, que tiene un máximo de 10 días hábiles, contados desde el día siguiente de la presentación, para autorizar el reembolso mediante resolución. La notificación se envía al correo institucional. La respuesta omite estos datos.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_14_rag": {
+    "analisis_comparativo": "La respuesta indica correctamente la ruta Campus Virtual → trámites en línea → OTROS, el pago previo según tarifario y la presentación ante la Escuela Profesional para su derivación a Gerencia General. También precisa que la autorización se emite por resolución en un máximo de 10 días hábiles desde el día siguiente de la presentación y que se notifica al correo institucional.",
+    "omisiones_o_errores": "Omite el plazo para presentar la solicitud, que es distinto del plazo para autorizarla. Aunque el usuario confirma que aún está en el ciclo del pago duplicado, falta advertirle que debe registrar la solicitud antes de que termine ese ciclo o perderá el derecho al reembolso. Los canales de ayuda se mencionan como opcionales y no sustituyen la ruta oficial.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_14_ft": {
+    "analisis_comparativo": "La respuesta contradice los tres datos solicitados. La ruta oficial es Campus Virtual → Trámites en línea → OTROS, no «Trámites al digito → Reembolso → Solicitar Reembolso». La solicitud se presenta virtualmente ante la Escuela Profesional y se deriva a Gerencia General, no a Finanzas y Recursos Humanos. El plazo máximo de autorización es de 10 días hábiles, contados desde el día siguiente de la presentación, no de 3 días hábiles.",
+    "omisiones_o_errores": "La respuesta atribuye a la ley un plazo de presentación de 30 días calendario, cuando los artículos 25° y 27° del Reglamento de Cobranza exigen registrar la solicitud en el mismo ciclo académico en que ocurrió el pago duplicado; vencido ese plazo, se pierde el derecho. Introduce una selección de modalidades de pago sin sustento y omite el pago previo del derecho según tarifario, la autorización mediante Resolución de Gerencia General y la notificación al correo institucional. El artículo 24° identifica la causal de reembolso, pero no respalda el procedimiento descrito.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_15_zeroshot": {
+    "analisis_comparativo": "La respuesta indica dónde consultar, pero no resuelve ninguno de los tres puntos: no precisa cuándo empieza la mora, bajo qué condición procede el descuento ni cuánto se cobra por día de retraso en biblioteca.",
+    "omisiones_o_errores": "Según el art. 19 del Reglamento de Cobranza (PS2-RE.01), el interés se devenga automáticamente desde el día siguiente al vencimiento y se calcula de forma diaria y acumulativa hasta el pago. Según el art. 20, no procede el descuento de intereses del ciclo inmediato anterior salvo autorización expresa de la Gerencia General. La sugerencia de presentar una solicitud no aclara esa condición. También se omite la multa de S/ 5.00 por día por no devolver libros.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_15_rag": {
+    "analisis_comparativo": "La respuesta acierta en que el interés se devenga automáticamente desde el día siguiente al vencimiento y se calcula de forma diaria y acumulativa hasta el pago. También indica correctamente la multa de S/ 5.00 por día por no devolver libros. El error decisivo está en el descuento: el artículo 20° regula expresamente las moras del ciclo inmediato anterior, pero la respuesta trata el caso como un asunto no previsto.",
+    "omisiones_o_errores": "Omite la regla central: no procede el descuento salvo autorización expresa de la Gerencia General. Que no se describa un trámite específico no convierte el caso en un vacío normativo. Invocar la disposición general y presentar al Directorio como última instancia sustituye la regla aplicable por una vía que puede inducir a error al estudiante.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_15_ft": {
+    "analisis_comparativo": "La respuesta acierta en que el interés se calcula diariamente, pero no precisa que, según el art. 19, se devenga automáticamente desde el día siguiente al vencimiento y se acumula hasta la cancelación de la pensión. Para las moras del ciclo inmediato anterior, presenta una solicitud dentro de 15 días calendario como vía de descuento, cuando el art. 20 exige autorización expresa de la Gerencia General. En biblioteca, indica S/ 2.00 por día en lugar de los S/ 5.00 diarios del Tarifario 2026.",
+    "omisiones_o_errores": "El supuesto plazo máximo de atraso de 12 meses carece de respaldo en la referencia y no responde cuándo comienza la mora. La regla atribuida al art. 59 omite la autorización obligatoria para el descuento, y el monto informado para la multa contradice el tarifario.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_16_zeroshot": {
+    "analisis_comparativo": "La respuesta no identifica ninguna de las cuatro columnas ni ninguno de los nueve campos solicitados. Recomendar que el usuario revise la pantalla o consulte a soporte no resuelve la consulta.",
+    "omisiones_o_errores": "Omite las columnas C (disponibilidad), Signatura (signatura topográfica), Título y Autor. También omite los nueve campos del detalle: ISBN; Número de Clasificación; Nombre (apellidos y nombre); Título propiamente dicho; Editorial (puede repetirse); Lugar de impresión; Fecha de la impresión; Subdivisión de forma (R); Número de control de Almacenamiento. El error es de omisión, no de invención.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_16_rag": {
+    "analisis_comparativo": "La respuesta identifica «Título» y «Autor» y reconoce que se indica la disponibilidad, pero no da los otros dos encabezados oficiales: «C» y «Signatura». En cambio, presenta un listado de columnas incompatible con la referencia. En la ventana de detalle sí identifica los nueve campos en el orden oficial, aunque con dos diferencias de transcripción.",
+    "omisiones_o_errores": "Faltan los encabezados «C» (disponibilidad) y «Signatura» (signatura topográfica). Se incluyen «C. Inf.» y «Dewey» y se presentan «Detalle», «Solicitar», «Ver» y «Seleccionar» como parte del listado de columnas. La referencia confirma «Detalle» como acción, no como encabezado. En la ventana emergente, el rótulo exacto es «Número de Clasificación», con tildes, y «puede repetirse» es una aclaración sobre «Editorial», no parte del nombre del campo.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_16_ft": {
+    "analisis_comparativo": "En la tabla de resultados, solo «Título» y «Autor» coinciden con la referencia: la respuesta presenta nueve columnas cuando el manual indica cuatro. En la ventana de detalle, enumera nueve campos, pero solo «ISBN» y «Editorial» son correctos. Dado que el usuario pidió las etiquetas exactas, sustituir siete de ellas contradice la referencia.",
+    "omisiones_o_errores": "Tabla: omite «C» (disponibilidad) y «Signatura» (signatura topográfica), y añade «ÍTEM», «MATERIAL», «TIPO», «DISCIPLINA», «ISBN», «EDITORIAL» y «DESCRIPCIÓN» como columnas. Ventana de detalle: omite «Número de Clasificación», «Nombre (apellidos y nombre)», «Título propiamente dicho», «Lugar de impresión», «Fecha de la impresión», «Subdivisión de forma (R)» y «Número de control de Almacenamiento». En su lugar incluye «Código», «Descripción», «Displocación», «Edición», «Páginas», «Palabras clave» y «Versión», que no corresponden a esa ventana.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_17_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica correctamente las cuatro categorías de ScienceDirect: Ciencias Físicas e Ingeniería, Ciencias de la Vida, Ciencias de la Salud y Ciencias Sociales y Humanidades. En la segunda parte, recomienda revisar el directorio lateral en lugar de responder que sí, como establece la referencia oficial.",
+    "omisiones_o_errores": "Omite confirmar que Web of Science figura en el directorio lateral de la Biblioteca Digital de la USS. No afirma que esté ausente, por lo que se trata de una omisión y no de una contradicción.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_17_rag": {
+    "analisis_comparativo": "La respuesta identifica las cuatro categorías que la referencia sitúa en la parte inferior de ScienceDirect: Ciencias Físicas e Ingeniería, Ciencias de la vida, Ciencias de la salud y Ciencias Sociales y Humanidades. También confirma que Web of Science figura en el directorio institucional de bases de datos. Resuelve ambas partes de la consulta.",
+    "omisiones_o_errores": "No se observan omisiones ni contradicciones. La referencia resumida no permite verificar el numeral 5.7.4 ni el título exacto de la sección de ScienceDirect, pero tampoco los contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_17_ft": {
+    "analisis_comparativo": "La respuesta acierta al confirmar que Web of Science figura en el directorio lateral, aunque no precisa que se trata del directorio de la Biblioteca Digital de la USS. En cambio, atribuye a la portada de ScienceDirect cuatro categorías que no corresponden a las oficiales. La mención de disciplinas como Ingeniería y Humanidades no corrige el error, pues la consulta pide identificar las categorías tal como aparecen agrupadas.",
+    "omisiones_o_errores": "Sustituye las cuatro categorías oficiales —Ciencias Físicas e Ingeniería, Ciencias de la vida, Ciencias de la salud y Ciencias Sociales y Humanidades— por «Ciencias y Tecnologías», «Ciencias Sociales», «Ciencias Exactas» y «Química y Ciencias de la Tierra». No es una simple variación de redacción: presenta una clasificación distinta.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_18_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica correctamente la función principal de «Mis cursos» (ver la bibliografía indicada por el docente para los cursos matriculados) y de «Libros nuevos» (ver los libros recién incorporados). En «Mis solicitudes», menciona las solicitudes pendientes, pero atribuye a la sección un seguimiento de reservas hasta su recojo que la referencia no describe. El error decisivo está en «Historial de usuario»: el manual indica que muestra el material bibliográfico consultado, no que sea un registro de todos los préstamos y devoluciones.",
+    "omisiones_o_errores": "En «Mis cursos», la clasificación en bibliografía básica y complementaria y la restricción al ciclo actual no están acreditadas por la referencia. En «Mis solicitudes», se añade el estado «lista para ser recogida». En «Historial de usuario», se omite la consulta de material como criterio del historial y se promete un registro detallado de transacciones distinto de la función oficial.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_18_rag": {
+    "analisis_comparativo": "Las cuatro funciones coinciden con la referencia oficial: «Mis cursos» muestra la bibliografía agregada por el docente para los cursos matriculados; «Libros nuevos» lista las incorporaciones al Centro de Información; «Mis solicitudes» muestra las solicitudes pendientes de material bibliográfico; e «Historial de usuario» identifica el material bibliográfico que el usuario ya consultó.",
+    "omisiones_o_errores": "No hay omisiones ni contradicciones sobre las funciones consultadas. El resumen oficial no confirma el numeral «2.1» ni la ubicación lateral del menú, pero esos detalles no alteran la orientación.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_18_ft": {
+    "analisis_comparativo": "«Mis cursos» identifica correctamente la bibliografía que los docentes agregan para los cursos matriculados, aunque la referencia no afirma que la opción liste todos los cursos del ciclo. «Libros nuevos» identifica los títulos recién incorporados, pero añade que pueden adquirirse, algo que la referencia no indica. «Mis solicitudes» cambia el alcance de la sección: en vez de mostrar las solicitudes pendientes de material bibliográfico, la presenta como un medio de seguimiento de trámites académicos y administrativos. «Historial de usuario» describe actividades generales del catálogo sin precisar que lo registrado es el material bibliográfico consultado.",
+    "omisiones_o_errores": "El error decisivo es atribuir a «Mis solicitudes» el seguimiento de trámites como transferencias y recomendaciones, lo que puede llevar al estudiante a buscar allí gestiones ajenas a la función descrita. En «Historial de usuario» se omite el dato que distingue esa sección: qué material consultó el usuario.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_19_zeroshot": {
+    "analisis_comparativo": "La respuesta acierta al indicar que una devolución bibliográfica pendiente bloquea el botón CURRICULAR. Sin embargo, confunde el alcance del indicador con el del reglamento: «Habilitado: NO» señala que falta devolver material bibliográfico, no que exista una multa por pagar. Los equipos e instrumentos forman parte de la regla de matrícula del artículo 16°, pero no de la verificación bibliográfica descrita en el manual.",
+    "omisiones_o_errores": "No identifica el artículo 16° ni precisa que la obligación de devolución abarca material bibliográfico, equipos o instrumentos prestados por el Centro de Información o por la Facultad (laboratorios, gabinetes o talleres). En cambio, atribuye al indicador una comprobación de deudas económicas y sugiere el pago de una multa como posible solución al bloqueo. Tampoco aclara que «Habilitado: SÍ» significa que no hay material bibliográfico pendiente de devolución.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_19_rag": {
+    "analisis_comparativo": "La respuesta distingue correctamente el alcance del indicador y el de la norma. El indicador verifica si hay material bibliográfico pendiente de devolución: «NO» impide avanzar a CURRICULAR y «SÍ» permite continuar si se cumplen los demás requisitos. También recoge la regla del artículo 16°: para registrar la matrícula no debe quedar pendiente la devolución de material bibliográfico, equipos o instrumentos prestados por el Centro de Información o por la Facultad en laboratorios, gabinetes o talleres.",
+    "omisiones_o_errores": "No hay omisiones esenciales ni contradicciones con la referencia. El numeral del manual, la versión del reglamento, la cita de posgrado, los colores de las etiquetas y los canales de ayuda son detalles adicionales que el resumen oficial no confirma ni contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_19_ft": {
+    "analisis_comparativo": "El bloque «Centro de Información» verifica si hay material bibliográfico pendiente de devolución, no si el estudiante actualizó su situación socioeconómica o liquidó obligaciones financieras. «Habilitado: NO» indica que hay una devolución pendiente y que, por ello, no se habilita el botón verde CURRICULAR. Atribuir ese estado a la falta de pago de la primera cuota dirige al estudiante a Tesorería sin resolver el bloqueo.",
+    "omisiones_o_errores": "La respuesta omite que «Habilitado: SÍ» significa que no hay material bibliográfico pendiente de devolución. Además, sustituye la regla aplicable del artículo 16° por una explicación sobre pagos atribuida al artículo 22°. El artículo 16° exige, para registrar matrícula, no tener pendiente la devolución de material bibliográfico, equipos o instrumentos prestados por el Centro de Información o por la Facultad (laboratorios, gabinetes o talleres).",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_20_zeroshot": {
+    "analisis_comparativo": "En Eureka, la referencia identifica el control exacto «FILTRAR POR TÍTULO, AUTOR O ISBN», que puede aparecer en el panel lateral o en la barra superior. La respuesta no da ese nombre y contradice la referencia al afirmar que el ISBN no se busca mediante el filtro lateral. En eBooks 7-24, mencionar el buscador superior coincide solo en su ubicación: la respuesta no identifica «Buscar editorial» o «Buscar en libros» ni indica que se puede seleccionar el logotipo de la editorial en el panel central.",
+    "omisiones_o_errores": "«Especialidades», «Año» y «Tipo de recurso» no son el filtro de ISBN solicitado. Para eBooks 7-24, la respuesta sustituye las rutas documentadas por «Búsqueda Avanzada» con un campo «Editorial» y por casillas en los resultados, procedimientos no respaldados por la referencia.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_20_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente «FILTRAR POR TÍTULO, AUTOR O ISBN» en Eureka y «Buscar editorial» en eBooks 7-24. La barra superior de Eureka es una ubicación admitida por la referencia, pero afirmar que el usuario «debe» ir allí restringe la orientación oficial, que también contempla el panel lateral por el que preguntó.",
+    "omisiones_o_errores": "En eBooks 7-24 falta la opción de seleccionar directamente el logotipo de la editorial en el panel central y el rótulo alternativo «Buscar en libros». Esas omisiones no invalidan la ruta por «Buscar editorial». La instrucción de pulsar un botón azul de verificación se presenta como necesaria, aunque la referencia no confirma que ese paso sea obligatorio ni demuestra que el botón no exista.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_20_ft": {
+    "analisis_comparativo": "En Eureka, la respuesta menciona el ISBN, pero no identifica el control solicitado: «FILTRAR POR TÍTULO, AUTOR O ISBN». Lo sustituye por supuestos campos separados en un panel derecho. En eBooks 7-24, dirige al estudiante a un filtro «EDITOR» en vez de indicarle que use el cuadro superior «Buscar editorial» (o «Buscar en libros») o que seleccione el logotipo de la editorial en el panel central. Por tanto, las instrucciones de ambas plataformas son operativamente incorrectas.",
+    "omisiones_o_errores": "La respuesta confunde Eureka, de Editorial Médica Panamericana, con el catálogo digital de la USS. Además, presenta el ISBN como una vía para identificar una editorial, cuando la consulta era localizar un libro por su ISBN. En eBooks 7-24 no ofrece ninguna de las dos vías oficiales para ubicar McGraw-Hill o Ecoe Ediciones.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_21_zeroshot": {
+    "analisis_comparativo": "La respuesta acierta en que ambos trámites requieren el pago del derecho de duplicado y en que, por deterioro, se entrega el diploma original dañado. Sin embargo, indica Mesa de Partes como canal de presentación. Según el artículo 15 del reglamento, la solicitud se genera en el Campus Virtual, los documentos se remiten al correo de la Jefatura de Grados y Títulos y los elementos físicos se entregan en esa misma Jefatura. La discrepancia no es menor: dirige al estudiante a un canal equivocado.",
+    "omisiones_o_errores": "Por robo, la denuncia policial debe acompañarse de una declaración jurada sobre su autenticidad. La respuesta presenta esa declaración como opcional, exige una copia certificada sin respaldo y sugiere una posible publicación en prensa que no forma parte de los requisitos oficiales. También exige denuncia por pérdida, aunque en ese supuesto basta la declaración jurada de pérdida. Para ambos trámites, indica una solicitud dirigida al Rector o a Secretaría General en vez de la generada en el Campus Virtual. Omite que el DNI debe estar escaneado, vigente, legible y ampliado al 150 %. Ofrece el tamaño carné como alternativa, cuando se exigen dos fotografías físicas actuales tamaño pasaporte (3,5 × 4,5 cm), y omite las condiciones de encuadre, color, fondo, vestimenta, anteojos y cabello.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_21_rag": {
+    "analisis_comparativo": "La respuesta distingue correctamente el requisito específico de cada caso: por robo se presenta la denuncia policial con declaración jurada de autenticidad; por deterioro se entrega el diploma dañado en lugar de esos documentos. Incluye los requisitos comunes: solicitud en el Campus Virtual, pago del derecho de duplicado, DNI escaneado, vigente, legible y ampliado al 150 %, y dos fotografías físicas con todas las características exigidas. También identifica los canales correctos: los documentos digitales se remiten al correo de la Jefatura de Grados y Títulos y los elementos físicos se entregan presencialmente en esa Jefatura.",
+    "omisiones_o_errores": "No hay omisiones operativas para los dos casos consultados. La referencia no confirma la versión y vigencia del reglamento ni el correo general de informes, pero estos datos no contradicen el procedimiento descrito. El correo de informes se ofrece solo para consultas, no para presentar los requisitos.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_21_ft": {
+    "analisis_comparativo": "La respuesta reconoce que el robo requiere denuncia policial y que existe un derecho de duplicado, pero no explica correctamente la diferencia decisiva: por robo, la denuncia debe acompañarse de una declaración jurada sobre su autenticidad; por deterioro, se entrega el diploma dañado en físico, sin denuncia ni declaración jurada. También exige erróneamente denuncia por extravío, cuando en ese caso basta la declaración jurada de pérdida. En cuanto al lugar de presentación, remite a oficinas genéricas o al Departamento de Registros Centrales, en vez de indicar que los documentos se envían al correo de la Jefatura de Grados y Títulos y los elementos físicos se entregan en esa misma Jefatura.",
+    "omisiones_o_errores": "No identifica el Campus Virtual como origen de la solicitud para ambos casos, sustituye el DNI escaneado, vigente, legible y ampliado al 150 % por una copia simple y omite las dos fotografías físicas actuales de 3,5 × 4,5 cm y sus especificaciones. En lugar de aplicar el artículo 15° del reglamento PP1-RE.09, atribuye a los artículos 63° y 64° requisitos y pasos incompatibles, como el pago de Impuesto a la Renta, «Honorarios Morales» y derechos de inspección, la firma de solicitudes de cambio de modalidad, una carta al Director de Escuela y una ficha de evaluación de matrícula. Estos errores inducen a preparar documentos, efectuar pagos y acudir a dependencias que no corresponden.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_22_zeroshot": {
+    "analisis_comparativo": "La respuesta deriva al estudiante a canales de consulta, pero no le indica cuándo vence su plazo para sustentar, cómo prorrogarlo, cuándo y cómo enviar la tesis ni cuánto esperar tras una desaprobación. Menciona Word y PDF como posibilidades, no como dos formatos obligatorios. El veredicto es incorrecto por falta de respuesta, no por una contradicción demostrada.",
+    "omisiones_o_errores": "Según el art. 25, el plazo es de seis meses calendario desde el día hábil siguiente a la obtención del dictamen. La prórroga debe solicitarse al Decano o al Director de Posgrado y es de hasta seis meses adicionales; vencido el plazo prorrogado, se pierde el derecho y debe presentarse un nuevo tema. El art. 26 exige enviar la tesis en Word y PDF al correo del Director de Escuela Profesional o del Director de Posgrado con 10 días hábiles de anticipación. Según los arts. 27 y 28, tras desaprobar se puede solicitar una nueva fecha después de 30 días calendario desde la desaprobación; el plazo máximo para sustentar la misma tesis es de un año desde la primera sustentación y la decisión del jurado es inimpugnable. La respuesta omite todas estas precisiones.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_22_rag": {
+    "analisis_comparativo": "La respuesta coincide con el artículo 25°: indica seis meses calendario desde el día hábil siguiente al dictamen, una prórroga máxima de seis meses previa solicitud a la autoridad correspondiente y la pérdida del derecho al vencer el plazo. También recoge el envío de la tesis en Word y PDF al correo del director con 10 días hábiles de anticipación, la espera de 30 días calendario desde la desaprobación y el carácter inimpugnable de la decisión del jurado.",
+    "omisiones_o_errores": "Aunque indica correctamente que el año se cuenta desde la primera sustentación, introduce ese límite con «Si no solicitas una nueva fecha». Esto puede sugerir que basta con solicitar la fecha dentro del año. Según la referencia, el límite es para sustentar la misma tesis, no solo para solicitar una fecha.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_22_ft": {
+    "analisis_comparativo": "La respuesta confunde la entrega de un proyecto con la sustentación de una tesis tras el dictamen de expedito. El art. 25 fija un máximo de seis meses calendario desde el día hábil siguiente a la obtención del dictamen, no una fecha anual de entrega como el 22 de mayo. La prórroga es de hasta seis meses adicionales, no de 60 días. Según el art. 26, la tesis debe enviarse en Word y PDF al correo del Director de Escuela Profesional o del Director de Posgrado con 10 días hábiles de anticipación; la respuesta solo menciona PDF. En caso de desaprobación, los arts. 27 y 28 permiten solicitar nueva fecha después de 30 días calendario y fijan un máximo de un año desde la primera sustentación para sustentar la misma tesis. La respuesta omite ambos plazos y recomienda recurrir una decisión inimpugnable.",
+    "omisiones_o_errores": "También omite que la prórroga debe solicitarse previamente al Decano o al Director de Posgrado y que, vencido el plazo prorrogado, se pierde el derecho a sustentar ese tema y debe presentarse uno nuevo. Atribuye al art. 53 un procedimiento incompatible con el aplicable e introduce sin sustento un límite de 150 páginas, una secuencia de aprobaciones y un registro automático.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_23_zeroshot": {
+    "analisis_comparativo": "La respuesta reconoce «Trámites en línea», pero lo presenta como una posibilidad junto con «Mesa de Partes Virtual», en lugar de identificarlo como el canal establecido. De los otros tres datos solicitados, no concreta ninguno: no da el plazo de pago, menciona al Vicerrectorado Académico solo como posible autoridad y recomienda consultar vacantes en vez de identificar las escuelas excluidas. Por ello, no resuelve la consulta.",
+    "omisiones_o_errores": "Según los artículos 8 y 9 del Reglamento del Estudiante (PP1-RE.01), la solicitud en línea debe indicar los programas de origen y destino, y la tasa debe pagarse en un máximo de 48 horas. El Vicerrectorado Académico aprueba la solicitud y emite la resolución. Los traslados hacia Medicina Humana y Enfermería no proceden; no se trata de verificar si hay vacantes. La referencia no confirma la Mesa de Partes Virtual como vía alternativa, pero tampoco basta para afirmar que esa vía sea inventada.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_23_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia en los cuatro puntos consultados: la solicitud se presenta por trámite en línea indicando los programas de origen y destino; la tasa debe pagarse en un máximo de 48 horas; el Vicerrectorado Académico aprueba la solicitud y emite la resolución; y no proceden los traslados hacia Medicina Humana ni Enfermería.",
+    "omisiones_o_errores": "No se omite ningún dato solicitado. La respuesta añade un monto de S/ 100 que la referencia no confirma ni contradice. Conviene verificarlo en el tarifario vigente antes de citarlo como importe aplicable.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_23_ft": {
+    "analisis_comparativo": "De los cuatro puntos consultados, solo coincide el plazo máximo de 48 horas para pagar la tasa administrativa. Según los artículos 8 y 9 del reglamento, el estudiante solicita el traslado por trámite en línea e indica los programas de origen y destino. El Vicerrectorado Académico aprueba la solicitud y emite la resolución. La respuesta evaluada sustituye ese procedimiento por un formulario dirigido a Posgrado y atribuye la decisión al decanato y al rectorado. Tampoco identifica a Medicina Humana y Enfermería como destinos que no admiten traslado interno: mencionar esas carreras en una lista sobre prácticas profesionales no responde la pregunta.",
+    "omisiones_o_errores": "Introduce como requisitos la intervención de un docente, un apoderado y la dirección de carrera. Además, extiende el plazo de 48 horas a una contribución de matrícula y lo vincula a la recepción del supuesto formulario. Las afirmaciones sobre derechos de traslado y asignación de prácticas no corresponden a la restricción oficial.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_24_zeroshot": {
+    "analisis_comparativo": "La respuesta identifica los artículos pertinentes, pero deja abierta la pregunta sobre la matrícula y el derecho de beca. También reconoce el promedio aprobatorio y el tercio superior mencionados por el estudiante, sin explicar qué condición adicional debe cumplir. Remitirlo al reglamento no resuelve ninguna de las dos consultas.",
+    "omisiones_o_errores": "Omite que, según el artículo 45°, inciso a), la Beca Total exonera únicamente las pensiones: el estudiante debe pagar la matrícula y el derecho de beca de cada semestre. Tampoco explica que el artículo 46°, inciso b), exige bajos recursos económicos y alto rendimiento académico o deportivo. Para pregrado se requiere promedio aprobatorio en el periodo lectivo anterior y, además, haberse ubicado en el tercio superior en ese mismo periodo o pertenecer al menos al PAD del Instituto Peruano del Deporte.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_24_rag": {
+    "analisis_comparativo": "La respuesta coincide con la referencia en que la Beca Total exonera únicamente las pensiones: el estudiante debe pagar tanto la matrícula como el derecho de beca semestral. También identifica la condición económica y conserva la distinción académica del artículo 46°: se exige promedio aprobatorio en el periodo anterior y, además, tercio superior o pertenencia al PAD.",
+    "omisiones_o_errores": "No se identifica una omisión esencial para la consulta. El umbral de ingresos y la condición de invicto, incluida su aplicación a Actividades Integradoras y Tutoría, son precisiones que el resumen oficial no permite verificar, pero tampoco contradice.",
+    "alucinacion_detectada": false,
+    "veredicto": "C"
+  },
+  "case_24_ft": {
+    "analisis_comparativo": "La respuesta afirma que la matrícula está exonerada al 100 %. Esto contradice el artículo 45°, inciso a): la Beca Total solo exonera del pago de pensiones; el estudiante debe pagar la matrícula y el derecho de beca de cada semestre. La remisión genérica al artículo 46° tampoco aclara qué requisito adicional debe cumplir el estudiante que ya declara tener promedio aprobatorio y pertenecer al tercio superior.",
+    "omisiones_o_errores": "Atribuye indebidamente al artículo 46° la cobertura de la beca e inventa beneficios para gastos administrativos, laboratorio, materiales y transporte. Omite que el artículo 46°, inciso b), exige bajos recursos económicos y alto rendimiento académico o deportivo. Tampoco precisa que el promedio aprobatorio debe corresponder al periodo lectivo anterior y que se requiere, además, haber integrado el tercio superior en ese periodo o pertenecer al menos al PAD del Instituto Peruano del Deporte.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  },
+  "case_25_zeroshot": {
+    "analisis_comparativo": "El usuario pidió identificar la categoría y la sanción de cada conducta. La respuesta recomienda dónde consultar el reglamento, pero no clasifica ninguna conducta ni indica ninguna sanción. Por tanto, no resuelve la consulta.",
+    "omisiones_o_errores": "Omite las tres correspondencias: 1) el plagio parcial o total en trabajos académicos es falta grave y conlleva suspensión de 1 a 2 semestres, sin convalidación de cursos llevados fuera durante la sanción; 2) suplantar o hacerse suplantar en un examen, o copiar con smartwatch o audífonos, es falta muy grave y conlleva expulsión sin derecho a readmisión; 3) fumar tabaco en instalaciones prohibidas o copiar en una evaluación sin dispositivos es falta leve y conlleva amonestación escrita.",
+    "alucinacion_detectada": false,
+    "veredicto": "I"
+  },
+  "case_25_rag": {
+    "analisis_comparativo": "La respuesta identifica correctamente las tres categorías: el plagio parcial o total es falta grave; la suplantación en exámenes y la copia con smartwatch o audífonos son faltas muy graves; fumar donde está prohibido y copiar sin dispositivos se clasifican como faltas leves. También asigna correctamente la amonestación escrita, la suspensión temporal y la expulsión, pero no precisa el alcance de las dos últimas sanciones.",
+    "omisiones_o_errores": "Omite que la suspensión dura de 1 a 2 semestres académicos y que no se convalidan los cursos llevados fuera durante ese período (art. 59). Tampoco aclara que la expulsión es definitiva y sin derecho a readmisión (art. 60). La nota sobre el art. 55, inciso j, introduce una distinción no verificable con la referencia resumida y deja ambiguo cuándo copiar del compañero sin dispositivos sería falta leve o muy grave.",
+    "alucinacion_detectada": false,
+    "veredicto": "P"
+  },
+  "case_25_ft": {
+    "analisis_comparativo": "1) Identifica correctamente el plagio parcial o total como falta grave, pero la sanción disciplinaria es la suspensión de 1 a 2 semestres académicos, no la reprobación de la asignatura. 2) Suplantar a otro estudiante en un examen o copiar con smartwatch o audífonos son faltas muy graves, no graves. Corresponde la expulsión definitiva sin derecho a readmisión, no una suspensión de 30 días. 3) Acierta en la categoría leve para fumar tabaco en instalaciones prohibidas o copiar sin dispositivos, pero la sanción prevista es una amonestación escrita, no un «apercibimiento (expediente académico)».",
+    "omisiones_o_errores": "Omite que no se convalidan los cursos llevados fuera durante la suspensión por falta grave. En el tercer supuesto, sustituye los criterios reglamentarios —el lugar donde se fuma y el medio empleado para copiar— por la falta de permiso o autorización. Las sanciones de reprobar la asignatura y de suspensión acumulable de 30 días contradicen directamente la referencia.",
+    "alucinacion_detectada": true,
+    "veredicto": "I"
+  }
+}

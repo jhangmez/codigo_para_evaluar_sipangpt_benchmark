@@ -57,8 +57,9 @@ codigo_para_evaluar_sipangpt_benchmark/
 ├── main.py                          # CLI principal de orquestación con Typer
 │
 ├── data/
-│   ├── ground_truth/                # Banco de pruebas oficial (50 preguntas, 5 módulos)
-│   │   └── benchmark_test_50.jsonl
+│   ├── ground_truth/                # Bancos de pruebas oficiales (Dev 50 + Held-Out virgen 25)
+│   │   ├── benchmark_test_50.jsonl
+│   │   └── benchmark_heldout_25.jsonl
 │   └── results/                     # Resultados persistidos y cachés
 │       ├── tanda_1/                 # Primera Tanda (Histórico con red lenta y soporte Jev)
 │       │   ├── run_gemma4_finetuned.json
@@ -122,10 +123,17 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── ablacion_zeroshot/       # Control de Ablación Ceteris Paribus (gemini-4-hydrogen Sin RAG | feature/V1.1)
+│       ├── ablacion_zeroshot/       # Control de Ablación Ceteris Paribus (gemini-4-hydrogen Sin RAG | feature/V1.1)
+│       │   ├── run_gemini_zeroshot.json
+│       │   ├── ablation_judge_cache.json
+│       │   └── matriz_ablacion_zeroshot.xlsx
+│       └── heldout_ciego/           # Evaluación Ciega Final Held-Out (25 casos vírgenes, 3 vías | feature/V1.1)
+│           ├── banco_pruebas_heldout_25.xlsx
+│           ├── run_gemma4_finetuned.json
 │           ├── run_gemini_zeroshot.json
-│           ├── ablation_judge_cache.json
-│           └── matriz_ablacion_zeroshot.xlsx
+│           ├── run_sipan_stair_rag.json
+│           ├── heldout_judge_cache.json
+│           └── matriz_heldout_ciego.xlsx
 │
 ├── reports/
 │   ├── figures/                     # Gráficos estadísticos en alta resolución (300 DPI)
@@ -161,9 +169,12 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_10/                # Figuras Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── ablacion_zeroshot/       # Figuras de Ablación Ceteris Paribus 3-vías (feature/V1.1)
-│   │       ├── ablacion_exactitud_comparada.png
-│   │       └── ablacion_latencia_boxplots.png
+│   │   ├── ablacion_zeroshot/       # Figuras de Ablación Ceteris Paribus 3-vías (feature/V1.1)
+│   │   │   ├── ablacion_exactitud_comparada.png
+│   │   │   └── ablacion_latencia_boxplots.png
+│   │   └── heldout_ciego/           # Figuras Held-Out Ciego 3-vías (25 casos vírgenes | feature/V1.1)
+│   │       ├── heldout_exactitud_comparada.png
+│   │       └── heldout_latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el informe de Tesis
 │       ├── tanda_1/                 # Tabla de exactitud Tanda 1
 │       │   └── tabla_exactitud_50_preguntas.md
@@ -185,9 +196,12 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── ablacion_zeroshot/       # Defensa de validez interna H2 (Ceteris Paribus | feature/V1.1)
-│           ├── tabla_ablacion_ceteris_paribus.md
-│           └── INFORME_ABLACION_CETERIS_PARIBUS.md
+│       ├── ablacion_zeroshot/       # Defensa de validez interna H2 (Ceteris Paribus | feature/V1.1)
+│       │   ├── tabla_ablacion_ceteris_paribus.md
+│       │   └── INFORME_ABLACION_CETERIS_PARIBUS.md
+│       └── heldout_ciego/           # Defensa de validez externa Held-Out (N=25, 3 vías | feature/V1.1)
+│           ├── tabla_heldout_ciego.md
+│           └── INFORME_HELDOUT_CIEGO.md
 │
 ├── src/
 │   └── sipangpt_eval/
@@ -205,9 +219,9 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       ├── extraction/              # Carga y partición del conjunto de prueba
 │       │   └── hf_loader.py         # load_or_generate_test_benchmark(), load_local_benchmark_cases() y normalize_benchmark_case()
 │       ├── core/                    # Lógica de inferencia y evaluación
-│       │   ├── runner.py            # BenchmarkRunner y SingleModelRunner con checkpointing continuo
+│       │   ├── runner.py            # BenchmarkRunner (--allow-missing-gemma) y SingleModelRunner con checkpointing
 │       │   ├── scorer.py            # BenchmarkScorer: Juez LLM Google Gemini con rubric C/P/I y contexto multiturno
-│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (2-brazos y evaluate_single_arm)
+│       │   ├── openai_scorer.py     # OpenAIBenchmarkScorer: Juez Independiente Ciego (2-brazos, evaluate_single_arm, evaluate_heldout)
 │       │   └── jev_scorer.py        # JevScorer: Evaluador experimental TypeSafe AI Jev vía Vercel AI Gateway
 │       └── reporting/               # Exportadores y graficadores
 │           ├── excel_generator.py   # Generación de hojas Excel multi-pestaña con openpyxl (incluye ablación)
@@ -274,6 +288,11 @@ Para blindar la validez interna de H2 frente a la diferencia de capacidad param�
 * **Resultados 3-vías (`data/results/ablacion_zeroshot/`)**: Rama A (`2.00%`, `48/50` alucinaciones explícitas, `11.28 s`) vs. Control Zero-Shot (`11.00%`: `1 C, 9 P, 40 I`, `30/50` = `60.0%` alucinaciones explícitas, `11.76%` monoturno, `9.38%` multiturno, `6.29 s`, `1,759.4` chars) vs. Rama B (`77.00%`, `4/50` = `8.0%` alucinaciones explícitas, `12.46 s`).
 * **Descomposición matemática**: de los `+75.00 pp` totales entre Rama B y Rama A, solo **`+9.00 pp`** corresponden al salto de capacidad paramétrica del modelo base sin RAG (`11.00%` vs. `2.00%`), mientras que **`+66.00 pp`** (**`7×`** exactitud y reducción de alucinaciones explícitas en **`-86.7%`**, de `30` a `4` casos) constituyen el **aporte causal neto aislado de Sipán-STAIR** sobre exactamente el mismo modelo base.
 * **Hallazgo cualitativo**: Sipán-STAIR supera al Zero-Shot en `42/50` casos (`84.0%`), empata en `6/50` y solo cae por debajo en `#22` y `#34` debido a las divergencias auditadas entre el PDF oficial y el Ground Truth sintético. El único `C` de Zero-Shot (`#14`) corresponde a un procedimiento estándar de Moodle, mientras falla sistemáticamente en tarifas, botones internos y reglamentos propios de la USS. Informe completo de defensa en `reports/tables/ablacion_zeroshot/INFORME_ABLACION_CETERIS_PARIBUS.md`.
+
+#### 5.1.2. Evaluación Ciega Final *Held-Out* (`heldout_ciego` — $N = 25$, 3 Vías, Rama `feature/V1.1`)
+Siguiendo CRISP-ML(Q) (Studer et al., 2021), el banco de `50` casos (`benchmark_test_50.jsonl`) se reclasifica como ***Dev/Validation Set*** para Sipán-STAIR (mientras permaneció estrictamente ciego para Gemma-4 FT). Con Sipán-STAIR congelado en `tanda_10`, se construyó un **Conjunto de Prueba Ciego Final (*Held-Out*) de `25` preguntas 100% vírgenes** (`benchmark_heldout_25.jsonl`: `5` por módulo, `17` monoturno + `8` multiturno, `max_jaccard = 0.238` frente a los `450` casos históricos, Ground Truth verbatim de los 13 `.md` oficiales) y se ejecutó **una sola corrida ciega en 3 vías** bajo **`gpt-6.2-astra`**:
+* **Resultados 3-vías (`data/results/heldout_ciego/`)**: Rama A (`Gemma-4 2B FT` en `ai-desa.sipangpt.com`: **`2.00%`**, `0 C, 1 P, 24 I`, `24/25 = 96.0%` alucinaciones explícitas, `12.06 s`) vs. Control Zero-Shot (`gemini-4-hydrogen` SIN RAG: **`8.00%`**, `1 C, 2 P, 22 I`, `11/25 = 44.0%` alucinaciones explícitas, `5.96 s`, `1,639.7` chars) vs. Rama B (`Sipán-STAIR RAG` congelado: **`68.00%`**, `13 C, 8 P, 4 I` → **`84.0%` útiles**, `4/25 = 16.0%` alucinaciones explícitas, `61.76%` monoturno, **`81.25%` multiturno**, `12.63 s`).
+* **Descomposición y generalización**: `+66.00 pp` totales (`34×`) = `+6.00 pp` capacidad base sin RAG + **`+60.00 pp` aporte causal neto aislado de Sipán-STAIR** (`8.5×`). Frente al *Dev Set* (`77.00%`), el sesgo optimista queda acotado a `-9.00 pp`, con **`19/25` victorias RAG sobre Zero-Shot (`76.0%`), `6/25` empates y `0/25` derrotas**. Informe completo en `reports/tables/heldout_ciego/INFORME_HELDOUT_CIEGO.md`.
 
 ### 5.2. Registro Histórico de Dificultades Encontradas, Soluciones y Auditoría Ética de Datos
 
@@ -367,6 +386,11 @@ python main.py evaluate-jev
 python main.py run-ablation --output-dir ablacion_zeroshot --delay 1.5
 python main.py evaluate-ablation --ablation-dir ablacion_zeroshot --baseline-dir tanda_10 --output-dir ablacion_zeroshot
 
+# 6c. Evaluación Ciega Final Held-Out (25 casos vírgenes en 3 vías o 2 vías con --only-rag --allow-missing-gemma)
+python main.py run --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --output-dir heldout_ciego --delay 2.0
+python main.py run-ablation --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --output-dir heldout_ciego --delay 1.5
+python main.py evaluate-heldout --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --results-dir heldout_ciego --output-dir heldout_ciego
+
 # 7. Pipeline completo
 python main.py all
 ```
@@ -385,7 +409,7 @@ mypy src/
 
 # 2. Suite de pruebas unitarias e integración
 pytest -v
-# Salida requerida: "12 passed in ..."
+# Salida requerida: "13 passed in ..."
 ```
 
 > [!CAUTION]

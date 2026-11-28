@@ -1,0 +1,227 @@
+[
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Buenas tardes. Entiendo perfectamente su consulta y estoy aquí para guiarle paso a paso con el procedimiento oficial de la Universidad Señor de Sipán. Es importante tener en cuenta los detalles establecidos en nuestro reglamento para el regreso de estudiantes.\n\nRespecto a su situación, el sistema le permitirá reintegrarse con ciertas condiciones según el artículo 31°:\n\n1. **Condición Asignada al Registrarse:** Al realizar su solicitud en línea, el sistema automáticamente genera un estado de \"recuperación\" y asigna el estado de \"no procede la admisión directa\". Esta condición implica que usted debe seguir las disposiciones especiales de reingreso en curso, lo cual se detalla en la siguiente parte del artículo:\n    * 1. debe registrar los cinco (5) semestres en los que no haya continuado sus estudios o de los que haya desvinculado el servicio, o en los casos de deserción y desvinculación de la carrera y no haberse reinscrito.\n    * 2. se le exigirá pagar el costo en soles y el monto total de los derechos administrativos correspondiente al trámite.\n\n2. **Proceso y Evaluaciones:** Si se presenta la solicitud ante la Dirección de la Escuela Profesional, se procede con la revisión de la pertinencia institucional y la revisión curricular. La evaluación de su ciclo curricular es remitida al Director de la Escuela de Educación, Ciencias Económicas y Ciencias de la Salud, el cual evaluará su pertinencia pedagógica.\n\nLe sugiero ingresar a su módulo de trámites administrativos en el aula virtual para realizar su solicitud y agendar una cita para realizar el pago correspondiente según el Reglamento de Matrícula. Quedo a su disposición para cualquier otra duda sobre este proceso.",
+    "tiempo_total_ms": 15083.909200000107,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 15083.909200000107,
+    "tokens_totales": 268,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, es un gusto saludarle. Con relación a su consulta sobre la Matrícula Excepcional para el proceso de registro de créditos adicionales en la Universidad Señor de Sipán, le detallo la información oficial según nuestro Reglamento Académico:\n\n1. **Créditos Adicionales:**\n   De acuerdo con el Reglamento del Artículo 33° (a) sobre matrícula excepcional, usted puede solicitar un máximo de **60 créditos** de créditos académicos adicionales.\n\n2. **Requisitos Académicos (Promedio Ponderado Acumulado - PMA):**\n   Se establecen los siguientes umbrales mínimos, dependiendo de si es de pregrado o posgrado:\n   * Para **Estudiantes de Pregrado** y **Posgrado**: El promedio ponderado acumulado debe registrar un mínimo de 1.50.\n\n3. **Gastos del Proceso:**\n   La matrícula excepcional conlleva los siguientes costos, de acuerdo al Artículo 34°:\n   * Pago de matrícula de matrícula: 175 soles\n   * Monto de la cuota de pensión: 60 soles\n   * Monto del recibo de matrícula: 80 soles\n   * 12% del crédito académico (0.12 * monto del crédito).\n\nLe recordamos que, si usted ha cotizado por adelantado las cuotas de matrícula y pensión, podrá utilizar ese monto para cubrir los pagos correspondientes al servicio de matrícula excepcional. ¡Mucho éxito en su desarrollo académico!",
+    "tiempo_total_ms": 13817.746700000043,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13817.746700000043,
+    "tokens_totales": 190,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Al presionar el botón **Reiniciar Registro**, la plataforma te permitirá borrar los cursos ya seleccionados, cancelando cualquier selección que pudieras haber realizado, para ingresar de manera ordenada al sistema. De esta manera podrás avanzar correctamente en el proceso.",
+    "tiempo_total_ms": 6498.279099999991,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 6498.279099999991,
+    "tokens_totales": 38,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo. Como Asistente Virtual Oficial de la Universidad Señor de Sipán, es un placer orientarle en sus consultas normativas. A continuación, le detallo las diferencias entre los procedimientos académicos de retiro y retiro definitivo de la Universidad:\n\n### 1. Retiro del Semestre Académico\n\nEste procedimiento se presenta al estudiante que desea suspender sus actividades académicas por un periodo académico en curso, garantizando que no se le adeuden obligaciones económicas por los servicios ya prestados.\n\n* **Plazo:** Se debe realizar dentro del ciclo académico.\n* **Proceso:**\n    1. Seleccionar la opción de retiro en el sistema en línea (Campus Virtual).\n    2. Confirmar la solicitud mediante el DNI del estudiante y el código de estudiante.\n    3. Se debe presentar un permiso o carta de retiro emitido por el docente responsable.\n\n### 2. Retiro Definitivo de la Universidad\n\nEsta es una acción de carácter administrativo que culmina la relación jurídica y financiera entre el estudiante y la Universidad, implicando la devolución de bienes y la liberación de obligaciones contractuales.\n\n* **Plazo:** Es un proceso de carácter permanente y administrativo.\n* **Verificaciones exigidas:**\n    * Obtener autorización de los representantes legales.\n    * Recabar el aval de la dirección de la Facultad respectiva y la Dirección de Administración.\n    * Se debe entregar el acta de devolución de bienes y la declaración de responsabilidad al departamento de Activos y Bienes de la Universidad.\n\n> **Nota importante:** Si ya se cuenta con Ficha de Matrícula, el proceso de retiro definitivo se enfoca en la liberación de los bienes y el cumplimiento de los requisitos económicos y administrativos establecidos, requiriendo los trámites ante las autoridades institucionales competentes (como la Dirección de Administración, Dirección de Tesorería y la dirección de la Facultad).\n\nQuedo a su completa disposición para cualquier consulta adicional que requiera sobre el presente proceso.",
+    "tiempo_total_ms": 17172.72660000003,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 17172.72660000003,
+    "tokens_totales": 301,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Selecciona la opción **Solicitud de pre-matrícula (Modalidad presencial)**, **Matrícula virtual**, **Cambios de horarios**, **Otros cursos** o **Cambios de sección** para realizar tus trámites correspondientes.",
+    "tiempo_total_ms": 7183.30160000005,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 7183.30160000005,
+    "tokens_totales": 24,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, reciba un cordial saludo. Es un placer asistirle en su labor docente utilizando las herramientas institucionales. Para realizar una encuesta interactiva de manera óptima durante sus clases, le sugiero seguir estos pasos:\n\n1. En la sección de controles de la reunión, haga clic en la opción **Polls** (Encuestas).\n2. Finalmente, haga clic en el icono de la cinta de opciones etiquetado con un signo de interrogación con una tabla (¿Poner una encuesta?), para activar el panel de control de la encuesta en pantalla y elegir entre los tipos de encuesta disponibles (preguntas abiertas o preguntas con opción múltiple).\n\n**Recomendaciones para configurar la pregunta:**\n\n*   En el área de la interfaz de la encuesta, dirija el cursor al campo etiquetado como **Question** y utilice el botón para seleccionar el tipo de pregunta deseado (como respuesta de texto o múltiples opciones).\n\nEs importante recordar que el proceso es interactivo, así que no dude en utilizar las opciones disponibles para la evaluación formativa de sus estudiantes.",
+    "tiempo_total_ms": 11102.53130000001,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11102.53130000001,
+    "tokens_totales": 165,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado docente, ¡es un gusto ayudarte con tu planificación académica en la plataforma! Con gusto le detallo el procedimiento exacto para configurar la actividad de selección de grupos y la tarea replicable en el Aula Virtual:\n\n**Paso 1: Configurar el grupo y asignar el trabajo**\n1. Ingrese a la actividad correspondiente (por ejemplo, el módulo específico) y despliégela.\n2. Haga clic en la opción **Seleccionar Grupo** y seleccione el grupo al que desea asignar el ejercicio.\n3. Finalmente, haga clic en **Crear**.\n\n**Paso 2: Configurar la tarea para la entrega y colaboración**\n1. En el menú de menú principal, haga clic en **Crear Tareas**.\n2. En el formulario de la tarea:\n   - Complete los datos obligatorios (Asignatura, nombre del módulo, Título, Descripción, Puntuación y Fecha de vencimiento).\n   - En la sección **Ajuste para grupos**, marque la opción **Grupos** y seleccione la lista de cursos correspondientes al grupo.\n   - Active la opción **Modo de entrega en grupo** (indicando si el trabajo será realizado en línea en grupo).\n   - En la sección **Configuración general**, active la opción **Replicar trabajo**, configure el nivel de réplica y la fecha de entrega para obtener la calificación grupal en la sección de Criterios de Puntuación.\n\nAl seguir estos pasos, su curso se asegurará de recibir la evaluación completa, la entrega y la calificación del trabajo en línea, tal como lo exige el plan de trabajo. Quedo a su completa disposición ante cualquier otra consulta de su gestión.",
+    "tiempo_total_ms": 14408.967099999927,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 14408.967099999927,
+    "tokens_totales": 241,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Es importante ingresar de manera inmediata, ya que este enlace expira automáticamente al cabo de 30 minutos desde su generación. En cuanto al campo de seguridad, la contraseña debe contener al menos **6 caracteres** y obligatoriamente debe incluir al menos **una letra**, **un número** y un **símbolo**. Si la casilla de verificación \"Entrace una vez\" (cerrar ventana) está marcada, esta se cerrará automáticamente después de 30 días de inactividad. Finalmente, puede acceder directamente haciendo clic en el botón rojo con el logo de Google SSO.",
+    "tiempo_total_ms": 7717.269400000077,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 7717.269400000077,
+    "tokens_totales": 85,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado estudiante, es un gusto apoyarle con su proceso académico en la Universidad Señor de Sipán. Entiendo que requiere verificar el porcentaje de similitud de su documento utilizando Turnitin Draft Coach en Google Docs. Según las indicaciones institucionales, este sistema cuenta con un límite de tres (3) revisiones para poder evaluar el contenido en relación a los bancos de datos actualizados.\n\nA continuación, le detallo los pasos exactos desde el menú de Google Docs:\n\n1. Abra su documento alojado en Google Docs y diríjase a la sección de herramientas superiores.\n2. Haga clic en la pestaña **Turnitin Draft Coach**.\n3. Seleccione entre las tres pestañas disponibles:\n   - **Originality:** Muestra el porcentaje de similitud (el porcentaje de coincidencia de texto).\n   - **Similarity Check:** Muestra la tabla de resultados con detalles de los fragmentos detectados.\n   - **Draft Coach:** Muestra sugerencias detalladas de reestructuración textual.\n\nTenga en cuenta que el acceso a este servicio requiere que ya se encuentre autenticado y que las evaluaciones en Turnitin reflejan las políticas académicas de la universidad.",
+    "tiempo_total_ms": 11004.79200000018,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11004.79200000018,
+    "tokens_totales": 170,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Para completar correctamente el proceso y hacer válida su declaración, debe llenar los campos requeridos. Por favor ingrese la siguiente información:\n\n1. Tipo de Documento: Seleccione **Docente**\n2. Nombre del docente: (Escriba su nombre completo)\n3. Fecha de nacimiento: (Formato DÍA/MES/AÑO)\n4. Nacionalidad: (Seleccione el país de origen)\n5. Nacionalidad Adicional: (Si aplica)\n6. Tipo de entidad: (Seleccione la opción)\n7. Nombre de la entidad: (Ingrese el nombre completo de la institución)\n8. Dirección del domicilio: (Ingrese la dirección)\n9. Ciudad/Provincia: (Elija de los listados disponibles)\n10. País de residencia: (Elija de los listados disponibles)\n11. Número de teléfono: (Ingrese el número con formato internacional)\n12. Correo electrónico institucional: (Escriba su correo electrónico de la USS)\n13. Dirección del domicilio de la institución: (Completa la dirección de la institución)\n\nUna vez ingresados los datos solicitados, presione el botón de pantalla de confirmación para finalizar el formulario.",
+    "tiempo_total_ms": 10690.696900000148,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10690.696900000148,
+    "tokens_totales": 146,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Es un gusto ayudarte con tus trámites académicos en la Universidad Señor de Sipán (USS). Para acceder al beneficio de pago por adelantado con descuento, puedes revisar las condiciones oficiales que establecen el reglamento de pago de la universidad:\n\n* **Escuelas Generales:** El descuento para las escuelas de educación general en la USS es del **5%** del valor total de pensiones y cursos.\n* **Escuelas de FACSA:** Las escuelas de escuelas públicas y privadas (por medio de los acuerdos de acuerdos interinstitucionales con FACSA) cuentan con una tasa de descuento mayor, que es del **8%** del total de pensiones y cursos.\n\nPara acceder a este beneficio, debes seguir los siguientes pasos:\n\n1. Inicia sesión en el **CAMPUS VIRTUAL** y dirígete a la opción \"PASE 2024\".\n2. Dirígete a la pestaña **Disposiciones Financieras** y haz clic en el botón **ACEPTAR CONDICIONES** en el aviso legal correspondiente.\n3. Una vez dentro, debes seleccionar la opción correspondiente a la modalidad de pago deseada y validar la aceptación de los términos y condiciones antes de realizar el pago con tu banco o tarjeta de crédito.\n\nFinalmente, recuerda que la fecha límite para la realización del pago por adelantado con descuento es el **último día del mes**. ¡Mucho éxito con tus gestiones académicas!",
+    "tiempo_total_ms": 12863.680000000159,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12863.680000000159,
+    "tokens_totales": 209,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado estudiante,\n\nQué gusto saludarle. Como asistente oficial de la Universidad Señor de Sipán (USS), estoy aquí para guiarle de manera clara y precisa sobre los requisitos y opciones disponibles para el pago de su pensión mediante creditaje:\n\n*   **Modalidad Directa y Monto:** Puede solicitar el pago por creditaje directamente en la página web institucional, el cual se realizará de acuerdo al cronograma de pagos establecido y al Plan de Estudios seleccionado.\n*   **Fechas de Corte:** Las fechas de corte y vencimiento se gestionan de forma automática. El sistema arrojará un estimado de pagos programados y el total correspondiente. La fecha límite para realizar todos los pagos se establece en el **primer día del mes siguiente** al de vencimiento, y la fecha límite de vencimiento para las cuotas es al final del día.\n*   **Caso de 12 créditos:** En el sistema se le permiten ingresar los créditos de su Plan de Estudios. Si el monto es de 12 créditos, el costo total del plan se calculará según el detalle de tarifas del ciclo académico y las cuotas en el plan establecido.\n*   **Pagos en Cuotas:** Las modalidades disponibles son 3 cuotas, 6 cuotas, 9 cuotas y 12 cuotas. Al elegir una opción, el sistema le mostrará automáticamente el costo de cada cuota y la fecha de vencimiento correspondiente.\n\nLe sugiero ingresar al portal de la universidad e iniciar su pre-pago a través del servicio virtual de pagos para confirmar la disponibilidad de créditos y las opciones de pago con fecha de corte. ¡Mucho éxito en sus actividades académicas!",
+    "tiempo_total_ms": 13851.527400000123,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13851.527400000123,
+    "tokens_totales": 258,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Buenas tardes. Es un placer saludarle y atender sus consultas a través de SipánGPT. Con respecto a su consulta sobre el pago de honorarios y derechos en la Universidad Señor de Sipán, le comparto los lineamientos oficiales del reglamento.\n\n1. **Límites de pago en efectivo:**\nSegún el Artículo 27° del reglamento, el pago de honorarios, derechos, tasas, pensiones, licencias, permisos, reembolsos, indemnizaciones, cancelaciones contractuales, reembolsos, reembolsos por daños, primas, intereses, tasas y servicios no salariales se realiza exclusivamente mediante los medios de pago vigentes, tal como se detalla a continuación:\n- a **transferencia bancaria, depósito o pago en línea:**\n- a través de comercio electrónico o banca en línea, así como por los canales de pago designados de la universidad.\n- El pago en efectivo está limitado al monto de S/. 500,000.00 (Quinientos Mil y 00/100 Soles) por transacción.\n\n2. **Consecuencias por mora:**\nDe acuerdo con el artículo 29º, las obligaciones por pagar por el estudiante, como honorarios, tasas, derechos, licencias y permisos, devengarán automáticamente intereses moratorios, los cuales serán de un 1.25% mensual y no podrán exceder el 12% del monto pendiente de pago. Además, el no pago de la pensión de matrícula, pensiones de pensionistas, pensionistas atrasadas o ingresos no obligatorios, dará lugar al derecho a la suspensión, según el tipo de pago de la obligación.\n\nSi requiere realizar un pago en línea o mediante Banca Móvil, le sugerimos utilizar los canales habilitados en la plataforma **PAYUSS**. Quedo a su entera disposición para cualquier otra consulta.",
+    "tiempo_total_ms": 14986.164400000007,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 14986.164400000007,
+    "tokens_totales": 248,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Según el artículo 24° del Reglamento de Cobranza y el manual de gestión económica de la USS, el proceso de reembolso se gestiona de la siguiente manera:\n\n1. Ingrese al Campus Virtual, diríjase a **Trámites al digito**, seleccione la opción **Reembolso** y haga clic en el botón **Solicitar Reembolso**.\n2. Siga las indicaciones que aparezcan en pantalla, seleccionando la modalidad de pago de forma manual o por autogestión.\n3. Una vez realizada la solicitud, deberá presentar el documento respectivo ante el director del Departamento de Finanzas, el cual se tramitará y remitirá al Director de Recursos Humanos para su posterior giro.\n4. El tiempo de tramitación oficial establecido es de **tres (3) días hábiles**.\n\nTen en cuenta que se establece un plazo de **treinta (30) días calendario** para la presentación de la solicitud, según lo estipulado en la ley.",
+    "tiempo_total_ms": 11062.460799999826,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11062.460799999826,
+    "tokens_totales": 139,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo de parte del Asistente Virtual Oficial de la Universidad Señor de Sipán. Con mucho gusto le brindo la información oficial basada en la normativa vigente del Régimen Académico de la USS:\n\n1. **Cálculo y Pago de Intereses Moratorios:**\n   El interés moratorio se calcula por cada día de retraso en el pago de tasas y derechos. De acuerdo con la normativa de la universidad, el plazo máximo de atraso es de **12 meses**, y se deberá cancelar el pago correspondiente, más un interés adicional calculado diariamente.\n   Respecto a su consulta sobre la solicitud de descuento del ciclo anterior, le informamos que de acuerdo con el Artículo 59°, el reglamento establece que se podrá solicitar la eliminación total o parcial de los intereses moratorios y los adicionales si se solicita dentro del plazo previsto de **15 días calendario** posteriores al vencimiento de la obligación.\n\n2. **Multa por No Devolución de Material Bibliotecario:**\n   Según la Resolución de Consejo Directivo N° 272-2013-PR, y en línea con el Tarifario vigente (2026), la multa por cada libro devuelto fuera de plazo es de **S/. 2.00**, mientras que la multa por libro no devuelto es de **S/. 2.00** por cada día de retraso.",
+    "tiempo_total_ms": 13653.680899999927,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13653.680899999927,
+    "tokens_totales": 202,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Buenos días. Es un placer atenderle. Con gusto le comparto la información del catálogo de la Universidad Señor de Sipán:\n\n**1. Columnas de la tabla de resultados del catálogo:**\nLa tabla de resultados del catálogo de la USS muestra las siguientes columnas:\n* TÍTULO\n* AUTOR\n* ÍTEM\n* MATERIAL\n* TIPO\n* DISCIPLINA\n* ISBN\n* EDITORIAL\n* DESCRIPCIÓN\n\n**2. Campos de la ventana emergente 'DETALLE DEL MATERIAL BIBLIOGRÁFICO':**\nLa ventana de detalle muestra los siguientes nueve campos para visualizar las características del material:\n1. Código\n2. Descripción\n3. ISBN\n4. Displocación\n5. Editorial\n6. Edición\n7. Páginas\n8. Palabras clave\n9. Versión",
+    "tiempo_total_ms": 9524.153500000011,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9524.153500000011,
+    "tokens_totales": 104,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "¡Hola! Qué gusto que estés utilizando los recursos de nuestra biblioteca. Con mucho gusto te informo sobre el sistema de clasificación de la base de datos ScienceDirect:\n\n1. **Ciencias y Tecnologías:** Ciencias, Medicina, Ingeniería y Negocios.\n2. **Ciencias Sociales:** Ciencias Sociales, Humanidades y Estudios.\n3. **Ciencias Exactas:** Ciencias, Ingeniería y Medicina.\n4. **Química y Ciencias de la Tierra:** Ciencias de la Tierra, Química y Geología.\n\nEn el directorio lateral de la base de datos sí se puede visualizar el enlace de acceso a **Web of Science** para realizar búsquedas avanzadas.",
+    "tiempo_total_ms": 9428.95580000004,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 9428.95580000004,
+    "tokens_totales": 90,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "* **Mis cursos:** Muestra un listado de todos los cursos a los que estás matriculado en tu ciclo y el material bibliográfico bibliografías sugeridas por tus profesores (como los libros requeridos).\n* **Libros nuevos:** Muestra una lista de los títulos que han sido ingresados recientemente a la biblioteca y que pueden ser consultados y adquiridos.\n* **Mis solicitudes:** Permite visualizar el estado de las solicitudes académicas y administrativas en curso, tales como préstamos de libros, devoluciones, transferencias y recomendaciones.\n* **Historial de usuario:** Te muestra un listado de las actividades en las que has participado dentro del catálogo en línea de la USS.",
+    "tiempo_total_ms": 8640.119200000072,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 8640.119200000072,
+    "tokens_totales": 103,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Buenas tardes. Le agradezco su consulta. Para poder avanzar con su trámite de registro de asignaturas a través del Campus Virtual de la USS, es necesario cumplir con el preámbulo de requisitos establecidos por el Reglamento de Matrícula.\n\nA continuación, le detallo los detalles solicitados:\n\n1. **¿Qué verifica el bloque 'Centro de Información'?**\n   Este bloque evalúa si el estudiante se encuentra dentro del plazo establecido por el reglamento para realizar la actualización de su situación socioeconómica o la liquidación de obligaciones financieras pendientes.\n\n2. **¿Qué significa 'Habilitado: NO'?**\n   Este estado indica que la solicitud no pudo realizarse debido a una condición pendiente. En este caso específico, el sistema requiere que el estudiante se haya realizado el pago de la primera cuota del semestre o el pago del periodo académico correspondiente en la Tesorería de la USS.\n\n3. **¿Qué dice el Reglamento de Matrícula sobre los préstamos de biblioteca?**\n   De acuerdo con el Artículo 22° del Reglamento de Matrícula, el estudiante no podrá autorizar el sistema para realizar su trámite de pregrado ni realizar sus trámites en línea, sino únicamente después de haber establecido los pagos de sus obligaciones. Si presenta deudas en el servicio de bibliotecas, deberá pagar las mismas de acuerdo a los lineamientos establecidos.\n\nQuedo a su completa disposición para cualquier otra consulta sobre las plataformas institucionales.",
+    "tiempo_total_ms": 13112.939700000197,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 13112.939700000197,
+    "tokens_totales": 219,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, es un placer guiarte en la búsqueda de literatura académica institucional. Para ayudarte con precisión, te explico los pasos detallados:\n\n**1. En Eureka (Sistema de Catalogación):**\nEn la herramienta de consulta Eureka (Básicamente el catálogo digital de la USS), utiliza los filtros del panel lateral derecho para ubicar tu material, por ejemplo:\n*   **Libros y Publicaciones:** Campo de texto para escribir el título.\n*   **Editor:** Campo de selección para elegir entre las editoriales asociadas.\n*   **ISBN:** Para buscar la referencia exacta de una editorial específica.\n*   **Autor:** Búsqueda por autor o coautor.\n\n**2. En eBooks 7-24 (e-Biblioteca):**\nAccede al repositorio de eBooks 7-24 y ubica las editoriales mediante el apartado \"Editor\" del panel de filtros:\n*   Selecciona la opción **EDITOR** en el listado del catálogo.\n*   Busca y haz clic en los enlaces correspondientes para visualizar los títulos asociados.\n\nEspero que esta información te sea de utilidad para tu investigación en la USS.",
+    "tiempo_total_ms": 11759.8074,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11759.8074,
+    "tokens_totales": 155,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo y lamento profundamente los inconvenientes que ha experimentado. Entendemos la urgencia de su solicitud. A través del protocolo oficial de la Universidad Señor de Sipán (USS), le detallo los requisitos correspondientes para el trámite de duplicado, distinguiendo entre el caso de robo y deterioro:\n\n**1. Duplicado por Robo o Extravío (Artículo 63°):**\nEste trámite aplica cuando el título o diploma ha sido perdido o robado, requiriendo la presentación del correspondiente Acta Policial.\n\n*   **Documentación requerida:**\n    1. Solicitar la primera solicitud de duplicado mediante el formulario de solicitud de duplicado de título en línea y obtener el concepto de pago correspondiente.\n    2. Copia simple del DNI.\n    3. Copia legible del Acta de Denuncia Policial (o Parte de Investigación) emitida por la policía (original).\n    4. Pago de derechos por concepto de duplicado, derechos de impresión de la certificación (si aplica) e Impuesto a la Renta y Honorarios Morales.\n*   **Proceso:** Deberá acercarse a las oficinas correspondientes para firmar las solicitudes de cambio de modalidad y obtener el recibo de pago correspondiente.\n\n**2. Duplicado por Deterioro o Reparación (Artículo 64°):**\nEste trámite aplica cuando el documento se encuentra fisicamente dañado, descolorido o deteriorado.\n\n*   **Documentación requerida:**\n    1. Copia simple del DNI.\n    2. Carta dirigida al Director de la Escuela Profesional (en caso de Escuela o Facultad de Derecho, el Director de Escuela), solicitando el duplicado por deterioro del título profesional.\n    3. Ficha de pago de Derechos de Inspección.\n    4. Pago del Derecho de Servicio y Honorarios Morales Correspondiente (establecido por el Artículo 64°).\n    5. La Ficha de Evaluación de la Matrícula, sellada y registrada por el docente de especialidad, la cual deberá ser sellada con la fecha y la firma de los funcionarios encargados del registro.\n*   **Proceso:** El estudiante debe acudir presencialmente al Departamento de Registros Centrales para realizar el trámite y el pago en los cajeros automáticos autorizados, cumpliendo con las normativas de la entidad.\n\nEsperamos que esta información le sea de utilidad y que pueda resolver este trámite con prontitud.",
+    "tiempo_total_ms": 18285.378400000125,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 18285.378400000125,
+    "tokens_totales": 336,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, reciba un cordial saludo de mi parte. Me da mucho gusto saber que ya cuenta con su dictamen de expedito. Con base en el Artículo 53° de nuestro Reglamento de Grados Académicos, el plazo oficial para la entrega del proyecto de tesis en formato electrónico es el siguiente:\n\n*   **Plazo de Entrega:** La tesis debe ser presentada a más tardar el día **22 de mayo** de cada año.\n*   **Prórroga (si aplica):** En caso de haber justificada causa de fuerza mayor o por razones justificadas, el reglamento permite la prórroga por un periodo máximo de 60 días calendario.\n*   **Formato de Entrega:** El documento debe remitirse en formato digital en formato PDF, con un máximo de 150 páginas (extensión de líneas).\n* **Proceso y Observaciones:** La tesis debe ser revisada y aprobada por la Dirección de Posgrado, la Escuela de Posgrado y, finalmente, la Dirección de Posgrado. Si no se encuentran observaciones, el sistema le asignará automáticamente su número de registro.\n\nEn caso de que su tesis fuera desaprobada por la junta, cuenta con el derecho de interponer recursos administrativos en las instancias académicas correspondientes. Quedo a su completa disposición para cualquier consulta adicional.",
+    "tiempo_total_ms": 12529.720800000177,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 12529.720800000177,
+    "tokens_totales": 196,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, es un gusto saludarlo y apoyarle en su consulta sobre los procedimientos académicos de la universidad. La Universidad Señor de Sipán (USS) organiza el proceso de traslado interno de la siguiente manera, conforme a nuestro reglamento:\n\n1. **Solicitud:** El docente deberá acompañar el Formulario de Solicitud de Traslado Interno debidamente conformado por el estudiante, el apoderado legal y la dirección de su carrera actual, para que sea remitido al Director de Escuela de Posgrado.\n2. **Cuotas y Tiempos:** El plazo de emisión y pago de la contribución de matrícula y tasas administrativas (según lo estipule el reglamento) deberá cumplirse **en un plazo máximo de 48 horas** desde la recepción y recepción del Formulario.\n3. **Aprobación:** La resolución final será emitida por el(la) Decano(a) de la Escuela Profesional de destino y remitida a la Rectora de la Universidad para su posterior dictamen y resolución definitiva.\n4. **Exenciones de Derecho:** Se aclara que los estudiantes del Sistema de la Escuela de Medicina de las Artes (Facultad de Medicina de las Artes) y el Sistema de la Escuela Profesional de Derecho, además de aquellos que no se encuentren en la última matrícula vigente, tienen derecho a solicitar traslado.\n5. **Prohibiciones:** Queda estrictamente prohibida la asignación de cursos de práctica profesional (profesionalizantes) de las facultades de Medicina, Farmacia, Veterinaria, Fisioterapia, Fonoaudiología, Medicina, Enfermería, Educación y la Escuela de Enfermería y Parteras, así como de la Escuela de Artes Escénicas.\n\nLe sugiero revisar el reglamento y el código interno vigente para la revisión de los detalles específicos. ¡Muchos éxitos en su traslado académico!",
+    "tiempo_total_ms": 15294.350199999826,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 15294.350199999826,
+    "tokens_totales": 260,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Es un honor atender su consulta. Según el Artículo 46° del Reglamento del Estudiante (PP1-RE.01), la Beca Total concede los siguientes beneficios:\n\n1. **Gratuidad de Matrícula:** La universidad cubre la totalidad de las pensiones académicas y administrativas establecidas.\n2. **Otros Beneficios:**\n    * Al estudiante se le exime el cobro del 100% de la matrícula y los derechos de matrícula correspondientes al monto de:\n        * matrícula\n        * derecho de matrícula\n        * costo de los servicios académicos y de laboratorio y materiales\n        * gastos por transporte en tránsito (como transporte escolar, bus o transporte a escuelas de la UGEL, a menos que sean subsidiados directamente por el centro de cómputo).\n\nTenga en cuenta que para acceder a este beneficio se deben cumplir las condiciones académicas y de admisión especificadas previamente, tal como las establecidas en los artículos 45° y 46° del reglamento.",
+    "tiempo_total_ms": 10335.211699999945,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 10335.211699999945,
+    "tokens_totales": 140,
+    "citas": []
+  },
+  {
+    "modelo_nombre": "sipangpt",
+    "respuesta_generada": "Estimado(a) estudiante, es un gusto saludarle. En respuesta a su consulta respecto al Reglamento del Estudiante y el Régimen Disciplinario de nuestra universidad, le detallo las clasificaciones correspondientes:\n\n| Falta | Clasificación en el reglamento | Sanción |\n| :--- | :--- | :--- |\n| 1. Plagio parcial o total | Grave | Reprobar la asignatura |\n| 2. Suplantación, uso de dispositivos (Smartwatch, audífonos, etc.) y participación en actos de duplicidad con el objeto de evadir las evaluaciones | Grave | Suspensión de 30 días (acumulable) |\n| 3. Fumar sin permiso o copiar en un aula sin estar autorizado por el docente | Leve | Apercibimiento (expediente académico) |\n\nEspero que esta información le sea de utilidad para el cumplimiento de sus obligaciones académicas. Quedo a su disposición ante cualquier otra consulta institucional.",
+    "tiempo_total_ms": 11612.130500000148,
+    "tiempo_busqueda_ms": 0.0,
+    "tiempo_generacion_ms": 11612.130500000148,
+    "tokens_totales": 136,
+    "citas": []
+  }
+]

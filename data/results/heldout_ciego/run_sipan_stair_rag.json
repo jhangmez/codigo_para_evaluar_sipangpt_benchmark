@@ -1,0 +1,1452 @@
+[
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento de Matrícula (Título VI, Artículo 35° y Artículo 36°)**, al haber interrumpido tus estudios por un periodo superior a seis semestres académicos (ocho semestres), te corresponde lo siguiente:\n\n1. **Trámite exacto a realizar:**\n   Debes solicitar formalmente tu **reincorporación** a la Universidad registrando tu solicitud a través del **Campus Virtual**.\n\n2. **Condición que asigna el sistema:**\n   Una vez registrada la solicitud, el sistema te asignará automáticamente la condición de **“vigente”**.\n\n3. **Evaluación de la adecuación curricular:**\n   * Debido al tiempo transcurrido, deberás someterte al proceso de adecuación al plan de estudios vigente. Salvo disposición diferente, esta evaluación de continuidad académica es realizada por tu **Director de escuela**.\n   * Posteriormente, conforme al **Artículo 36°**, la **Dirección de Registros Académicos** ejecuta dicha adecuación a pedido del director de escuela, tomando en cuenta la tabla de equivalencias del plan curricular vigente según el ciclo a cursar y la programación de la carga académica de tu programa de estudios.\n\nPara cualquier consulta adicional sobre el registro de tu solicitud en el **Campus Virtual**, puedes comunicarte con los canales oficiales de atención a través de **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 43071.57429999984,
+    "tiempo_busqueda_ms": 32671.0,
+    "tiempo_generacion_ms": 10400.57429999984,
+    "tokens_totales": 183,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 35°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.993
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 30°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.946
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 32°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.923
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.4 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.867
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.866
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.856
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "II. CONSIDERACIONES PREVIAS ANTES DE REALIZAR EL PROCESO DE MATRÍCULA:",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.853
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.852
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento de Matrícula (Título IV, Artículo 25°)** y al **Reglamento de Cobranza** de la Universidad Señor de Sipán, las condiciones para acceder a la matrícula excepcional (créditos adicionales) son las siguientes:\n\n### 1. Máximo de créditos adicionales\n* Puedes solicitar hasta un máximo de **4 créditos adicionales** a los permitidos en una matrícula regular.\n* Ten en cuenta que la matrícula excepcional no modifica el tiempo mínimo de permanencia en el programa de estudios exigido por la Ley Universitaria.\n\n### 2. Promedio ponderado acumulado mínimo\n* **Pregrado – Facultad de Ciencias de la Salud:** Promedio ponderado acumulado mínimo de **15** hasta el último semestre estudiado.\n* **Pregrado – Resto de programas de estudios:** Promedio ponderado acumulado mínimo de **14**.\n* **Posgrado:** Nota mínima de **15**.\n\n### 3. Pagos requeridos\n* **Tasas de trámite y registro:** Debes realizar el pago de las tasas correspondientes a la tramitación y registro de la matrícula excepcional.\n* **Costo por crédito adicional (Pregrado):** Según el Tarifario de Servicios Educativos del **Reglamento de Cobranza**, el costo por cada crédito adicional varía de acuerdo con el programa de estudios:\n  * **S/ 150:** Administración, Administración y Marketing, Administración y Emprendimiento, Ciencias de la Comunicación, Contabilidad, Contabilidad y Finanzas, Trabajo Social, Administración de Negocios Internacionales, y Gastronomía y Gestión Empresarial.\n  * **S/ 160:** Arquitectura, Arquitectura y Diseño de Interiores, Ingeniería Civil, Ingeniería de Software, Ingeniería Agroindustrial e Industrias Alimentarias, Ingeniería de Sistemas e Informática, Ingeniería Industrial, Ingeniería Mecánica Eléctrica, Derecho, Artes y Diseño Gráfico, y Psicología.\n  * **S/ 170:** Tecnología Médica (Esp. Terapia Física y Rehabilitación / Análisis Clínicos / Rehabilitación - Presencial).\n  * **S/ 190:** Enfermería Presencial.\n  * **S/ 250:** Estomatología Presencial.\n  * **S/ 490:** Medicina Presencial.\n\n*(Nota: De acuerdo con el Manual de Usuario: Matrícula en Línea, si cumples con los requisitos establecidos, el sistema te permitirá seleccionar los créditos adicionales durante tu registro y programará automáticamente los pagos correspondientes).*\n\nPara consultas específicas sobre tu estado académico o validaciones previas a tu registro, puedes comunicarte a través del **Campus Virtual** o escribir a **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 12594.251399999848,
+    "tiempo_busqueda_ms": 2089.0,
+    "tiempo_generacion_ms": 10505.251399999848,
+    "tokens_totales": 339,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 25°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.953
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.943
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.3 Registro en Cursos Extracurriculares",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.941
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 9°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.936
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.931
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.919
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 21°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.896
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Manual de Usuario: Matrícula en Línea** (Sección 4.4 Registro de Cursos Curriculares), esto es lo que ocurre si presionas **Reiniciar Registro** y cómo proceder ante el cruce de horario:\n\n### 1. ¿Qué ocurre al presionar **Reiniciar Registro**?\n* **Eliminación total del registro:** De manera automática se eliminará por completo el registro de tu matrícula en todas sus etapas, es decir, tanto el **curso integrado** registrado en la Primera Etapa como los demás cursos registrados en la Segunda Etapa.\n* **Cómo continuar después:** Si decides reiniciar, deberás dirigirte nuevamente al botón **Listar Cursos** (dentro de `CREAR FICHA DE MATRICULA`) para volver a realizar todo el proceso de matrícula desde la Primera Etapa.\n\n*(Nota: Si no deseas perder tu registro actual, puedes elegir **Cancelar** para cerrar esa ventana sin confirmar ni eliminar tu matrícula).*\n\n---\n\n### 2. ¿Qué hacer si el cruce de horario continúa?\n* De acuerdo con el **Reglamento de Matrícula** (Título IV, **Artículo 20°**), por ningún motivo es aceptable el registro de matrícula con cruce de horario; por ello, el sistema muestra la ventana `EXISTE CRUCE DE HORARIO` e impide agregar la asignatura.\n* Según el **Manual de Usuario: Matrícula en Línea**, si el cruce de horario persiste y no te permite registrar tus cursos, debes **apersonarte a tu Escuela Profesional** (Escuela de Medicina Humana) para recibir la asesoría correspondiente.\n\nPara consultas adicionales sobre tu caso particular, también puedes comunicarte a través de **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 9758.557200000041,
+    "tiempo_busqueda_ms": 2667.0,
+    "tiempo_generacion_ms": 7091.557200000041,
+    "tokens_totales": 237,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.997
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.978
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 20°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.891
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 34°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.861
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.853
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.4 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.813
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.812
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Reglamento de Matrícula** (Título VIII: *Del Retiro de Estudios*, Artículos 40° y 41°), las diferencias normativas entre ambos trámites son las siguientes:\n\n### 1. Retiro del semestre académico (Artículo 40°)\n* **Dónde se presenta:** En tu **Facultad** (pregrado) o en la **Dirección de la Escuela de posgrado** (posgrado), según corresponda.\n* **Plazo y requisito:** Aplica únicamente si cuentas con **Ficha de matrícula** y presentas la solicitud **dentro del plazo establecido en el cronograma académico para el registro de matrícula regular o extemporánea**.\n* **Gestión posterior:** Una vez atendido el retiro del semestre, puedes solicitar a la **Gerencia General** que evalúe la devolución y/o anulación de la programación de las tasas administrativas.\n\n### 2. Retiro definitivo de la Universidad (Artículo 41°)\n* **Dónde se presenta:** En tu **Facultad** o en la **Dirección de la Escuela de posgrado**, exponiendo y sustentando los motivos de tu solicitud.\n* **Verificaciones previas exigidas:** Para admitir el trámite se verifica que no tengas adeudos de ningún tipo:\n  * **Económico.**\n  * **Material bibliográfico, equipos o instrumentos** entregados en calidad de préstamo por el **Centro de información** o utilizados en actividades de **laboratorios, gabinetes o talleres**.\n* **Efecto si ya cuentas con Ficha de matrícula:** Si ya tienes **Ficha de matrícula** y estás **fuera del plazo establecido para el retiro de semestre**, el registro del retiro definitivo se efectuará **una vez finalizado el semestre académico**.\n\nPara consultas adicionales sobre tu caso particular, puedes comunicarte con los canales oficiales de atención en **informes@uss.edu.pe** o a través de tu Campus Virtual.",
+    "tiempo_total_ms": 9201.25690000009,
+    "tiempo_busqueda_ms": 1734.0,
+    "tiempo_generacion_ms": 7467.256900000089,
+    "tokens_totales": 255,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 41°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.988
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 28°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.913
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 2°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.897
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.836
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 45°: DEFINICIONES",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.832
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.83
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.83
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.825
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el *Manual de Usuario: Sistema de Registros Académicos Orientado al Estudiante y Egresado* (sección **4.2.6 Actividades Integradoras**), al hacer clic en **Seleccionar** se desplegará el menú **Menu Cursos Act. Integradoras** con las siguientes opciones exactas:\n\n* **Asistencia a Clases**\n* **Consultas**\n* **Mis Notas**\n* **Ver Sílabo**\n* **Cerrar**\n\nPara lo que necesitas revisar, deberás seleccionar **Asistencia a Clases** o **Ver Sílabo** según corresponda.",
+    "tiempo_total_ms": 8683.85719999992,
+    "tiempo_busqueda_ms": 3189.0,
+    "tiempo_generacion_ms": 5494.85719999992,
+    "tokens_totales": 67,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.6 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.932
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.2 Datos Académicos",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.891
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.6 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.855
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.2. Al iniciar sesión, hacer clic en el botón **Mis cursos** de la parte superior, o en la opción **Mis cursos** del menú lateral.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.843
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5. Navegación por el Menú",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.841
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.3. Listo ahora ya te encuentras en el aula virtual y visualizarás tus **CURSOS** asignados. Para acceder haz clic sobre uno de ellos.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.814
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "3. ¿QUÉ ACTIVIDADES DESARROLLARÉ EN MI CURSO?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.813
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "3. ¿Cómo crear clases en línea en el aula virtual?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 0.806
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Manual de Usuario: Sistema de Videoconferencia Zoom - Docentes** (sección *4.13. Activar Votación en ZOOM*), para realizar encuestas interactivas en vivo durante su clase debe seguir estos pasos:\n\n### 1. Ajuste previo en su cuenta de Zoom\n1. Ingrese a la configuración de su cuenta de Zoom.\n2. En el menú izquierdo, ubique la sección **En la reunión (Básico)**.\n3. Active el interruptor de la opción **Votación** (*Agregar \"Grupos\" a los controles de la reunión. Esto permite al anfitrión realizar encuestas con los asistentes.*).\n\n### 2. Dónde pulsar dentro de la reunión\n1. Una vez iniciada su reunión en Zoom, ubique el botón **Votaciones** en la barra de controles inferior y haga clic sobre él.\n2. Se desplegará la ventana emergente **Votaciones**; haga clic en el botón azul **Añadir una pregunta** (o en **Editar** si ya tiene una creada).\n\n### 3. Campos del formulario web («Agregar una votación»)\nAl abrirse la página web de configuración, complete los siguientes campos:\n* **Título:** Ingrese el nombre en el campo `Introduzca un título para esta votación`.\n* **Anonimato:** Marque la casilla de verificación `[ ] ¿Anónimo?` si desea que la votación sea anónima.\n* **Pregunta:** En el campo `Escriba su pregunta aquí` (junto a `1.`), redacte la consulta.\n* **Tipo de votación:** Seleccione una de las dos opciones: **Opción única** u **Opción múltiple**.\n* **Respuestas:** Complete los campos `Respuesta 1` y `Respuesta 2` (y, de ser necesario, desde `Respuesta 3 (opcional)` hasta `Respuesta 10 (opcional)`).\n* **Preguntas adicionales:** Si desea incluir más preguntas en la misma votación, haga clic en el enlace **+ Añadir una pregunta** (o en **Eliminar** si desea quitarla).\n* **Guardar:** Haga clic en el botón azul **Guardar** (o en **Cancelar** si desea descartar).\n\nAl guardar, Zoom le mostrará la página de detalles de su reunión, donde podrá visualizar en la parte inferior la tabla con la votación creada y las opciones para **Editar**, **Eliminar** o **Agregar** más votaciones. Las respuestas de sus encuestas quedarán grabadas en la nube.\n\nAnte cualquier inconveniente técnico con su cuenta institucional, puede comunicarse con la Mesa de Ayuda o escribir a **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 9638.124500000004,
+    "tiempo_busqueda_ms": 1893.0,
+    "tiempo_generacion_ms": 7745.1245000000035,
+    "tokens_totales": 350,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "FONDO VIRTUAL",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "1. ¿Cómo Activar una cuenta institucional USS en Zoom?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 0.911
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "15.1. Para crear una clase en línea, previa activación de la licencia, activamos edición en el curso y nos ubicamos en la sección de **Programación o Clases en línea**, hacer clic en “Añadir una actividad o un recurso” y seleccionamos el recurso ZOOM.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.91
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "3. ¿Cómo crear clases en línea en el aula virtual?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 0.891
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "7.7. Para configurar la calificación; únicamente se realiza desde la opción: Evaluación del foro completo.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.879
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "17.1. Ingresaremos al curso origen o sección “A” y nos ubicamos en la sección Programación **de clases en línea**.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.877
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - ESTUDIANTES",
+        "articulo_o_seccion": "2. ¿Cómo acceder desde el aula virtual a las clases en línea en Zoom?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_54.pdf",
+        "similitud": 0.796
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.6 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.765
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Manual de Usuario del Aula Virtual – Docente** (Secciones 16.2 y 16.3, vigencia 2026), debes configurar las siguientes opciones exactas en cada procedimiento:\n\n### 1. Crear y configurar la actividad “Elección de grupo”\n1. Ubícate en el inicio de tu curso y haz clic en el botón **`+ Añadir una actividad o un recurso`**.\n2. En la pestaña **`Actividades`**, selecciona **`Elección de grupo`**.\n3. En la sección **`General`**, completa el campo obligatorio **`Título de la actividad`** (por ejemplo, *Conformación de Grupo de Trabajo*).\n4. En la sección **`Ajustes varios`**, configura los siguientes parámetros:\n   * **`Permitir modificar la elección`**: selecciona **`Sí`**.\n   * **`Mostrar una columna con los alumnos que no han respondido`**: selecciona **`Sí`**.\n   * **`Limitar el número de participantes permitidos.`**: selecciona **`Habilitar`**.\n   * **`Limitación general`**: ingresa la cantidad máxima de estudiantes por grupo (por ejemplo, `4`).\n   * Haz clic en el botón **`Aplicar para todos los grupos`**.\n5. En la sección **`Grupos`**:\n   * En la lista **`Grupos disponibles`**, selecciona los grupos que creaste previamente.\n   * Haz clic en el botón **`Añadir grupos`** para trasladarlos a la lista **`Grupos seleccionados`** (se mostrarán con el límite asignado).\n6. Para finalizar, haz clic en el botón **`Guardar cambios y regresar al curso`**.\n\n---\n\n### 2. Configurar la actividad “Tarea” para entrega y calificación grupal\n1. Ingresa a la configuración de la actividad **`TAREA`** correspondiente.\n2. En la sección **`Configuración de entrega por grupo`**, define las siguientes opciones:\n   * **`Entrega por grupos`**: **`Sí`**\n   * **`Se requiere formar parte de un grupo para realizar la entrega`**: **`Sí`**\n   * **`Se requiere que todos los miembros del grupo entreguen`**: **`No`**\n3. En la sección **`Ajustes comunes del módulo`**, configura:\n   * **`Modo de grupo`**: selecciona **`Grupos visibles`**.\n\nCon estos ajustes, cuando un integrante envíe el trabajo, la entrega se replicará automáticamente para todo su equipo; de igual manera, al calificar la tarea, la nota se asignará a todos los miembros del grupo.",
+    "tiempo_total_ms": 12350.301199999876,
+    "tiempo_busqueda_ms": 3437.0,
+    "tiempo_generacion_ms": 8913.301199999876,
+    "tokens_totales": 318,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "16.2. Crear Actividad “Elección de Grupos”",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.961
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "16.3. Configuración de la actividad TAREA para entrega por GRUPOS",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.961
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "16.1. Crear Grupos",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.907
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.6 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.818
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "SISTEMA DE TUTORÍA",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.784
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "4.1. Primera Opción: Cambio de clave desde Campus Virtual (SEUSS)",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.783
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "FONDO VIRTUAL",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 0.763
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE VIDEOCONFERENCIA ZOOM - DOCENTE",
+        "articulo_o_seccion": "3. ¿Cómo crear clases en línea en el aula virtual?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582020_10_17_53.pdf",
+        "similitud": 0.752
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Según el **Manual de Usuario: Sistema de Aprendizaje Virtual - Estudiantes** (Sección 4.3 y 4.4) y el **Manual de Usuario del Aula Virtual – Docente** (Sección 20.2 y 20.3):\n\n1. **Vigencia del enlace de restablecimiento:**\n   * El enlace enviado al correo institucional tiene una validez de **30 minutos** desde el momento de la solicitud.\n\n2. **Longitud mínima de la nueva contraseña:**\n   * En la pantalla **`Establecer contraseña`**, la contraseña debe tener **al menos 8 caracteres**.\n   * Debes ingresarla en los campos obligatorios **`Nueva contraseña`** y **`Nueva contraseña (de nuevo)`**, y luego hacer clic en el botón **`Guardar cambios`**.\n\n3. **Ingreso directo con Google (SSO):**\n   * En la pantalla de inicio de sesión del Aula Virtual, dentro de la sección **`Identifíquese usando su cuenta en:`**, haz clic en el botón **`G con el correo @uss.edu.pe`** (o **`Google con @uss.edu.pe`**).\n   * En la ventana de Google (**`Inicia sesión - Ir a Aula Virtual USS (Open LMS)`**), ingresa tu correo institucional (`usuario@uss.edu.pe`), presiona **`Siguiente`** e introduce la contraseña de tu correo institucional para ser redirigido automáticamente al Aula Virtual.\n\nSi presentas inconvenientes con el acceso, puedes comunicarte con soporte a través de `helpdesk1@uss.edu.pe` o `informes@uss.edu.pe`.",
+    "tiempo_total_ms": 9086.720400000104,
+    "tiempo_busqueda_ms": 3427.0,
+    "tiempo_generacion_ms": 5659.720400000104,
+    "tokens_totales": 192,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "4.3. Confirmación por correo electrónico y creación de nueva contraseña",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.967
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "20.2. **Segunda Opción:** Recuperación desde Aula Virtual USS",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.949
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "ÍNDICE",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.921
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "1.1. Opción 01:",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.904
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.1. En la pantalla de acceso clic en el botón acceder.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.896
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "4.1. Primera Opción: Cambio de clave desde Campus Virtual (SEUSS)",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.893
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "2.2. Inicio de sesión con credenciales o correo institucional",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.879
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "1.2. Opción 02: Acceso directo por URL al Aula Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.878
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Manual de Usuario: Sistema de Aprendizaje Virtual - Estudiantes** (Sección 13: *¿Cómo validar mi producto académico en Turnitin antes de registrarlo en el Aula Virtual?*), dispones de **03 oportunidades** (`3/3 checks left`) para analizar tu trabajo con la extensión **`DRAFT COACH` de Turnitin** en Documentos de Google.\n\nA continuación, te detallo los pasos exactos desde el menú de Documentos de Google:\n\n### 1. Apertura del documento a evaluar\n1. En la barra superior de Documentos de Google, abre el menú **`Archivo`**.\n2. Selecciona **`Abrir`** (`Abrir un archivo`) y carga tu documento desde las pestañas `Reciente` o `Mi unidad`.\n\n### 2. Activación de la extensión Turnitin Draft Coach\n1. En la barra superior del documento abierto, haz clic en el menú **`Extensiones`**.\n2. Posiciona el cursor sobre **`Turnitin Draft Coach™`** y haz clic en **`Turnitin Draft Coach`**.\n\n### 3. Ejecución del análisis de similitud\nEn el panel lateral **`Turnitin Draft Coach`** (que cuenta con las pestañas `Details`, `Similarity`, `Citations`, `Grammar`), sigue esta secuencia:\n1. **Paso `(1)` — Pantalla de bienvenida (`Welcome!`):** Haz clic en el botón azul oscuro **`Get Feedback Now`**.\n2. **Paso `(2)` — Selección de verificación (`Let's get started:`):** Selecciona el bloque **`Similarity Check`** (`3/3 checks left` / enlace `Go to Similarity →`).\n3. **Paso `(3)` — Ejecutar verificación (`Similarity Score Check`):** Haz clic en el botón verde oscuro **`Run Similarity Check`**.\n4. **Paso `(4)` — Confirmación de uso de oportunidad:** El sistema mostrará el aviso `\"This will be the first of 3 similarity checks you can run on this paper before you submit it.\"`; presiona el botón verde oscuro **`Confirm`** (ubicado junto al botón **`Cancel`**).\n5. **Paso `(5)` — Visualización de resultados:** Se mostrará el porcentaje total **`Overall Similarity`**, la fecha de revisión (`Last checked`), el detalle numerado de fuentes coincidentes (`INTERNET`, `SUBMITTED WORK`), la cantidad de revisiones restantes (`You can run 2 more similarity checks.`), así como los botones **`Run New Similarity Check`** y **`View Full Report`**.",
+    "tiempo_total_ms": 9482.511899999963,
+    "tiempo_busqueda_ms": 2081.0,
+    "tiempo_generacion_ms": 7401.511899999963,
+    "tokens_totales": 324,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "13. ¿CÓMO VALIDAR MI PRODUCTO ACADÉMICO EN TURNITIN ANTES DE REGISTRARLO EN EL AULA VIRTUAL?",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.962
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "13.5. Ejecución del análisis de similitud (Pasos 1 al 5)",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.93
+      },
+      {
+        "documento": "MANUAL DE USUARIO SISTEMA DE APRENDIZAJE VIRTUAL ESTUDIANTES",
+        "articulo_o_seccion": "13.2. Apertura del documento a evaluar en DRAFT COACH",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_34.pdf",
+        "similitud": 0.919
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.785
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.2. Al iniciar sesión, hacer clic en el botón **Mis cursos** de la parte superior, o en la opción **Mis cursos** del menú lateral.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.783
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.1. En la pantalla de acceso clic en el botón acceder.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.779
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.3. Listo ahora ya te encuentras en el aula virtual y visualizarás tus **CURSOS** asignados. Para acceder haz clic sobre uno de ellos.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.767
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.756
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Manual de Usuario: Sistema de Gestión Docente – Campus Virtual** (sección **5.1.4 Actualizar OCDE**), en el formulario **ACTUALIZACIÓN DE CURRÍCULO** debes completar los siguientes campos divididos en dos secciones:\n\n1. **Sección OCDE** (listas desplegables):\n   * **CLASIFICIACIÓN OCDE ÁREA**\n   * **CLASIFICIACIÓN OCDE SUB ÁREA**\n   * **CLASIFICIACIÓN OCDE DISCIPLINA**\n\n2. **Sección OTROS** (campos de texto):\n   * **URL DE SU CTI VITAE (ANTES DINA)**\n   * **URL DE SU ORCID**\n\nUna vez ingresados todos los datos, haz clic en el botón **Grabar** para guardar la información.",
+    "tiempo_total_ms": 8252.021500000183,
+    "tiempo_busqueda_ms": 2813.0,
+    "tiempo_generacion_ms": 5439.021500000183,
+    "tokens_totales": 84,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.1 DATOS GENERALES",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.988
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.1 DATOS GENERALES",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.906
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.828
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.4 Procesos en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.821
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "5.2. En esta ventana nos muestra las opciones para registrar o actualizar la información del archivo que registraremos como actividad o recurso. Actualizar el **nombre**, **seleccionar el archivo**, y seleccionar la configuración en Apariencia de **“Forzar descarga”**, para posteriormente hacer clic en la opción **Guardar cambios y regresar al curso**.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.813
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.806
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "20.1. **Primera Opción**: Cambio de clave desde el Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.805
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.803
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento de Cobranza, Capítulo III, Artículo 8°**, el pago por semestre adelantado de las pensiones educativas cuenta con las siguientes condiciones:\n\n### 1. Porcentaje de descuento\n* **Escuelas generales (sin FACSA):** **10%** de descuento sobre el costo total del ciclo.\n* **Escuelas de FACSA:** **6%** de descuento sobre el costo total del ciclo.\n*(Nota: El Directorio de la USS puede aprobar modificaciones a este descuento por pago al contado según estrategias económicas).*\n\n### 2. Cómo solicitarlo en el Campus Virtual\nPara acceder al beneficio, debes ingresar a tu **Campus Virtual** y seleccionar la opción **reprogramación de pensión a una sola cuota**.\n\n### 3. Fecha límite de pago\nEl plazo límite para realizar el pago con el descuento aplicado es hasta el **vencimiento de la primera cuota**, de acuerdo con el cronograma vigente.\n\n---\nSi necesitas verificar las fechas exactas del cronograma de pagos o tienes inconvenientes con la reprogramación en tu Campus Virtual, puedes comunicarte con los canales oficiales de atención (**informes@uss.edu.pe**).",
+    "tiempo_total_ms": 6881.640300000072,
+    "tiempo_busqueda_ms": 1122.0,
+    "tiempo_generacion_ms": 5759.640300000072,
+    "tokens_totales": 164,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 8°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.972
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.954
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.938
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.932
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.927
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.902
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.858
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento de Cobranza (PS2-RE.01, Versión 08)**, **Capítulo III, Artículo 9°**, las condiciones para la programación del pago de pensión por creditaje son las siguientes:\n\n1. **Límite máximo de créditos permitidos directamente:**\n   * Puedes realizar la programación del pago de pensión por creditaje si registras un máximo de **11 créditos**.\n\n2. **Plazo límite para solicitarlo:**\n   * El trámite puede realizarse **hasta el último día del registro de matrícula extemporánea**.\n\n3. **¿Qué sucede si registras 12 créditos?**\n   * En caso de tener **12 créditos** registrados, deberás solicitar una **autorización a la Gerencia General** para poder acceder a la programación de pago por creditaje.\n\n4. **Variación del costo si pagas en cuotas:**\n   * **Al contado:** El costo por crédito de las Escuelas Profesionales se calcula según la tasa establecida en el tarifario vigente.\n   * **En más de una cuota:** Si eliges programar el pago en más de una cuota, el sistema adicionará el valor correspondiente a partir de la **2da cuota** programada (según el tarifario de ciclo regular, se adiciona **S/ 10 por crédito en cuotas**).\n\nSi requieres asistencia adicional o deseas confirmar el estado de tu programación, puedes comunicarte con los canales oficiales de atención a través de **informes@uss.edu.pe** o mediante tu **Campus Virtual**.",
+    "tiempo_total_ms": 7296.892099999923,
+    "tiempo_busqueda_ms": 1114.0,
+    "tiempo_generacion_ms": 6182.892099999923,
+    "tokens_totales": 204,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 9°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.994
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.974
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.973
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.966
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.962
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Buenas tardes. De acuerdo con el **Reglamento de Cobranza** (vigencia 2026) de la Universidad Señor de Sipán, te brindo el detalle de tus consultas:\n\n1. **Límite para pagos en efectivo dentro del campus universitario**\n   * Conforme al **Capítulo VI, Artículo 13°**, puedes realizar el pago de matrículas, pensiones, tasas administrativas u otros servicios en efectivo directamente en el campus universitario siempre que el monto a cobrar **no supere los S/ 120.00** (ciento veinte soles y 00/100 soles).\n   * Para montos mayores (o si prefieres no acudir presencialmente), debes efectuar el pago a través de las entidades bancarias y financieras adscritas a la universidad (BBVA, BCP o Kasnet) o mediante la opción **Pagos con tarjeta - QR** en el Campus Virtual.\n\n2. **Consecuencias del atraso en el pago de cuotas**\n   * Conforme al **Capítulo VIII, Artículo 18°**, las pensiones y otros conceptos incluidos en el Tarifario que no se cancelen hasta su fecha de vencimiento generarán el cobro de **intereses y gastos administrativos**, respectivamente.\n   * Respecto a las consecuencias específicas sobre la **continuidad de tus clases** o la realización de **trámites documentarios**, la normativa disponible en esta consulta no detalla restricciones sobre esos puntos. Para confirmar cómo aplica en tu caso particular, te recomiendo comunicarte con los canales oficiales de atención a través de **informes@uss.edu.pe** o la **Mesa de Ayuda**.",
+    "tiempo_total_ms": 12917.703500000016,
+    "tiempo_busqueda_ms": 3095.0,
+    "tiempo_generacion_ms": 9822.703500000016,
+    "tokens_totales": 219,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 5°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 13°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 18°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 10°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 9°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 12°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.989
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.982
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento de Cobranza** (Capítulo XI, **Artículos 25° y 27°**), los detalles para presentar tu solicitud de reembolso son los siguientes:\n\n* **Ruta exacta en el Campus Virtual:** Debes ingresar a tu **Campus Virtual**, dirigirte a la sección **trámites en línea** y seleccionar la opción **OTROS**.\n* **Ante quién se presenta:** La solicitud virtual se presenta ante tu **escuela profesional** (previo pago del derecho correspondiente según tarifario), la cual se encargará de derivarla posteriormente a la **gerencia general**.\n* **Plazo de autorización:** El plazo máximo para que se autorice el reembolso mediante resolución de gerencia general es de **10 días hábiles**, contados a partir del día siguiente en que registraste la solicitud. La notificación se enviará a tu **correo institucional**.\n\n*(Nota: Si requieres asistencia adicional con el registro en plataforma, puedes comunicarte con los canales oficiales de atención como `informes@uss.edu.pe` o Mesa de Ayuda).*",
+    "tiempo_total_ms": 10551.542400000017,
+    "tiempo_busqueda_ms": 3081.0,
+    "tiempo_generacion_ms": 7470.542400000017,
+    "tokens_totales": 145,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 25°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 13°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.937
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 10°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.931
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.927
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.891
+      },
+      {
+        "documento": "MANUAL DE USUARIO DE PAGOS VIRTUALES",
+        "articulo_o_seccion": "Verificar el Servicio Cancelado",
+        "url_publica": "https://campus.uss.edu.pe/CampusNet6/PagosVisa.pdf",
+        "similitud": 0.882
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.872
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con la normativa oficial vigente de la Universidad Señor de Sipán, se detalla la información solicitada:\n\n1. **Inicio del cálculo del interés moratorio**\n   Conforme al **Reglamento de Cobranza** (Capítulo VIII, **Artículo 18°** y **Artículo 19°**), las pensiones y otros conceptos del Tarifario que no se cancelen hasta su fecha de vencimiento generan el cobro de intereses y gastos administrativos. El interés moratorio se devenga automáticamente **a partir del día siguiente** al vencimiento de la pensión impaga y se calcula de manera **diaria y acumulativa** hasta la fecha en que se realice su cancelación.\n\n2. **Solicitud de descuento de intereses moratorios del ciclo pasado**\n   En las disposiciones del **Reglamento de Cobranza** (Vigencia 2026) consultadas no se contempla un procedimiento específico para solicitar descuentos sobre intereses moratorios de ciclos anteriores. Sin embargo, conforme a la **Primera Disposición Complementaria** de dicho reglamento, todo aspecto no previsto en la norma es resuelto por la **Gerencia General** y, en última y definitiva instancia, por el **Directorio**. Para recibir orientación sobre su caso particular, puede comunicarse con los canales oficiales de atención al correo **finanzas@uss.edu.pe** o **informes@uss.edu.pe**.\n\n3. **Multa diaria por no devolver libros en biblioteca**\n   Según el **Tarifario** del **Reglamento de Cobranza** (Vigencia 2026, apartado *Otros Servicios*), el monto correspondiente a la **MULTA POR NO DEVOLUCIÓN DE LIBROS POR DÍA** es de **S/ 5.00** (5 soles).",
+    "tiempo_total_ms": 11776.973400000088,
+    "tiempo_busqueda_ms": 1074.0,
+    "tiempo_generacion_ms": 10702.973400000088,
+    "tokens_totales": 223,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 18°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.992
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.968
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.967
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 12°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.959
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 9°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.945
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.3 Gestión Financiera",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.94
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Manual de Usuario: Sistema de Gestión de Biblioteca – Catálogo en Línea** (Sección 2.1 *A través de la opción Campus Virtual*), los elementos solicitados se detallan a continuación:\n\n### 1. Columnas de la tabla de resultados\nLa tabla de resultados muestra las siguientes columnas informativas y de acción:\n* **Columna de estado** (indicador con círculo verde `Disponible`, círculo amarillo `Solicitado` o círculo rojo `No disponible`)\n* `C. Inf.`\n* `Dewey`\n* `Título`\n* `Autor`\n* `Detalle` (icono de documento con lupa/detalle)\n* `Solicitar` (icono de carpeta con flecha verde)\n* `Ver` (icono de libro/mano)\n* Enlace `Seleccionar`\n\n### 2. Nueve campos de la ventana `DETALLE DEL MATERIAL BIBLIOGRÁFICO`\nAl hacer clic en la opción **Detalle**, la ventana modal muestra exactamente los siguientes nueve campos:\n1. `ISBN`\n2. `Numero de Clasificacion`\n3. `Nombre (apellidos y nombre)`\n4. `Título propiamente dicho`\n5. `Editorial (puede repetirse)`\n6. `Lugar de impresión`\n7. `Fecha de la impresión`\n8. `Subdivisión de forma (R)`\n9. `Número de control de Almacenamiento`",
+    "tiempo_total_ms": 9062.084299999924,
+    "tiempo_busqueda_ms": 2637.0,
+    "tiempo_generacion_ms": 6425.084299999924,
+    "tokens_totales": 165,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.996
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.975
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.83
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.822
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.818
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.816
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.804
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el *Manual de Usuario: Sistema de Gestión de Biblioteca – Catálogo en Línea*, el *Manual de Usuario: Sistema de Registros Académicos Orientado al Estudiante y Egresado* y el *Manual de Usuario: Sistema de Gestión Docente – Campus Virtual*, la información solicitada es la siguiente:\n\n1. **Áreas de investigación en la parte inferior de ScienceDirect:**\n   En la sección inferior titulada `Explora investigaciones científicas, técnicas y médicas en ScienceDirect`, la plataforma muestra las siguientes cuatro pestañas o categorías:\n   * `Ciencias Físicas e Ingeniería`\n   * `Ciencias de la vida`\n   * `Ciencias de la salud`\n   * `Ciencias Sociales y Humanidades`\n\n2. **Presencia de Web of Science en el directorio:**\n   **Sí.** Conforme al apartado **5.7.4 Bases de Datos** del *Manual de Usuario: Sistema de Gestión Docente – Campus Virtual*, dentro del menú `Base de Datos` figura la opción `Base de datos Web of Science` (junto con `Biblioteca virtual E-Libro`, `EBSCO`, `SCOPUS`, `Base de datos Science Direct`, `Base de datos IOP Science`, `Base de datos Eureka`, `Base de datos Gale / Cengage` y `Base de datos eBooks7-24`).",
+    "tiempo_total_ms": 10125.449899999921,
+    "tiempo_busqueda_ms": 2531.0,
+    "tiempo_generacion_ms": 7594.449899999921,
+    "tokens_totales": 174,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.984
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.902
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.889
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.878
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.84
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.838
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.832
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Manual de Usuario: Sistema de Gestión de Biblioteca – Catálogo en Línea** (Sección 2.1), cada una de estas opciones del menú lateral cumple la siguiente función:\n\n1. **Mis cursos:** Muestra la bibliografía que el docente ha agregado específicamente para los cursos en los que te encuentras matriculado.\n2. **Libros nuevos:** Presenta la relación de los últimos libros que han ingresado al **Centro de Información**.\n3. **Mis solicitudes:** Permite revisar las solicitudes de material bibliográfico que tienes pendientes de atención.\n4. **Historial de usuario** (en el menú lateral figura como **Historial**): Muestra el registro del material bibliográfico que has consultado anteriormente.",
+    "tiempo_total_ms": 9680.558699999892,
+    "tiempo_busqueda_ms": 2451.0,
+    "tiempo_generacion_ms": 7229.558699999892,
+    "tokens_totales": 104,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.995
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.973
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.897
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.891
+      },
+      {
+        "documento": "MANUAL DE USUARIO DEL AULA VIRTUAL – DOCENTE",
+        "articulo_o_seccion": "2.2. Al iniciar sesión, hacer clic en el botón **Mis cursos** de la parte superior, o en la opción **Mis cursos** del menú lateral.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_14.pdf",
+        "similitud": 0.887
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.882
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "1. Introducción",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.863
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Manual de Usuario: Matrícula en Línea** (Sección IV, numeral 4.4) y el **Reglamento de Matrícula** (Versión 07), el indicador del bloque `CENTRO DE INFORMACIÓN` cumple las siguientes funciones:\n\n1. **¿Qué verifica exactamente?**\n   Verifica tu estado de acceso a los recursos de la biblioteca en función de los préstamos de material bibliográfico, comprobando si tienes o no devoluciones pendientes antes de poder continuar y hacer clic en la opción `CURRICULAR`.\n\n2. **¿Qué significa `HABILITADO: NO`?**\n   * **Etiqueta roja `NO`:** Indica que **tienes pendiente la devolución de material bibliográfico**. Mientras figure este estado, no cumples con todos los requisitos previos para avanzar en el registro de tus cursos curriculares.\n   * **Etiqueta verde `SI`:** Indica que **no tienes pendiente la devolución de material bibliográfico**, habilitándote (junto con los demás requisitos) para continuar con el proceso.\n\n3. **¿Qué establece el Reglamento de Matrícula sobre los préstamos?**\n   Tanto para **Pregrado** (**Título IV, Artículo 16°**) como para **Posgrado** (**Título IV, Artículo 21°**), el Reglamento de Matrícula establece como requisito obligatorio para el registro de matrícula **no tener pendiente la devolución de material bibliográfico, equipos o instrumentos** que hayan sido entregados en calidad de préstamo por el **Centro de Información** (o por la Facultad en actividades de laboratorios, gabinetes o talleres).\n\n**Recomendación operativa:** Para regularizar tu estado a `SI`, debes realizar la devolución del material pendiente ante el Centro de Información. Si consideras que ya lo devolviste o necesitas validar tu situación, comunícate con los canales oficiales de atención de la universidad (`informes@uss.edu.pe` o Mesa de Ayuda en el Campus Virtual).",
+    "tiempo_total_ms": 9783.952099999851,
+    "tiempo_busqueda_ms": 2415.0,
+    "tiempo_generacion_ms": 7368.952099999851,
+    "tokens_totales": 258,
+    "citas": [
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "4.4 Registro de Cursos Curriculares.",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.994
+      },
+      {
+        "documento": "MANUAL DE USUARIO MATRÍCULA EN LÍNEA",
+        "articulo_o_seccion": "II. CONSIDERACIONES PREVIAS ANTES DE REALIZAR EL PROCESO DE MATRÍCULA:",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10007200552026_5_16_17.pdf",
+        "similitud": 0.994
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.955
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 21°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.929
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 5°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.915
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.847
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "REGLAMENTO DE MATRÍCULA > REGLAMENTO DE MATRÍCULA",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.68
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el *Manual de Usuario: Sistema de Gestión de Biblioteca – Catálogo en Línea* y el *Manual de Usuario: Sistema de Registros Académicos Orientado al Estudiante y Egresado*, las opciones exactas de filtrado en cada plataforma son las siguientes:\n\n### 1. Base de datos Eureka\n* En la barra lateral izquierda (de fondo azul) únicamente encontrarás los iconos de inicio (`e`), perfil de usuario, lupa de búsqueda, filtros y ayuda.\n* Para buscar por ISBN, debes dirigirte a la **barra superior de filtros** y utilizar el campo exacto denominado **`FILTRAR POR TÍTULO, AUTOR O ISBN`**.\n* Junto a este campo se encuentra el icono de filtro y la lista desplegable **`ORDENAR POR ÚLTIMOS LEÍDOS`**.\n\n### 2. Base de datos eBooks 7-24\n* En la pantalla inicial de selección de editoriales, ubica el buscador en la **parte superior derecha** con el nombre **`Buscar editorial`**.\n* Ingresa el nombre de la editorial que deseas ubicar (por ejemplo, **`ECOE EDICIONES`**, **`Mc Graw Hill HE-BCV`** o **`Mc Graw Hill HEALTH`**) y presiona el **botón azul con icono de verificación (check)** para filtrar la cuadrícula de editoriales disponibles antes de ingresar a su catálogo.\n* *Nota:* Este campo filtra únicamente las editoriales en la pantalla inicial y no sustituye al buscador interno de libros dentro de cada catálogo.",
+    "tiempo_total_ms": 12798.822199999904,
+    "tiempo_busqueda_ms": 3615.0,
+    "tiempo_generacion_ms": 9183.822199999904,
+    "tokens_totales": 215,
+    "citas": [
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión de biblioteca - catálogo en línea",
+        "articulo_o_seccion": "2.1 A través de la opción Campus Virtual",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_14.pdf",
+        "similitud": 0.931
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.918
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.911
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.898
+      },
+      {
+        "documento": "Manual de usuario sistema de registros académicos orientado al estudiante y egresado",
+        "articulo_o_seccion": "4.5 Servicios en Línea",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_13.pdf",
+        "similitud": 0.873
+      },
+      {
+        "documento": "Manual de usuario sistema de gestión docente campus virtual",
+        "articulo_o_seccion": "5.7 Servicios",
+        "url_publica": "https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_12.pdf",
+        "similitud": 0.835
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Reglamento de Grados y Títulos** (Versión 10, vigente 2025), Título II, Capítulo VI, **Artículo 15º**, los requisitos y el lugar de presentación para el duplicado de diploma varían según el motivo de la solicitud:\n\n### 1. Duplicado por robo\n* **Solicitud:** Generar la solicitud de trámite de duplicado a través de su **Campus Virtual**.\n* **Sustento policial:** Denuncia policial por el robo del diploma, acompañada de una declaración jurada que acredite su autenticidad.\n* **Pago:** Realizar el pago por derecho de duplicado de diploma.\n* **Identificación:** Documento Nacional de Identidad (DNI) escaneado, vigente, legible y **ampliado al 150%**.\n* **Fotografías (entrega física):** Dos (02) fotografías actuales con las siguientes características:\n  * Tamaño pasaporte **3.5 x 4.5 cm** (enfoque de frente, desde la parte superior de la cabeza hasta la mitad del pecho).\n  * A color, fondo blanco, traje sastre, sin anteojos y con el cabello sin cubrir el rostro ni la vestimenta.\n\n### 2. Duplicado por deterioro o mutilación\n* **Solicitud:** Generar la solicitud de trámite de duplicado a través de su **Campus Virtual**.\n* **Pago:** Realizar el pago por derecho de duplicado de diploma.\n* **Identificación:** Documento Nacional de Identidad (DNI) escaneado, vigente, legible y **ampliado al 150%**.\n* **Diploma original (entrega física):** Presentar el diploma deteriorado o mutilado.\n* **Fotografías (entrega física):** Dos (02) fotografías actuales con las mismas especificaciones detalladas arriba (tamaño pasaporte **3.5 x 4.5 cm**, a color, fondo blanco, traje sastre, sin anteojos y cabello sin cubrir vestimenta ni rostro).\n\n### ¿Dónde se presentan los requisitos?\n* **Documentos digitales:** Deben remitirse al correo electrónico de la **Jefatura de Grados y Títulos** (previa generación de la solicitud en el Campus Virtual).\n* **Documentos físicos:** Las dos (02) fotografías actuales y, en el caso de tu colega, el diploma deteriorado o mutilado deben presentarse de manera presencial en la **Jefatura de Grados y Títulos**.\n\nSi necesitas confirmar el correo específico de la Jefatura de Grados y Títulos o validar algún detalle adicional de tu trámite, puedes comunicarte a través de **informes@uss.edu.pe** o mediante el **Campus Virtual**.",
+    "tiempo_total_ms": 11753.828699999985,
+    "tiempo_busqueda_ms": 447.0,
+    "tiempo_generacion_ms": 11306.828699999985,
+    "tokens_totales": 343,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 15º: DUPLICADO DE DIPLOMA DE GRADO O TÍTULO",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 6º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.979
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ÍNDICE",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.973
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.872
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 30°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.864
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "REGLAMENTO DEL ESTUDIANTES > RESOLUCIÓN DE DIRECTORIO N° 124-2025/PD-USS (Parte 2/2)",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.609
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "REGLAMENTO DEL ESTUDIANTES > RESOLUCIÓN DE DIRECTORIO N° 124-2025/PD-USS (Parte 1/2)",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.607
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 45º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.954
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "De acuerdo con el **Reglamento de Grados y Títulos** de la Universidad Señor de Sipán (Código PP1-RE.09, Versión 10, Vigencia 2025), Título V, Capítulo II (*De los Plazos*), se establecen las siguientes disposiciones para tu proceso de sustentación:\n\n### 1. Plazo máximo para sustentar y prórroga (Art. 25°)\n* **Plazo ordinario:** Cuentas con un plazo de **seis (6) meses calendarios**, contados a partir del día hábil siguiente en que obtuviste el dictamen de expedito para la sustentación.\n* **Prórroga:** Este plazo puede prorrogarse por un máximo de **seis (6) meses adicionales**, previa solicitud dirigida al decano de tu facultad o al director de la Escuela de Posgrado, según corresponda.\n* **Vencimiento:** Si vence el plazo prorrogado sin haber sustentado, se pierde el derecho a sustentar dicha investigación y deberás presentar una investigación con un nuevo tema.\n\n### 2. Envío de la tesis al Director de Escuela (Art. 26°)\n* **Anticipación:** Debes presentar el trabajo de investigación o tesis con una antelación de **10 días hábiles** respecto al acto de sustentación programado, a fin de que sea remitido al jurado evaluador (presidente, secretario y vocal).\n* **Formatos y medio de envío:** El documento debe enviarse en formato **Word y pdf** al correo electrónico del Director de Escuela Profesional o del Director de la Escuela de Posgrado, según corresponda.\n\n### 3. Plazo de espera en caso de desaprobación (Art. 27° y Art. 28°)\n* **Para solicitar nueva fecha (Art. 27°):** Si obtienes la calificación de **Deficiente (desaprobado)**, deberás esperar un plazo de **30 días calendarios**, contados a partir de la fecha en que desaprobaste, para poder requerir una nueva fecha de sustentación.\n* **Plazo límite para la misma tesis (Art. 28°):** Si no solicitas una nueva fecha, el plazo para sustentar la misma tesis vence después de **un año** contado desde la fecha de tu primera sustentación. Transcurrido ese año, deberás presentar un nuevo tema de investigación y realizar los trámites correspondientes. Ten en cuenta que la decisión del jurado evaluador es inimpugnable.\n\nPara cualquier coordinación específica sobre tu programación o envío, te recomendamos comunicarte directamente con la Dirección de tu Escuela Profesional o escribir a **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 9165.25579999984,
+    "tiempo_busqueda_ms": 1127.0,
+    "tiempo_generacion_ms": 8038.255799999841,
+    "tokens_totales": 355,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 26º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 7º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.975
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 28º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.974
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 31º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.961
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 6º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.959
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 30º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.935
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 23°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.933
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ÍNDICE",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.927
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento del Estudiante (Versión 05, 2025), Título II: De los Traslados Internos y Cambios de Modalidad, Artículos 8° y 9°**, el procedimiento y las condiciones para el traslado interno en pregrado son los siguientes:\n\n1. **¿Por dónde se solicita?**\n   * Debes ingresar tu solicitud mediante **trámite en línea** en el Campus Virtual, indicando el programa de estudios de origen y el programa de estudios al que aspiras.\n\n2. **Plazo para el pago de la tasa administrativa:**\n   * La tasa administrativa correspondiente (establecida en el Tarifario del Reglamento de Cobranza en **S/ 100** por concepto de *TRASLADO INTERNO ESTUDIANTES*) debe cancelarse en un plazo máximo de **48 horas**.\n\n3. **¿Quién aprueba la resolución?**\n   * La solicitud se notifica al **Vicerrectorado Académico**, órgano encargado de su aprobación y de emitir la resolución correspondiente. Posteriormente, se notifica a la Facultad de origen y destino, a la Dirección de registros académicos, a la Jefatura de finanzas y al estudiante interesado.\n\n4. **Escuelas profesionales que no admiten traslado interno:**\n   * No resulta procedente el traslado interno hacia las escuelas profesionales de **Medicina humana** y **Enfermería**.\n\nPara iniciar la gestión o realizar consultas adicionales sobre tu caso, puedes ingresar a tu Campus Virtual o comunicarte a través de **informes@uss.edu.pe**.",
+    "tiempo_total_ms": 39833.9219999998,
+    "tiempo_busqueda_ms": 33583.0,
+    "tiempo_generacion_ms": 6250.921999999802,
+    "tokens_totales": 205,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 8°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.98
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 30°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.959
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.932
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 10°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.885
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 27°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.885
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 11°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.877
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 80°: ÓRGANOS RECEPTORES Y RESOLUTORES DE LOS RECURSOS",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.851
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "REGLAMENTO DEL ESTUDIANTES > RESOLUCIÓN DE DIRECTORIO N° 124-2025/PD-USS (Parte 1/2)",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.837
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento del Estudiante (PP1-RE.01, Versión 05)**, Título XI: De las Becas y Categorías, se establece lo siguiente respecto a tu consulta:\n\n### 1. Cobertura de la Beca Total (Artículo 45°, literal a)\n* **No cubre la matrícula ni el derecho de beca:** La Beca Total es una subvención que exonera únicamente el pago de las **pensiones** de enseñanza.\n* Por disposición normativa, no exonera el pago de la **matrícula** (considerada un derecho de registro y no de enseñanza) ni el **derecho de beca** por semestre académico.\n\n### 2. Requisitos para estudiantes de pregrado (Artículo 46°, literal b y disposición final)\nAdemás de haber obtenido **promedio aprobatorio** y ubicarte en el **tercio superior** de rendimiento académico en el periodo lectivo anterior (o pertenecer, al menos, al PAD del Instituto Peruano del Deporte), debes cumplir con las siguientes condiciones:\n\n* **Situación económica:** El ingreso per cápita mensual de tu núcleo familiar durante el último año no debe superar dos (2) veces el valor de la línea de pobreza monetaria vigente al momento de otorgarse la beca.\n* **Condición de invicto:** Para todos los casos, es obligatorio no registrar cursos desaprobados ni inhabilitados en el ciclo lectivo anterior, lo cual incluye las actividades extracurriculares de **Actividades Integradoras** y **Tutoría**.\n\n*(Nota: Según el Artículo 48° del mismo reglamento, los detalles y procedimientos específicos sobre becas y categorías se rigen por el **Reglamento de Apoyo Estudiantil**. Para consultas sobre convocatorias o trámites vigentes, puedes comunicarte a través de **informes@uss.edu.pe** o los canales oficiales de atención).*",
+    "tiempo_total_ms": 10312.640099999953,
+    "tiempo_busqueda_ms": 2057.0,
+    "tiempo_generacion_ms": 8255.640099999953,
+    "tokens_totales": 252,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 46°: DE LAS BECAS",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 16°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.903
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 24°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.897
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 84°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.892
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 48°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.87
+      },
+      {
+        "documento": "REGLAMENTO DE MATRÍCULA",
+        "articulo_o_seccion": "ARTÍCULO 21°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DE%20MATRICULA%20GENERAL%20USS.pdf",
+        "similitud": 0.868
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 5°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.868
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 46º:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.856
+      }
+    ]
+  },
+  {
+    "modelo_nombre": "SipánGPT-RAG-STAIR",
+    "respuesta_generada": "Conforme al **Reglamento del Estudiante** (Versión 05), **Título XIII: Del Régimen Disciplinario**, la tipificación de las conductas consultadas y sus respectivas sanciones son las siguientes:\n\n### 1. Tipificación de las faltas (Capítulo I: De las Faltas)\n\n1. **Plagio total o parcial:**\n   * **Categoría:** **Falta Grave** (Artículo 54°, inciso f).\n   * **Detalle:** Se tipifica como falta grave cometer plagio total o parcial en la elaboración de los trabajos académicos.\n\n2. **Suplantar a otro estudiante o usar smartwatch/audífonos para copiarse:**\n   * **Categoría:** **Falta Muy Grave** (Artículo 55°, incisos d e i).\n   * **Detalle:**\n     * **Inciso d):** Suplantar a otro estudiante o hacerse suplantar en los exámenes de las diferentes modalidades de enseñanza en la USS.\n     * **Inciso i):** Copiarse empleando dispositivos tecnológicos (como cámaras en lentes, audífonos, doble celular, lapiceros con cámara, *smartwatches*, entre otros).\n\n3. **Fumar o copiar sin dispositivos:**\n   * **Categoría:** **Falta Leve** (Artículo 53°, incisos a y c).\n   * **Detalle:**\n     * **Inciso a):** Copiar o facilitar que otro se copie en los procesos de evaluación en los exámenes de las diferentes modalidades de estudio en la USS. *(Nota: El Artículo 55°, inciso j, también tipifica como falta muy grave copiarse mediante métodos como notas escondidas en la ropa, datos escritos en el cuerpo o ropa, copiar respuestas del compañero cercano o compartir respuestas por señas o códigos).*\n     * **Inciso c):** Fumar tabaco en las instalaciones de la USS donde esté prohibido hacerlo, de acuerdo con la Ley N.° 28705 modificada por la Ley N.° 29517.\n\n---\n\n### 2. Sanciones correspondientes (Capítulo II: De las Sanciones)\n\nDe acuerdo con el **Artículo 57° (Clases de Sanciones)**, las sanciones aplicables según la clase de falta cometida son:\n\n* **Faltas Leves:** **Amonestación escrita** (comunicación escrita dirigida al estudiante, según el Artículo 58°).\n* **Faltas Graves:** **Suspensión temporal**.\n* **Faltas Muy Graves:** **Expulsión**.\n\n*Nota:* La imposición de cualquier sanción disciplinaria queda registrada en el **Expediente del estudiante**.",
+    "tiempo_total_ms": 11776.007100000243,
+    "tiempo_busqueda_ms": 3104.0,
+    "tiempo_generacion_ms": 8672.007100000243,
+    "tokens_totales": 313,
+    "citas": [
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 53°: FALTAS LEVES",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 55°: FALTAS MUY GRAVES",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 1.0
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "ARTÍCULO 57°: CLASES DE SANCIONES",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.922
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 50º: Faltas muy graves",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.883
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 49º: Faltas graves",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.849
+      },
+      {
+        "documento": "REGLAMENTO DE GRADOS Y TÍTULOS",
+        "articulo_o_seccion": "ART. 52°: Clases de sanciones",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTOGRADOSYTITULOS.pdf",
+        "similitud": 0.829
+      },
+      {
+        "documento": "REGLAMENTO DE COBRANZA",
+        "articulo_o_seccion": "ARTÍCULO 14°:",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/cobranzas2026.pdf",
+        "similitud": 0.757
+      },
+      {
+        "documento": "REGLAMENTO DEL ESTUDIANTES",
+        "articulo_o_seccion": "REGLAMENTO DEL ESTUDIANTES > RESOLUCIÓN DE DIRECTORIO N° 124-2025/PD-USS (Parte 2/2)",
+        "url_publica": "https://www.uss.edu.pe/uss/TransparenciaDoc/RegEstudiantes/REGLAMENTO%20DEL%20ESTUDIANTE.pdf",
+        "similitud": 0.618
+      }
+    ]
+  }
+]

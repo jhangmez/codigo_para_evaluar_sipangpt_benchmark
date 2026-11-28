@@ -743,3 +743,127 @@ def test_zeroshot_ablation_pipeline(tmp_path: Path) -> None:
     md_text = tab_file.read_text(encoding="utf-8")
     assert "Descomposición Matemática" in md_text
     assert "+50.00 pp" in md_text
+
+
+def test_heldout_25_schema_and_two_way_reporting(tmp_path: Path) -> None:
+    from dataclasses import dataclass
+    from typing import Dict, List
+    from sipangpt_eval.clients.gemini_zeroshot import GeminiZeroShotClient
+    from sipangpt_eval.core.runner import SingleModelRunner
+    from sipangpt_eval.reporting.charts import generate_ablation_reports_and_charts
+    from sipangpt_eval.reporting.excel_generator import generate_ablation_excel
+    from sipangpt_eval.schemas.benchmark import ModuleCategory, TurnType
+
+    heldout_path = Path("data/ground_truth/benchmark_heldout_25.jsonl")
+    cases = load_local_benchmark_cases(heldout_path)
+    assert len(cases) == 25
+
+    mod_counts: Dict[ModuleCategory, int] = {}
+    for c in cases:
+        mod_counts[c.modulo] = mod_counts.get(c.modulo, 0) + 1
+        assert c.conversacion_completa is not None
+        assert c.conversacion_completa[0].role == "system"
+    assert len(mod_counts) == 5
+    assert all(cnt == 5 for cnt in mod_counts.values())
+    assert sum(1 for c in cases if c.tipo == TurnType.MONOTURNO) == 17
+    assert sum(1 for c in cases if c.tipo == TurnType.MULTITURNO) == 8
+
+    # Seleccionar 1 caso por cada uno de los 5 módulos para validar flujo 2-vías en tmp_path
+    sample_5 = [next(c for c in cases if c.modulo == mod) for mod in ModuleCategory]
+
+    rag_dir = tmp_path / "heldout_mock"
+    runner = BenchmarkRunner(
+        LocalGemmaClient(api_url=""),
+        SipanRAGClient(api_url=""),
+        results_dir=rag_dir,
+        inter_case_delay_s=0.0,
+    )
+    _, rag_outs = runner.run_benchmark(
+        sample_5,
+        resume=False,
+        only_rag=True,
+        allow_missing_gemma=True,
+    )
+    assert (rag_dir / "run_sipan_stair_rag.json").exists()
+    assert not (rag_dir / "run_gemma4_finetuned.json").exists()
+
+    zs_runner = SingleModelRunner(
+        GeminiZeroShotClient(api_key="", model_name="gemini-4-hydrogen"),
+        results_dir=rag_dir,
+        output_filename="run_gemini_zeroshot.json",
+        inter_case_delay_s=0.0,
+    )
+    zs_outs = zs_runner.run(sample_5, resume=False)
+
+    @dataclass
+    class DummyResp:
+        output_text: str
+        status: str = "completed"
+
+    verdicts: List[str] = []
+    for _ in sample_5:
+        verdicts.append(
+            JudgeEvaluationOutput(
+                analisis_comparativo="Zero-Shot omite datos internos.",
+                omisiones_o_errores="Faltan datos oficiales.",
+                alucinacion_detectada=True,
+                veredicto=ScoreCategory.INCORRECTA,
+            ).model_dump_json()
+        )
+        verdicts.append(
+            JudgeEvaluationOutput(
+                analisis_comparativo="RAG cubre todo.",
+                omisiones_o_errores="Ninguna.",
+                alucinacion_detectada=False,
+                veredicto=ScoreCategory.CORRECTA,
+            ).model_dump_json()
+        )
+
+    scorer = OpenAIBenchmarkScorer(
+        api_key="test-key",
+        base_url="https://example.invalid/openai/v1",
+        model_name="gpt-6.2-astra",
+    )
+    assert scorer._client is not None
+    it = iter(verdicts)
+    with patch.object(
+        scorer._client.responses,
+        "create",
+        side_effect=lambda **_kw: DummyResp(output_text=next(it)),
+    ):
+        eval_cases, metrics = scorer.evaluate_heldout(
+            cases=sample_5,
+            zeroshot_outputs=zs_outs,
+            rag_outputs=rag_outs,
+            gemma_outputs=None,
+            cache_file_path=rag_dir / "heldout_judge_cache.json",
+            sleep_seconds=0.0,
+        )
+
+    assert metrics.exactitud_finetuned_pct is None
+    assert metrics.exactitud_zeroshot_pct == 0.0
+    assert metrics.exactitud_rag_pct == 100.0
+    assert metrics.ganancia_rag_sobre_mismo_modelo_pp == 100.0
+
+    excel_file = rag_dir / "matriz_heldout_ciego.xlsx"
+    generate_ablation_excel(eval_cases, metrics, output_path=excel_file)
+    assert excel_file.exists()
+
+    acc_file = tmp_path / "figures" / "heldout_exactitud.png"
+    lat_file = tmp_path / "figures" / "heldout_latencia.png"
+    tab_file = tmp_path / "tables" / "tabla_heldout.md"
+    generate_ablation_reports_and_charts(
+        metrics,
+        eval_cases,
+        accuracy_path=acc_file,
+        latency_path=lat_file,
+        table_path=tab_file,
+        judge_name="gpt-6.2-astra (Azure OpenAI)",
+        title_prefix="Evaluación Ciega Held-Out por Módulo Académico",
+    )
+    assert acc_file.exists()
+    assert lat_file.exists()
+    assert tab_file.exists()
+    md_text = tab_file.read_text(encoding="utf-8")
+    assert "Evaluación Ciega *Held-Out* (2 Vías" in md_text
+    assert "+100.00 pp" in md_text

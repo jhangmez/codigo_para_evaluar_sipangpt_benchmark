@@ -267,24 +267,28 @@ def generate_ablation_excel(
         {"Métrica": "Latencia Media Zero-Shot (ms)", "Valor": metrics.latencia_media_zeroshot_ms},
     ]
 
-    if metrics.exactitud_finetuned_pct is not None and metrics.exactitud_rag_pct is not None:
-        rows_metrics.extend(
-            [
-                {"Métrica": "Exactitud Rama A: Gemma-4 Fine-Tuned (%)", "Valor": f"{metrics.exactitud_finetuned_pct:.2f}%"},
-                {"Métrica": "Exactitud Rama B: Sipán-STAIR RAG (%)", "Valor": f"{metrics.exactitud_rag_pct:.2f}%"},
-                {
-                    "Métrica": "Aporte Neto Sipán-STAIR sobre mismo modelo base (pp)",
-                    "Valor": f"{metrics.ganancia_rag_sobre_mismo_modelo_pp:+.2f} pp"
-                    if metrics.ganancia_rag_sobre_mismo_modelo_pp is not None
-                    else "-",
-                },
-                {
-                    "Métrica": "Diferencia Capacidad Modelo Base sin RAG vs Rama A (pp)",
-                    "Valor": f"{metrics.ganancia_modelo_base_sin_rag_pp:+.2f} pp"
-                    if metrics.ganancia_modelo_base_sin_rag_pp is not None
-                    else "-",
-                },
-            ]
+    if metrics.exactitud_finetuned_pct is not None:
+        rows_metrics.append(
+            {"Métrica": "Exactitud Rama A: Gemma-4 Fine-Tuned (%)", "Valor": f"{metrics.exactitud_finetuned_pct:.2f}%"}
+        )
+    if metrics.exactitud_rag_pct is not None:
+        rows_metrics.append(
+            {"Métrica": "Exactitud Rama B: Sipán-STAIR RAG (%)", "Valor": f"{metrics.exactitud_rag_pct:.2f}%"}
+        )
+        rows_metrics.append(
+            {
+                "Métrica": "Aporte Neto Sipán-STAIR sobre mismo modelo base (pp)",
+                "Valor": f"{metrics.ganancia_rag_sobre_mismo_modelo_pp:+.2f} pp"
+                if metrics.ganancia_rag_sobre_mismo_modelo_pp is not None
+                else "-",
+            }
+        )
+    if metrics.exactitud_finetuned_pct is not None and metrics.ganancia_modelo_base_sin_rag_pp is not None:
+        rows_metrics.append(
+            {
+                "Métrica": "Diferencia Capacidad Modelo Base sin RAG vs Rama A (pp)",
+                "Valor": f"{metrics.ganancia_modelo_base_sin_rag_pp:+.2f} pp",
+            }
         )
 
     df_metrics = pd.DataFrame(rows_metrics)

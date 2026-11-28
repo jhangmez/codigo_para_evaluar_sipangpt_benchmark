@@ -58,6 +58,24 @@ app = typer.Typer(
 console = Console(legacy_windows=False) if sys.platform == "win32" else Console()
 
 
+def _resolve_benchmark_cases(benchmark_file: str = "") -> List[BenchmarkCase]:
+    """Carga el banco de casos indicado o usa benchmark_test_50.jsonl por defecto."""
+    if benchmark_file:
+        target_path: Path = Path(benchmark_file)
+        if not target_path.is_absolute() and not target_path.exists():
+            candidate: Path = settings.ground_truth_dir / benchmark_file
+            if candidate.exists():
+                target_path = candidate
+        return load_local_benchmark_cases(target_path)
+
+    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
+    return (
+        load_local_benchmark_cases(local_jsonl)
+        if local_jsonl.exists()
+        else load_or_generate_test_benchmark()
+    )
+
+
 @app.command()
 def extract() -> None:
     """Extrae y genera el conjunto de prueba oficial de 50 preguntas (Ground Truth)."""
@@ -100,14 +118,17 @@ def run(
         str,
         typer.Option(help="Subdirectorio destino en data/results/ (ej. 'tanda_6' o '' para raíz)"),
     ] = "",
+    benchmark_file: Annotated[
+        str,
+        typer.Option(help="Ruta opcional a JSONL alternativo (ej. 'data/ground_truth/benchmark_heldout_25.jsonl')"),
+    ] = "",
+    allow_missing_gemma: Annotated[
+        bool,
+        typer.Option(help="Permite ejecutar --only-rag sin requerir run_gemma4_finetuned.json previo"),
+    ] = False,
 ) -> Tuple[List[InferenceOutput], List[InferenceOutput]]:
     """Ejecuta inferencia en Gemma-4 Fine-Tuned y/o Sipán-STAIR RAG."""
-    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
-    cases: List[BenchmarkCase] = (
-        load_local_benchmark_cases(local_jsonl)
-        if local_jsonl.exists()
-        else load_or_generate_test_benchmark()
-    )
+    cases: List[BenchmarkCase] = _resolve_benchmark_cases(benchmark_file)
     if limit is not None:
         cases = cases[: max(1, limit)]
 
@@ -141,10 +162,12 @@ def run(
         only_rag=only_rag,
         refresh_multiturno=refresh_multiturno,
         save_checkpoints=save_checkpoints,
+        allow_missing_gemma=allow_missing_gemma,
     )
     console.print("[bold green][OK] Inferencia completada con éxito.[/bold green]")
     if save_checkpoints:
-        console.print(f"-> Outputs Gemma-4: {target_results_dir / 'run_gemma4_finetuned.json'}")
+        if not (only_rag and allow_missing_gemma and not (target_results_dir / "run_gemma4_finetuned.json").exists()):
+            console.print(f"-> Outputs Gemma-4: {target_results_dir / 'run_gemma4_finetuned.json'}")
         console.print(f"-> Outputs RAG: {target_results_dir / 'run_sipan_stair_rag.json'}")
     return outs_ft, outs_rag
 
@@ -254,6 +277,10 @@ def evaluate_openai(
         "tanda_5",
         help="Subdirectorio destino para guardar resultados, gráficos y tablas de la recalificación",
     ),
+    benchmark_file: str = typer.Option(
+        "",
+        help="Ruta opcional a JSONL alternativo",
+    ),
 ) -> Tuple[List[EvaluatedPair], BenchmarkSummaryMetrics]:
     """Recalifica salidas de inferencia existentes con juez independiente OpenAI/Azure (evaluación ciega sin re-inferencia)."""
     src_res_dir: Path = settings.results_dir / source_dir if source_dir else settings.results_dir
@@ -263,7 +290,7 @@ def evaluate_openai(
     console.print(
         f"[bold blue]Cargando banco local y salidas persistidas desde '{src_res_dir}' (sin re-inferencia)...[/bold blue]"
     )
-    cases: List[BenchmarkCase] = load_local_benchmark_cases()
+    cases: List[BenchmarkCase] = _resolve_benchmark_cases(benchmark_file)
     outs_ft, outs_rag = BenchmarkRunner.load_saved_outputs(src_res_dir)
 
     if sub_res_dir != src_res_dir:
@@ -426,14 +453,13 @@ def run_ablation(
         str,
         typer.Option(help="Nivel de razonamiento ('minimal', 'low', 'medium', 'high')"),
     ] = "",
+    benchmark_file: Annotated[
+        str,
+        typer.Option(help="Ruta opcional a JSONL alternativo (ej. 'data/ground_truth/benchmark_heldout_25.jsonl')"),
+    ] = "",
 ) -> List[InferenceOutput]:
     """Ejecuta corrida de ablación de control Zero-Shot (modelo base Gemini SIN RAG)."""
-    local_jsonl: Path = settings.ground_truth_dir / "benchmark_test_50.jsonl"
-    cases: List[BenchmarkCase] = (
-        load_local_benchmark_cases(local_jsonl)
-        if local_jsonl.exists()
-        else load_or_generate_test_benchmark()
-    )
+    cases: List[BenchmarkCase] = _resolve_benchmark_cases(benchmark_file)
     if limit is not None:
         cases = cases[: max(1, limit)]
 
@@ -487,6 +513,10 @@ def evaluate_ablation(
         str,
         typer.Option(help="Subdirectorio destino para cache, Excel, figuras y tabla Markdown"),
     ] = "ablacion_zeroshot",
+    benchmark_file: Annotated[
+        str,
+        typer.Option(help="Ruta opcional a JSONL alternativo"),
+    ] = "",
 ) -> Tuple[List[AblationEvaluatedCase], AblationSummaryMetrics]:
     """Evalúa ciegamente la corrida Zero-Shot con OpenAI/Azure y genera el contraste ceteris paribus."""
     src_ablation_dir: Path = settings.results_dir / ablation_dir if ablation_dir else settings.results_dir
@@ -496,7 +526,7 @@ def evaluate_ablation(
     out_res_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
     out_res_dir.mkdir(parents=True, exist_ok=True)
 
-    cases: List[BenchmarkCase] = load_local_benchmark_cases()
+    cases: List[BenchmarkCase] = _resolve_benchmark_cases(benchmark_file)
     zeroshot_outputs: List[InferenceOutput] = SingleModelRunner.load_saved_output(
         src_ablation_dir / "run_gemini_zeroshot.json"
     )
@@ -587,6 +617,141 @@ def evaluate_ablation(
         console.print(table)
 
     console.print(f"[bold green][OK] Cache de ablación guardado en:[/bold green] {cache_path}")
+    console.print(f"[bold green][OK] Matriz Excel generada:[/bold green] {excel_path}")
+    console.print(f"[bold green][OK] Gráficos 300 DPI en:[/bold green] {sub_fig_dir}")
+    console.print(f"[bold green][OK] Tabla Markdown en:[/bold green] {tab_path}")
+    return evaluated_cases, metrics
+
+
+@app.command(name="evaluate-heldout")
+def evaluate_heldout(
+    benchmark_file: Annotated[
+        str,
+        typer.Option(help="Ruta al banco Held-Out JSONL"),
+    ] = "data/ground_truth/benchmark_heldout_25.jsonl",
+    results_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio en data/results/ con las salidas del Held-Out"),
+    ] = "heldout_ciego",
+    output_dir: Annotated[
+        str,
+        typer.Option(help="Subdirectorio destino para cache, Excel, figuras y tabla Markdown"),
+    ] = "heldout_ciego",
+) -> Tuple[List[AblationEvaluatedCase], AblationSummaryMetrics]:
+    """Evalúa ciegamente el Held-Out virgen (2 vías: Zero-Shot vs RAG, o 3 vías si existe FT)."""
+    res_dir: Path = settings.results_dir / results_dir if results_dir else settings.results_dir
+    out_res_dir: Path = settings.results_dir / output_dir if output_dir else settings.results_dir
+    out_res_dir.mkdir(parents=True, exist_ok=True)
+
+    cases: List[BenchmarkCase] = _resolve_benchmark_cases(benchmark_file)
+    zeroshot_outputs: List[InferenceOutput] = SingleModelRunner.load_saved_output(
+        res_dir / "run_gemini_zeroshot.json"
+    )
+    rag_outputs: List[InferenceOutput] = SingleModelRunner.load_saved_output(
+        res_dir / "run_sipan_stair_rag.json"
+    )
+    ft_path: Path = res_dir / "run_gemma4_finetuned.json"
+    gemma_outputs: Optional[List[InferenceOutput]] = (
+        SingleModelRunner.load_saved_output(ft_path) if ft_path.exists() else None
+    )
+
+    modelo_base: str = (
+        zeroshot_outputs[0].modelo_nombre.removesuffix("-ZeroShot")
+        if zeroshot_outputs
+        else settings.gemini_zeroshot_model_name
+    )
+
+    scorer = OpenAIBenchmarkScorer()
+    arms_desc: str = "3 vías (FT + Zero-Shot + RAG)" if gemma_outputs is not None else "2 vías (Zero-Shot + RAG)"
+    console.print(
+        f"[bold yellow]Iniciando evaluación ciega Held-Out [{arms_desc}] "
+        f"con Juez '{scorer.model_name}'...[/bold yellow]"
+    )
+    cache_path: Path = out_res_dir / "heldout_judge_cache.json"
+    evaluated_cases, metrics = scorer.evaluate_heldout(
+        cases=cases,
+        zeroshot_outputs=zeroshot_outputs,
+        rag_outputs=rag_outputs,
+        gemma_outputs=gemma_outputs,
+        cache_file_path=cache_path,
+        modelo_base=modelo_base,
+    )
+
+    excel_path: Path = out_res_dir / "matriz_heldout_ciego.xlsx"
+    generate_ablation_excel(evaluated_cases, metrics, output_path=excel_path)
+
+    sub_fig_dir: Path = settings.figures_dir / output_dir if output_dir else settings.figures_dir
+    sub_tab_dir: Path = settings.tables_dir / output_dir if output_dir else settings.tables_dir
+    sub_fig_dir.mkdir(parents=True, exist_ok=True)
+    sub_tab_dir.mkdir(parents=True, exist_ok=True)
+
+    acc_path: Path = sub_fig_dir / "heldout_exactitud_comparada.png"
+    lat_path: Path = sub_fig_dir / "heldout_latencia_boxplots.png"
+    tab_path: Path = sub_tab_dir / "tabla_heldout_ciego.md"
+
+    generate_ablation_reports_and_charts(
+        metrics,
+        evaluated_cases,
+        accuracy_path=acc_path,
+        latency_path=lat_path,
+        table_path=tab_path,
+        judge_name=f"{scorer.model_name} (Azure OpenAI)",
+        judge_label=(
+            f"Juez LLM Independiente {scorer.model_name} "
+            "(Azure OpenAI; Zheng et al., 2023; Gu et al., 2026)"
+        ),
+        title_prefix="Evaluación Ciega Held-Out por Módulo Académico",
+        latency_title="Latencia Media de Inferencia por Módulo — Held-Out Ciego (Segundos)",
+    )
+
+    table = Table(title=f"Resumen Evaluación Ciega Held-Out ({scorer.model_name})")
+    table.add_column("Métrica", style="cyan", no_wrap=True)
+    if metrics.exactitud_finetuned_pct is not None:
+        table.add_column("Rama A: Gemma-4 FT", style="magenta")
+    table.add_column(f"Control: {modelo_base} (Sin RAG)", style="yellow")
+    table.add_column("Rama B: Sipán-STAIR RAG", style="green")
+
+    if metrics.exactitud_finetuned_pct is not None:
+        table.add_row(
+            "Exactitud Global (%)",
+            f"{metrics.exactitud_finetuned_pct:.2f}%",
+            f"{metrics.exactitud_zeroshot_pct:.2f}%",
+            f"{(metrics.exactitud_rag_pct or 0.0):.2f}%",
+        )
+        table.add_row(
+            "Alucinaciones Explícitas",
+            str(metrics.alucinaciones_explicitas_finetuned_count),
+            str(metrics.alucinaciones_explicitas_zeroshot_count),
+            str(metrics.alucinaciones_explicitas_rag_count),
+        )
+        table.add_row(
+            "Latencia Media (ms)",
+            f"{(metrics.latencia_media_finetuned_ms or 0.0):.2f} ms",
+            f"{metrics.latencia_media_zeroshot_ms:.2f} ms",
+            f"{(metrics.latencia_media_rag_ms or 0.0):.2f} ms",
+        )
+    else:
+        table.add_row(
+            "Exactitud Global (%)",
+            f"{metrics.exactitud_zeroshot_pct:.2f}%",
+            f"{(metrics.exactitud_rag_pct or 0.0):.2f}%",
+        )
+        table.add_row(
+            "Alucinaciones Explícitas",
+            str(metrics.alucinaciones_explicitas_zeroshot_count),
+            str(metrics.alucinaciones_explicitas_rag_count),
+        )
+        table.add_row(
+            "Latencia Media (ms)",
+            f"{metrics.latencia_media_zeroshot_ms:.2f} ms",
+            f"{(metrics.latencia_media_rag_ms or 0.0):.2f} ms",
+        )
+    console.print(table)
+    console.print(
+        f"[bold cyan]Aporte neto de Sipán-STAIR sobre {modelo_base} en Held-Out:[/bold cyan] "
+        f"{(metrics.ganancia_rag_sobre_mismo_modelo_pp or 0.0):+.2f} pp"
+    )
+    console.print(f"[bold green][OK] Cache Held-Out guardado en:[/bold green] {cache_path}")
     console.print(f"[bold green][OK] Matriz Excel generada:[/bold green] {excel_path}")
     console.print(f"[bold green][OK] Gráficos 300 DPI en:[/bold green] {sub_fig_dir}")
     console.print(f"[bold green][OK] Tabla Markdown en:[/bold green] {tab_path}")

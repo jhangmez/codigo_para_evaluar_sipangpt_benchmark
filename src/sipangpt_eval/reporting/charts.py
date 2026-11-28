@@ -120,10 +120,11 @@ def generate_accuracy_chart(
         palette=palette,
     )
 
+    n_cases: int = len(pairs)
     chart_title: str = (
-        f"Exactitud Fáctica Comparada por Módulo Académico\n(50 Preguntas — Juez: {judge_name})"
+        f"Exactitud Fáctica Comparada por Módulo Académico\n({n_cases} Preguntas — Juez: {judge_name})"
         if judge_name
-        else "Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas)"
+        else f"Exactitud Fáctica Comparada por Módulo Académico ({n_cases} Preguntas)"
     )
     plt.title(
         chart_title,
@@ -509,8 +510,9 @@ def generate_ablation_accuracy_chart(
     output_path: Path = settings.figures_dir / "ablacion_zeroshot" / "ablacion_exactitud_comparada.png",
     modelo_base: str = "gemini-4-hydrogen",
     judge_name: str = "",
+    title_prefix: str = "Ablación Ceteris Paribus por Módulo Académico",
 ) -> None:
-    """Genera gráfico comparativo 3-vías (Rama A, Control Zero-Shot, Rama B) por módulo a 300 DPI."""
+    """Genera gráfico comparativo (1, 2 o 3 vías) por módulo a 300 DPI."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     mod_order: List[str] = [
@@ -526,10 +528,9 @@ def generate_ablation_accuracy_chart(
         ScoreCategory.INCORRECTA: 0.0,
     }
 
-    has_baseline: bool = all(
-        item.score_finetuned is not None and item.score_rag is not None
-        for item in evaluated_cases
-    )
+    has_ft: bool = bool(evaluated_cases) and all(item.score_finetuned is not None for item in evaluated_cases)
+    has_rag: bool = bool(evaluated_cases) and all(item.score_rag is not None for item in evaluated_cases)
+    num_series: int = 1 + int(has_ft) + int(has_rag)
 
     mod_scores_ft: Dict[str, List[float]] = {}
     mod_scores_zs: Dict[str, List[float]] = {}
@@ -542,20 +543,21 @@ def generate_ablation_accuracy_chart(
             mod_scores_zs[mod_name] = []
             mod_scores_rag[mod_name] = []
         mod_scores_zs[mod_name].append(pts_map[item.score_zeroshot])
-        if has_baseline and item.score_finetuned is not None and item.score_rag is not None:
+        if has_ft and item.score_finetuned is not None:
             mod_scores_ft[mod_name].append(pts_map[item.score_finetuned])
+        if has_rag and item.score_rag is not None:
             mod_scores_rag[mod_name].append(pts_map[item.score_rag])
 
     zs_label: str = f"{modelo_base} (Sin RAG)"
     mod_data: List[Dict[str, str | float]] = []
     active_mods: List[str] = [m for m in mod_order if m in mod_scores_zs]
     for mod in active_mods:
-        if has_baseline:
+        if has_ft:
             pct_ft: float = (sum(mod_scores_ft[mod]) / len(mod_scores_ft[mod])) * 100.0
             mod_data.append({"Módulo": mod, "Configuración": "Gemma-4 Fine-Tuned", "Exactitud (%)": round(pct_ft, 1)})
         pct_zs: float = (sum(mod_scores_zs[mod]) / len(mod_scores_zs[mod])) * 100.0
         mod_data.append({"Módulo": mod, "Configuración": zs_label, "Exactitud (%)": round(pct_zs, 1)})
-        if has_baseline:
+        if has_rag:
             pct_rag: float = (sum(mod_scores_rag[mod]) / len(mod_scores_rag[mod])) * 100.0
             mod_data.append({"Módulo": mod, "Configuración": "Sipán-STAIR (RAG)", "Exactitud (%)": round(pct_rag, 1)})
 
@@ -579,10 +581,11 @@ def generate_ablation_accuracy_chart(
         palette=palette,
     )
 
+    n_cases: int = len(evaluated_cases)
     chart_title: str = (
-        f"Ablación Ceteris Paribus por Módulo Académico\n(50 Preguntas — Juez: {judge_name})"
+        f"{title_prefix}\n({n_cases} Preguntas — Juez: {judge_name})"
         if judge_name
-        else "Ablación Ceteris Paribus por Módulo Académico (50 Preguntas)"
+        else f"{title_prefix} ({n_cases} Preguntas)"
     )
     plt.title(
         chart_title,
@@ -595,7 +598,7 @@ def generate_ablation_accuracy_chart(
     plt.xlim(0, 114)
 
     _apply_es_bar_formatting(ax, decimals=1, suffix="%")
-    _place_top_legend(ax, ncol=3 if has_baseline else 1)
+    _place_top_legend(ax, ncol=num_series)
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
@@ -606,8 +609,9 @@ def generate_ablation_latency_chart(
     evaluated_cases: Sequence[AblationEvaluatedCase],
     output_path: Path = settings.figures_dir / "ablacion_zeroshot" / "ablacion_latencia_boxplots.png",
     modelo_base: str = "gemini-4-hydrogen",
+    title_text: str = "Latencia Media de Inferencia por Módulo Académico — Ablación (Segundos)",
 ) -> None:
-    """Genera gráfico comparativo de latencia media (s) por módulo en la ablación a 300 DPI."""
+    """Genera gráfico comparativo de latencia media (s) por módulo (1, 2 o 3 vías) a 300 DPI."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     mod_order: List[str] = [
@@ -618,10 +622,9 @@ def generate_ablation_latency_chart(
         "Normativa y Trámites",
     ]
 
-    has_baseline: bool = all(
-        item.latencia_finetuned_ms is not None and item.latencia_rag_ms is not None
-        for item in evaluated_cases
-    )
+    has_ft: bool = bool(evaluated_cases) and all(item.latencia_finetuned_ms is not None for item in evaluated_cases)
+    has_rag: bool = bool(evaluated_cases) and all(item.latencia_rag_ms is not None for item in evaluated_cases)
+    num_series: int = 1 + int(has_ft) + int(has_rag)
 
     mod_lat_ft: Dict[str, List[float]] = {}
     mod_lat_zs: Dict[str, List[float]] = {}
@@ -634,20 +637,21 @@ def generate_ablation_latency_chart(
             mod_lat_zs[mod_name] = []
             mod_lat_rag[mod_name] = []
         mod_lat_zs[mod_name].append(item.inferencia_zeroshot.tiempo_total_ms / 1000.0)
-        if has_baseline and item.latencia_finetuned_ms is not None and item.latencia_rag_ms is not None:
+        if has_ft and item.latencia_finetuned_ms is not None:
             mod_lat_ft[mod_name].append(item.latencia_finetuned_ms / 1000.0)
+        if has_rag and item.latencia_rag_ms is not None:
             mod_lat_rag[mod_name].append(item.latencia_rag_ms / 1000.0)
 
     zs_label: str = f"{modelo_base} (Sin RAG)"
     mod_data: List[Dict[str, str | float]] = []
     active_mods: List[str] = [m for m in mod_order if m in mod_lat_zs]
     for mod in active_mods:
-        if has_baseline:
+        if has_ft:
             sec_ft: float = sum(mod_lat_ft[mod]) / len(mod_lat_ft[mod])
             mod_data.append({"Módulo": mod, "Configuración": "Gemma-4 Fine-Tuned", "Latencia (s)": round(sec_ft, 1)})
         sec_zs: float = sum(mod_lat_zs[mod]) / len(mod_lat_zs[mod])
         mod_data.append({"Módulo": mod, "Configuración": zs_label, "Latencia (s)": round(sec_zs, 1)})
-        if has_baseline:
+        if has_rag:
             sec_rag: float = sum(mod_lat_rag[mod]) / len(mod_lat_rag[mod])
             mod_data.append({"Módulo": mod, "Configuración": "Sipán-STAIR (RAG)", "Latencia (s)": round(sec_rag, 1)})
 
@@ -672,7 +676,7 @@ def generate_ablation_latency_chart(
     )
 
     plt.title(
-        "Latencia Media de Inferencia por Módulo Académico — Ablación (Segundos)",
+        title_text,
         fontsize=13,
         fontweight="bold",
         pad=34,
@@ -684,7 +688,7 @@ def generate_ablation_latency_chart(
     plt.xlim(0, max(max_lat * 1.18, 15.0))
 
     _apply_es_bar_formatting(ax, decimals=1, suffix="s")
-    _place_top_legend(ax, ncol=3 if has_baseline else 1)
+    _place_top_legend(ax, ncol=num_series)
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
@@ -727,13 +731,16 @@ def generate_ablation_markdown_table(
         "Biblioteca Virtual",
         "Normativa y Trámites",
     ]
-    has_baseline: bool = (
+    has_ft: bool = (
         metrics.exactitud_finetuned_pct is not None
-        and metrics.exactitud_rag_pct is not None
-        and all(item.score_finetuned is not None and item.score_rag is not None for item in evaluated_cases)
+        and all(item.score_finetuned is not None for item in evaluated_cases)
+    )
+    has_rag: bool = (
+        metrics.exactitud_rag_pct is not None
+        and all(item.score_rag is not None for item in evaluated_cases)
     )
 
-    if has_baseline:
+    if has_ft and has_rag:
         assert metrics.exactitud_finetuned_pct is not None
         assert metrics.exactitud_rag_pct is not None
         assert metrics.latencia_media_finetuned_ms is not None
@@ -818,6 +825,63 @@ def generate_ablation_markdown_table(
 - **Efecto aislado de capacidad del modelo base sin RAG (`{metrics.modelo_base}` Zero-Shot vs Rama A)**: `{delta_base:+.2f} pp` (`{metrics.exactitud_zeroshot_pct:.2f}%` vs `{metrics.exactitud_finetuned_pct:.2f}%`).
 - **Aporte causal aislado del mecanismo Sipán-STAIR RAG sobre exactamente el mismo modelo base (`{metrics.modelo_base}`)**: **`{delta_rag:+.2f} pp`** (`{metrics.exactitud_rag_pct:.2f}%` vs `{metrics.exactitud_zeroshot_pct:.2f}%`).
 """
+    elif has_rag:
+        assert metrics.exactitud_rag_pct is not None
+        assert metrics.latencia_media_rag_ms is not None
+        assert metrics.alucinaciones_explicitas_rag_count is not None
+
+        c_rag = sum(1 for item in evaluated_cases if item.score_rag == ScoreCategory.CORRECTA)
+        p_rag = sum(1 for item in evaluated_cases if item.score_rag == ScoreCategory.PARCIAL)
+        i_rag = sum(1 for item in evaluated_cases if item.score_rag == ScoreCategory.INCORRECTA)
+
+        rag_mono_pct = (
+            (sum(pts_map[item.score_rag] for item in mono_items if item.score_rag) / len(mono_items)) * 100.0
+            if mono_items
+            else 0.0
+        )
+        rag_multi_pct = (
+            (sum(pts_map[item.score_rag] for item in multi_items if item.score_rag) / len(multi_items)) * 100.0
+            if multi_items
+            else 0.0
+        )
+        delta_rag = metrics.ganancia_rag_sobre_mismo_modelo_pp or round(
+            metrics.exactitud_rag_pct - metrics.exactitud_zeroshot_pct, 2
+        )
+
+        mod_rows_2w: List[str] = []
+        for mod in mod_order:
+            mod_items = [item for item in evaluated_cases if item.caso.modulo.value == mod]
+            if not mod_items:
+                continue
+            m_zs = (sum(pts_map[item.score_zeroshot] for item in mod_items) / len(mod_items)) * 100.0
+            m_rag = (sum(pts_map[item.score_rag] for item in mod_items if item.score_rag) / len(mod_items)) * 100.0
+            mod_rows_2w.append(
+                f"| **{mod}** ({len(mod_items)}) | {m_zs:.2f}% | {m_rag:.2f}% | {m_rag - m_zs:+.2f} pp |"
+            )
+
+        mod_table_2w: str = "\n".join(mod_rows_2w)
+        md_content = f"""# Evaluación Ciega *Held-Out* (2 Vías — Mismo Modelo Base)
+
+## Matriz Comparativa Global — {judge_label}
+
+| Métrica / Dimensión | Control: `{metrics.modelo_base}` Sin RAG | Rama B: Sipán-STAIR RAG (`{metrics.modelo_base}`) | Aporte Neto RAG (*ceteris paribus*) |
+| :--- | :---: | :---: | :---: |
+| **Total de Casos Evaluados** | {metrics.total_preguntas} | {metrics.total_preguntas} | - |
+| **Correctas (C - 1.0 pt)** | {metrics.correctas_zeroshot} ({metrics.correctas_zeroshot / total * 100:.1f}%) | {c_rag} ({c_rag / total * 100:.1f}%) | {(c_rag - metrics.correctas_zeroshot) / total * 100:+.1f}% |
+| **Parciales (P - 0.5 pt)** | {metrics.parciales_zeroshot} ({metrics.parciales_zeroshot / total * 100:.1f}%) | {p_rag} ({p_rag / total * 100:.1f}%) | {(p_rag - metrics.parciales_zeroshot) / total * 100:+.1f}% |
+| **Incorrectas (I - 0.0 pt)** | {metrics.incorrectas_zeroshot} ({metrics.incorrectas_zeroshot / total * 100:.1f}%) | {i_rag} ({i_rag / total * 100:.1f}%) | {(i_rag - metrics.incorrectas_zeroshot) / total * 100:+.1f}% |
+| **Alucinaciones Explícitas (`alucinacion_detectada`)** | {metrics.alucinaciones_explicitas_zeroshot_count}/{metrics.total_preguntas} ({metrics.alucinaciones_explicitas_zeroshot_count / total * 100:.1f}%) | {metrics.alucinaciones_explicitas_rag_count}/{metrics.total_preguntas} ({metrics.alucinaciones_explicitas_rag_count / total * 100:.1f}%) | {metrics.alucinaciones_explicitas_rag_count - metrics.alucinaciones_explicitas_zeroshot_count:+d} casos |
+| **Exactitud Monoturno ({len(mono_items)})** | {zs_mono_pct:.2f}% | {rag_mono_pct:.2f}% | {rag_mono_pct - zs_mono_pct:+.2f} pp |
+| **Exactitud Multiturno ({len(multi_items)})** | {zs_multi_pct:.2f}% | {rag_multi_pct:.2f}% | {rag_multi_pct - zs_multi_pct:+.2f} pp |
+| **Exactitud Global Ponderada (%)** | **{metrics.exactitud_zeroshot_pct:.2f}%** | **{metrics.exactitud_rag_pct:.2f}%** | **{delta_rag:+.2f} pp** |
+| **Latencia Media por Consulta** | {metrics.latencia_media_zeroshot_ms / 1000.0:.2f} s | {metrics.latencia_media_rag_ms / 1000.0:.2f} s | {(metrics.latencia_media_rag_ms - metrics.latencia_media_zeroshot_ms) / 1000.0:+.2f} s |
+
+## Desglose por Módulo Académico
+
+| Módulo Académico (n) | Control (`{metrics.modelo_base}` Sin RAG) | Rama B (RAG) | Aporte Neto RAG |
+| :--- | :---: | :---: | :---: |
+{mod_table_2w}
+"""
     else:
         md_content = f"""# Control de Ablación Zero-Shot ({metrics.modelo_base} Sin RAG)
 
@@ -848,18 +912,22 @@ def generate_ablation_reports_and_charts(
     table_path: Path = settings.tables_dir / "ablacion_zeroshot" / "tabla_ablacion_ceteris_paribus.md",
     judge_name: str = "",
     judge_label: str = "Juez LLM Independiente gpt-6.2-astra (Azure OpenAI; Zheng et al., 2023; Gu et al., 2026)",
+    title_prefix: str = "Ablación Ceteris Paribus por Módulo Académico",
+    latency_title: str = "Latencia Media de Inferencia por Módulo Académico — Ablación (Segundos)",
 ) -> None:
-    """Genera todos los artefactos visuales (300 DPI) y tabla Markdown del control de ablación."""
+    """Genera todos los artefactos visuales (300 DPI) y tabla Markdown del control de ablación o held-out."""
     generate_ablation_accuracy_chart(
         evaluated_cases,
         output_path=accuracy_path,
         modelo_base=metrics.modelo_base,
         judge_name=judge_name,
+        title_prefix=title_prefix,
     )
     generate_ablation_latency_chart(
         evaluated_cases,
         output_path=latency_path,
         modelo_base=metrics.modelo_base,
+        title_text=latency_title,
     )
     generate_ablation_markdown_table(
         metrics,
