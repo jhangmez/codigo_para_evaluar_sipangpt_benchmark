@@ -199,9 +199,17 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       ├── ablacion_zeroshot/       # Defensa de validez interna H2 (Ceteris Paribus | feature/V1.1)
 │       │   ├── tabla_ablacion_ceteris_paribus.md
 │       │   └── INFORME_ABLACION_CETERIS_PARIBUS.md
-│       └── heldout_ciego/           # Defensa de validez externa Held-Out (N=25, 3 vías | feature/V1.1)
-│           ├── tabla_heldout_ciego.md
-│           └── INFORME_HELDOUT_CIEGO.md
+│       ├── costos_green_ai/         # Costos operativos reales VPS/API y trade-off Green AI (feature/V1.1)
+│       │   └── INFORME_COSTOS_PRODUCCION_Y_GREEN_AI.md
+│       ├── heldout_ciego/           # Defensa de validez externa Held-Out (N=25, 3 vías), Fuga Semántica y Meta-evaluación (feature/V1.1)
+│       │   ├── tabla_heldout_ciego.md
+│       │   ├── INFORME_HELDOUT_CIEGO.md
+│       │   ├── INFORME_AUDITORIA_FUGA_SEMANTICA_HELDOUT.md
+│       │   ├── PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_1.md
+│       │   ├── PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_2.md
+│       │   └── INFORME_METAEVALUACION_HUMANA.md
+│       └── recuperacion_stair/      # Auditoría IR Recall@K, Precision@K, MRR y nDCG@8 (feature/V1.1)
+│           └── INFORME_METRICAS_RECUPERACION_STAIR.md
 │
 ├── src/
 │   └── sipangpt_eval/
@@ -293,6 +301,23 @@ Para blindar la validez interna de H2 frente a la diferencia de capacidad param�
 Siguiendo CRISP-ML(Q) (Studer et al., 2021), el banco de `50` casos (`benchmark_test_50.jsonl`) se reclasifica como ***Dev/Validation Set*** para Sipán-STAIR (mientras permaneció estrictamente ciego para Gemma-4 FT). Con Sipán-STAIR congelado en `tanda_10`, se construyó un **Conjunto de Prueba Ciego Final (*Held-Out*) de `25` preguntas 100% vírgenes** (`benchmark_heldout_25.jsonl`: `5` por módulo, `17` monoturno + `8` multiturno, `max_jaccard = 0.238` frente a los `450` casos históricos, Ground Truth verbatim de los 13 `.md` oficiales) y se ejecutó **una sola corrida ciega en 3 vías** bajo **`gpt-6.2-astra`**:
 * **Resultados 3-vías (`data/results/heldout_ciego/`)**: Rama A (`Gemma-4 2B FT` en `ai-desa.sipangpt.com`: **`2.00%`**, `0 C, 1 P, 24 I`, `24/25 = 96.0%` alucinaciones explícitas, `12.06 s`) vs. Control Zero-Shot (`gemini-4-hydrogen` SIN RAG: **`8.00%`**, `1 C, 2 P, 22 I`, `11/25 = 44.0%` alucinaciones explícitas, `5.96 s`, `1,639.7` chars) vs. Rama B (`Sipán-STAIR RAG` congelado: **`68.00%`**, `13 C, 8 P, 4 I` → **`84.0%` útiles**, `4/25 = 16.0%` alucinaciones explícitas, `61.76%` monoturno, **`81.25%` multiturno**, `12.63 s`).
 * **Descomposición y generalización**: `+66.00 pp` totales (`34×`) = `+6.00 pp` capacidad base sin RAG + **`+60.00 pp` aporte causal neto aislado de Sipán-STAIR** (`8.5×`). Frente al *Dev Set* (`77.00%`), el sesgo optimista queda acotado a `-9.00 pp`, con **`19/25` victorias RAG sobre Zero-Shot (`76.0%`), `6/25` empates y `0/25` derrotas**. Informe completo en `reports/tables/heldout_ciego/INFORME_HELDOUT_CIEGO.md`.
+* **Auditoría de fuga semántica (`gemini-embedding-2`, 3072 dims) y disyunción frente a *Dev***: Coseno máximo frente a *Dev* ($N = 50$) con mediana **`0.7621`** y máximo **`0.8259`** (`0` casos $\ge 0.85$); frente a los `400` diálogos históricos (`350` *Train* + `50` *Dev*) mediana **`0.8236`** y máximo **`0.8975`** (`0` casos $\ge 0.90$; los `4` casos $\ge 0.85$ ocurren solo frente a *Train* y recibieron `P` en RAG). El **`80.00%` (`20/25`)** posee capítulos/secciones padre disjuntos de *Dev* (`20.00%` en documentos inéditos en *Dev*, donde RAG obtiene **`80.00%`**; y **`75.00%`–`76.32%`** en los subconjuntos estrictamente disjuntos). Informe en `reports/tables/heldout_ciego/INFORME_AUDITORIA_FUGA_SEMANTICA_HELDOUT.md`.
+
+#### 5.1.3. Meta-evaluación Humana vs. `gpt-6.2-astra` (*Held-Out* RAG, $N = 25$ — Punto 3.2)
+Para validar la confiabilidad del juez automático directamente sobre **Sipán-STAIR RAG** con clases balanceadas (`13 C / 8 P / 4 I`) conforme a Zheng et al. (2023) y Gu et al. (2026), los dos evaluadores humanos (`tesista_1` y `tesista_2`) calificaron ciegamente las `25` salidas reales de `data/results/heldout_ciego/run_sipan_stair_rag.json` frente al *Ground Truth verbatim*. Ambos anotadores obtuvieron exactamente `20 C / 5 P / 0 I` (**`90.00%`**, coincidencia `25/25`), documentado con transparencia metodológica como **evaluación humana por consenso del equipo tesista** (dejando la incorporación de un 3.er evaluador externo como trabajo futuro):
+* **Concordancia Humano vs. `gpt-6.2-astra` (`68.00%`, `13 C / 8 P / 4 I`)**: Acuerdo exacto **`15/25 (60.00%)`**, acuerdo ordinal adyacente ($\|\Delta\| \le 1$) **`24/25 (96.00%)`** (solo `#12` difiere en 2 escalones), acuerdo binario Útil (`C`/`P`) vs. Fallida (`I`) **`21/25 (84.00%)`**, Cohen's $\kappa = 0.2308$, $\kappa_{\text{lin}} = 0.3210$ y $\kappa_{\text{quad}} = 0.4248$ (*Moderado*, Landis & Koch, 1977).
+* **Cero sesgo de inflación (`LLM > Humano` = `0/25`, `0.00%`)**: En **`10/10` discrepancias (`100%`)** (`#2, #3, #9, #12, #13, #14, #15, #16, #20, #22`), `gpt-6.2-astra` calificó más estricto que el consenso humano (`−22.00 pp`), demostrando que el `68.00%` (*Held-Out*) y el `77.00%` (*Dev Set*) son **cotas inferiores conservadoras**. Informe completo en `reports/tables/heldout_ciego/INFORME_METAEVALUACION_HUMANA.md`.
+
+#### 5.1.4. Auditoría de Recuperación Sipán-STAIR (`Recall@K`, `Precision@K`, `MRR` y `nDCG@8` — Punto 4.1)
+Evaluación sin costo adicional sobre las `8` citas ordenadas persistidas en `data/results/tanda_10/run_sipan_stair_rag.json` ($N = 50$, `source_doc` reconstruido `50/50` desde `dataset_consolidado.jsonl`) y `data/results/heldout_ciego/run_sipan_stair_rag.json` ($N = 25$):
+* ***Dev Set* ($N = 50$)**: `Hit@1 = 80.00%`, `Hit@3 = 92.00%`, `Hit@5 = 98.00%`, **`DocRecall@8 = 100.00%` (`50/50`)**, **`MRR@8 = 0.8708`**, **`Doc-nDCG@8 = 0.9026`**, `Chunk-P@3 = 0.7133`, `Chunk-P@8 = 0.4025` (acotado por `RAG_MAX_CHUNKS_PER_DOC = 3`).
+* ***Held-Out* ($N = 25$)**: `Hit@1 = 84.00%`, `Hit@3 = 96.00%`, `Hit@5 = 100.00%`, **`DocRecall@8 = 100.00%` (`25/25`)**, **`MRR@8 = 0.9033`**, **`Doc-nDCG@8 = 0.9284`**, `Chunk-P@3 = 0.7867`, `Chunk-P@8 = 0.5200`, y **`Article-Level Hit@8 = 92.86%` (`13/14`)**. Aclara que `routeQueryToToCBranches` es una heurística determinista sub-milisegundo diseñada para evitar una llamada LLM extra de enrutamiento ToC (Majri, 2026), dejando la ablación con/sin poda ToC y el desbalance de `Art. 27°` en *Pagos* para el Capítulo 7. Informe completo en `reports/tables/recuperacion_stair/INFORME_METRICAS_RECUPERACION_STAIR.md`.
+
+#### 5.1.5. Costos Operativos Reales de Producción y *Trade-off Green AI* (Punto 4.3)
+Cuantificación financiera real a partir de la factura **OVHcloud `INV_US1556418`** (**`$78.66 USD/año`** = `$6.56 USD/mes` = `$26.22 USD/ciclo` de 4 meses para VPS Essential `2 vCores / 4 GB RAM / 40 GB SSD`) y tarifas oficiales *Paid Tier* (`gemini-4-hydrogen` `$1.50/$7.50`, `gemini-3.1-flash-lite` `$0.25/$1.50`, `gemini-embedding-2` `$0.20` por `1M` tokens; ingesta única de `~150 201` tokens = `$0.03 USD`):
+* **Costo variable por consulta**: `$0.01495 – $0.01922 USD` (`$22.42 – $28.83 USD` por `1500` consultas/ciclo).
+* **Costo Total de Propiedad (TCO)**: **`$48.64 – $55.05 USD/ciclo`** (`$0.032 – $0.037 USD` por consulta) y **`$130.98 – $145.94 USD/año`** (`$10.92 – $12.16 USD/mes` para `3500` consultas/año).
+* **Síntesis *Green AI***: explica por qué se descartó el despliegue puramente paramétrico Edge (`~37.8 Wh`, `2.00%` exactitud) en favor de seguridad normativa con *Green Software* ligero y propone `Gemma-4 local + Sipán-STAIR RAG` como trabajo futuro (Schwartz et al., 2020). Informe completo en `reports/tables/costos_green_ai/INFORME_COSTOS_PRODUCCION_Y_GREEN_AI.md`.
 
 ### 5.2. Registro Histórico de Dificultades Encontradas, Soluciones y Auditoría Ética de Datos
 
@@ -432,8 +457,14 @@ Cualquier agente o investigador que cite, extienda o documente este proyecto DEB
   > *Rol en el proyecto*: Fundamento matemático de adaptación de bajo rango sobre las matrices de atención del transformer.
 * **Kahneman, D. (2011)**. *Thinking, fast and slow*. Farrar, Straus and Giroux.
   > *Rol en el proyecto*: Fundamento cognitivo para justificar la integración experimental de TypeSafe AI Jev (System One: decisiones calibradas rápidas y tipadas) como complemento al Juez LLM generativo (System Two: razonamiento paso a paso).
+* **Landis, J. R., & Koch, G. G. (1977)**. *The measurement of observer agreement for categorical data*. Biometrics, 33(1), 159–174. https://doi.org/10.2307/2529310
+  > *Rol en el proyecto*: Escala de interpretación de concordancia para el coeficiente Kappa de Cohen ponderado y no ponderado en la meta-evaluación humana vs. `gpt-6.2-astra`.
 * **Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020)**. *Retrieval-augmented generation for knowledge-intensive NLP tasks*. Advances in Neural Information Processing Systems (NeurIPS 2020), 33, 9459–9474. https://doi.org/10.48550/arXiv.2005.11401
   > *Rol en el proyecto*: Principio fundacional de la arquitectura Sipán-STAIR (RAG) para eliminar alucinaciones mediante grounding fáctico.
+* **Schwartz, R., Dodge, J., Smith, N. A., & Etzioni, O. (2020)**. *Green AI*. Communications of the ACM, 63(12), 54–63. https://doi.org/10.1145/3381831
+  > *Rol en el proyecto*: Marco conceptual para el balance energético-económico entre inferencia Edge paramétrica y modelos ligeros en nube.
+* **Studer, S., Bui, T. B., Drescher, C., Hanuschkin, A., Ludwig, L., Peters, S., & Müller, K.-R. (2021)**. *Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology*. Machine Learning and Knowledge Extraction, 3(2), 392–413. https://doi.org/10.3390/make3020020
+  > *Rol en el proyecto*: Marco metodológico para separar el Dev/Validation Set (`benchmark_test_50.jsonl`) del conjunto ciego final Held-Out (`benchmark_heldout_25.jsonl`) sin fuga de datos.
 * **Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023)**. *Judging LLM-as-a-judge with MT-Bench and Chatbot Arena*. Advances in Neural Information Processing Systems (NeurIPS 2023), 36, 46595–46623. https://doi.org/10.48550/arXiv.2306.05685
   > *Rol en el proyecto*: Estándar de oro de evaluación guiada por referencia (*Reference-Guided LLM-as-a-Judge*) adoptado para el juez automatizado con rúbrica C/P/I.
 

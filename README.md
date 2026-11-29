@@ -323,6 +323,104 @@ En la tanda inicial, ejecutada bajo condiciones de latencia de red elevada (cone
 
 ---
 
+## 🛡️ Validación Metodológica Complementaria (Validez Interna, Externa y Meta-evaluación — Rama `feature/V1.1`)
+
+Para blindar la tesis frente a tres amenazas metodológicas clásicas —confusión de capacidad entre modelo base compacto y modelo comercial de frontera, riesgo de sobreajuste iterativo al banco de desarrollo (*test-set overfitting*) y ausencia de meta-evaluación humana sobre el sistema protagonista—, la rama `feature/V1.1` incorpora tres estudios complementarios auditados bajo el mismo juez independiente ciego **`gpt-6.2-astra`**:
+
+### 1. Control de Ablación *Ceteris Paribus* (Validez Interna H2, $N = 50$)
+
+Para aislar el aporte causal puro del motor **Sipán-STAIR RAG** manteniendo constante exactamente el mismo modelo generador base (**`gemini-4-hydrogen`**, `thinking_level='low'`, `max_output_tokens=8192`), se evaluó un brazo de control **Zero-Shot puro (sin recuperación documental ni acceso a los manuales institucionales)** sobre los mismos `50` casos de `tanda_10`:
+
+| Métrica / Dimensión ($N = 50$) | Rama A: Gemma-4 2B FT (`ai-desa`) | Control: `gemini-4-hydrogen` Sin RAG (Zero-Shot) | Rama B: Sipán-STAIR RAG (`gemini-4-hydrogen`) | Aporte Neto RAG (*ceteris paribus*) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Respuestas Correctas (`C` — 1.0 pt)** | 0 (0.0%) | 1 (2.0%) | **32 (64.0%)** | **+62.0%** |
+| **Respuestas Parciales (`P` — 0.5 pt)** | 2 (4.0%) | 9 (18.0%) | 13 (26.0%) | +8.0% |
+| **Respuestas Incorrectas (`I` — 0.0 pt)** | 48 (96.0%) | 40 (80.0%) | **5 (10.0%)** | **-70.0%** |
+| **Alucinaciones Explícitas (`alucinacion_detectada`)** | 48 / 50 (96.0%) | 30 / 50 (60.0%) | **4 / 50 (8.0%)** | **-26 casos (-86.7%)** |
+| **Exactitud Global Ponderada (%)** | **2.00%** | **11.00%** | **77.00%** | **+66.00 pp** (**7×** exactitud) |
+| **Latencia Media por Consulta** | 11.28 s | 6.29 s | 12.46 s | +6.16 s por recuperación híbrida |
+
+* **Descomposición matemática de la brecha total (`+75.00 pp`):** solo **`+9.00 pp`** provienen de la diferencia de capacidad paramétrica del modelo base sin RAG (`11.00%` vs. `2.00%`), mientras **`+66.00 pp`** (**88.0%** de la ganancia total) corresponden al **aporte causal neto aislado de Sipán-STAIR** sobre exactamente el mismo modelo base (`42/50` victorias RAG frente a Zero-Shot, `6/50` empates y `2/50` retrocesos explicados por divergencias GT vs. PDF en `#22` y `#34`).
+
+| Exactitud Comparada 3 Vías — Ablación (300 DPI) | Latencia Media 3 Vías — Ablación (300 DPI) |
+| :---: | :---: |
+| ![Exactitud Comparada Ablación 3 Vías](reports/figures/ablacion_zeroshot/ablacion_exactitud_comparada.png) | ![Latencia Media Ablación 3 Vías](reports/figures/ablacion_zeroshot/ablacion_latencia_boxplots.png) |
+
+* **Documentación técnica completa:** [INFORME_ABLACION_CETERIS_PARIBUS.md](reports/tables/ablacion_zeroshot/INFORME_ABLACION_CETERIS_PARIBUS.md) y matriz detallada en [matriz_ablacion_zeroshot.xlsx](data/results/ablacion_zeroshot/matriz_ablacion_zeroshot.xlsx).
+
+### 2. Evaluación Ciega Final *Held-Out* (Validez Externa CRISP-ML(Q), $N = 25$ Casos Vírgenes)
+
+Conforme a **CRISP-ML(Q)** (Studer et al., 2021), el banco de `50` preguntas (`benchmark_test_50.jsonl`) se reclasifica formalmente como **Conjunto de Validación y Calibración Iterativa (*Dev/Validation Set*)** para Sipán-STAIR (mientras permaneció estrictamente ciego para Gemma-4 FT). Con Sipán-STAIR congelado en `tanda_10`, se construyó un **Conjunto de Prueba Ciego Final (*Held-Out Blind Test Set*) de `25` preguntas 100% vírgenes** (`benchmark_heldout_25.jsonl`: `5` por módulo, `17` monoturno + `8` multiturno, similitud léxica máxima de Jaccard `0.238` frente a los `450` casos históricos y Ground Truth *verbatim* de los `13` documentos oficiales vigentes), ejecutando **una única corrida ciega de 3 vías**:
+
+| Métrica / Dimensión (*Held-Out*, $N = 25$) | Rama A: Gemma-4 2B FT (`ai-desa`) | Control: `gemini-4-hydrogen` Sin RAG (Zero-Shot) | Rama B: Sipán-STAIR RAG (congelado `tanda_10`) | Aporte Neto RAG (*ceteris paribus*) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Respuestas Correctas (`C` — 1.0 pt)** | 0 (0.0%) | 1 (4.0%) | **13 (52.0%)** | **+48.0%** |
+| **Respuestas Parciales (`P` — 0.5 pt)** | 1 (4.0%) | 2 (8.0%) | 8 (32.0%) | +24.0% |
+| **Respuestas Incorrectas (`I` — 0.0 pt)** | 24 (96.0%) | 22 (88.0%) | **4 (16.0%)** | **-72.0%** |
+| **Respuestas Útiles (`C + P`)** | 1 / 25 (4.0%) | 3 / 25 (12.0%) | **21 / 25 (84.0%)** | **+72.0%** |
+| **Alucinaciones Explícitas (`alucinacion_detectada`)** | 24 / 25 (96.0%) | 11 / 25 (44.0%) | **4 / 25 (16.0%)** | **-7 casos (-63.6%)** |
+| **Exactitud Monoturno (17 casos) / Multiturno (8 casos)** | 0.00% / 6.25% | 11.76% / 0.00% | **61.76% / 81.25%** | **+50.00 pp / +81.25 pp** |
+| **Exactitud Global Ponderada (%)** | **2.00%** | **8.00%** | **68.00%** | **+60.00 pp** (**8.5×** exactitud) |
+| **Latencia Media por Consulta** | 12.06 s | 5.96 s | 12.63 s | +6.68 s |
+
+* **Generalización fuera de muestra:** Frente al *Dev Set* (`77.00%`), el sesgo optimista queda acotado a **`-9.00 pp`**, sosteniendo una brecha total de **`+66.00 pp` (`34×`)** donde **`+60.00 pp`** (**90.9%** de la ventaja total) provienen del aporte causal aislado de Sipán-STAIR (`19/25` victorias sobre Zero-Shot, `6/25` empates y **`0/25` derrotas**).
+* **Auditoría de fuga semántica (`gemini-embedding-2`, `3072` dims) y disyunción estructural:** Complementando la cota léxica de Jaccard (`<= 0.238`), la similitud de coseno máxima frente al *Dev Set* ($N = 50$) arrojó mediana **`0.7621`** y máximo **`0.8259`** (`0` casos $\ge 0.85$), y frente a los `400` diálogos históricos (`350` *Train* + `50` *Dev*) mediana **`0.8236`** y máximo **`0.8975`** (`0` casos $\ge 0.90$; los `4` casos $\ge 0.85$ solo ocurren en *Train* y obtuvieron `P` en RAG). Además, **`80.00%` (`20/25`)** de los casos pertenecen a capítulos o secciones normativas completamente disjuntos de *Dev* (`20.00%` de documentos inéditos en *Dev*; **`75.00%`–`80.00%`** de exactitud RAG en los subconjuntos estrictamente disjuntos y **`100.00%`** de disyunción en sub-procedimientos). Ver [INFORME_AUDITORIA_FUGA_SEMANTICA_HELDOUT.md](reports/tables/heldout_ciego/INFORME_AUDITORIA_FUGA_SEMANTICA_HELDOUT.md).
+
+| Exactitud Comparada 3 Vías — *Held-Out* (300 DPI) | Latencia Media 3 Vías — *Held-Out* (300 DPI) |
+| :---: | :---: |
+| ![Exactitud Comparada Held-Out 3 Vías](reports/figures/heldout_ciego/heldout_exactitud_comparada.png) | ![Latencia Media Held-Out 3 Vías](reports/figures/heldout_ciego/heldout_latencia_boxplots.png) |
+
+* **Documentación técnica completa:** [INFORME_HELDOUT_CIEGO.md](reports/tables/heldout_ciego/INFORME_HELDOUT_CIEGO.md) y matriz detallada en [matriz_heldout_ciego.xlsx](data/results/heldout_ciego/matriz_heldout_ciego.xlsx).
+
+### 3. Meta-evaluación Humana vs. Juez LLM `gpt-6.2-astra` (*Held-Out* RAG, $N = 25$)
+
+Para validar la confiabilidad del juez automático directamente sobre **Sipán-STAIR RAG** con distribución balanceada (`13 C / 8 P / 4 I`) conforme a Zheng et al. (2023) y Gu et al. (2026), los dos evaluadores humanos (`tesista_1` y `tesista_2`) calificaron ciegamente las **`25` respuestas RAG del *Held-Out*** frente al *Ground Truth verbatim*. Ambos anotadores registraron exactamente el mismo perfil (**`20 C / 5 P / 0 I`**, exactitud humana **`90.00%`**, acuerdo entre sí `25/25 = 100.00%`), reportado transparentemente como **consenso del equipo tesista** (con la incorporación de un 3.er evaluador externo como mejora futura):
+
+| Métrica de Meta-evaluación ($N = 25$) | Resultado | Lectura Científica |
+| :--- | :---: | :--- |
+| **Exactitud Consenso Humano (`20 C / 5 P / 0 I`)** | **90.00%** | `25/25` respuestas valoradas como operativamente útiles |
+| **Exactitud Juez LLM `gpt-6.2-astra` (`13 C / 8 P / 4 I`)** | **68.00%** | `21/25` respuestas útiles (`84.0%`), **`−22.00 pp`** más severo |
+| **Acuerdo exacto (`C=C`, `P=P`, `I=I`)** | **15 / 25 (60.00%)** | `10` discrepancias totales (`#2, #3, #9, #12, #13, #14, #15, #16, #20, #22`) |
+| **Acuerdo ordinal adyacente ($\|\Delta\| \le 1$ escalón)** | **24 / 25 (96.00%)** | Solo `#12` difiere en 2 escalones (`C` humano vs. `I` LLM por cifra de recargo no confirmada) |
+| **Acuerdo binario Útil (`C`/`P`) vs. Fallida (`I`)** | **21 / 25 (84.00%)** | Sólida consistencia operativa |
+| **Kappa de Cohen ($\kappa$ / $\kappa_{\text{lin}}$ / $\kappa_{\text{quad}}$)** | **0.2308 / 0.3210 / 0.4248** | Acuerdo ordinal **Moderado** en $\kappa_{\text{quad}}$ (Landis & Koch, 1977) |
+| **Sesgo de indulgencia del LLM (`LLM > Humano`)** | **0 / 25 (0.00%)** | **Cero inflación:** en **10/10 discrepancias (100%)** `gpt-6.2-astra` penalizó más fuerte |
+
+* **Conclusión clave:** Queda refutada empíricamente cualquier sospecha de inflación por el árbitro automático: `gpt-6.2-astra` actúa como un **juez estrictamente conservador** (`0/25` sobrecalificaciones respecto al criterio humano), por lo que el **`68.00%`** en *Held-Out* (y el **`77.00%`** en *Dev Set*) constituyen **cotas inferiores conservadoras**.
+* **Informe y planillas auditadas:** [INFORME_METAEVALUACION_HUMANA.md](reports/tables/heldout_ciego/INFORME_METAEVALUACION_HUMANA.md), [PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_1.md](reports/tables/heldout_ciego/PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_1.md) y [PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_2.md](reports/tables/heldout_ciego/PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_2.md).
+
+### 4. Auditoría de Recuperación Documental de Sipán-STAIR (`Recall@K`, `Precision@K`, `MRR` y `nDCG@8`)
+
+Para validar cuantitativamente la etapa de recuperación previa a la generación (a costo `$0` sobre las `8` citas ordenadas persistidas en `run_sipan_stair_rag.json`), se reconstruyó el documento fuente esperado para el **100%** de los casos de *Dev* (`50/50`) y *Held-Out* (`25/25`):
+
+| Métrica de Recuperación Documental | *Dev Set* (`tanda_10`, $N = 50$) | *Held-Out* ($N = 25$) | Observación Técnica |
+| :--- | :---: | :---: | :--- |
+| **Document HitRate@1 / Chunk-P@1** | **80.00%** (`40/50`) | **84.00%** (`21/25`) | Fuente esperada en el primer lugar en > 4 de cada 5 consultas |
+| **Document HitRate@3** | **92.00%** (`46/50`) | **96.00%** (`24/25`) | Cobertura casi total en el Top-3 |
+| **Document HitRate@5 / HitRate@8** | **98.00% / 100.00%** | **100.00% / 100.00%** | **`DocRecall@8 = 100.00%`** en ambos bancos (`0` fallos documentales) |
+| **Document MRR@8** | **0.8708** | **0.9033** | Rango medio del primer acierto cercano a la posición `1.1` |
+| **Document nDCG@8** | **0.9026** | **0.9284** | Ordenamiento concentrado en las primeras posiciones |
+| **Chunk Precision@3 / Precision@8** | **0.7133 / 0.4025** | **0.7867 / 0.5200** | Consistente con la regla de diversidad `RAG_MAX_CHUNKS_PER_DOC = 3` |
+| **Article-Level Hit@8 (*Held-Out*)** | N/A | **92.86%** (`13/14`) | En `#12`, `#13` y `#15`, la ponderación tarifaria desplazó cláusulas específicas |
+
+* **Naturaleza heurística de `routeQueryToToCBranches`:** Enrutador determinista en RAM (`< 1 ms`, Top-6 ramas) diseñado para evitar el sobrecosto y la latencia de una llamada LLM adicional sobre el árbol ToC; la ablación aislada con/sin poda ToC queda declarada como trabajo futuro.
+* **Informe técnico completo:** [INFORME_METRICAS_RECUPERACION_STAIR.md](reports/tables/recuperacion_stair/INFORME_METRICAS_RECUPERACION_STAIR.md).
+
+### 5. Costos Operativos Reales de Producción y Balance *Green AI*
+
+A partir de la factura anual real de infraestructura (**OVH US LLC**, VPS Essential `2 vCores / 4 GB RAM / 40 GB SSD`: **`$78.66 USD/año`** tras descuento de compromiso anual sobre `$131.10`, equivalente a **`$6.56 USD/mes`** o **`$26.22 USD/ciclo`**) y los precios vigentes en *Paid Tier* (garantizando política de privacidad *"Used to improve our products: No"*: `gemini-4-hydrogen` `$1.50/$7.50`, `gemini-3.1-flash-lite` `$0.25/$1.50`, `gemini-embedding-2` `$0.20` por `1M` tokens), se proyecta el costo operativo para **`1500` consultas/ciclo** (ingesta única inicial de `13` manuales = `$0.03 USD`):
+
+| Horizonte Operativo | Infraestructura Fija (VPS) | Consumo APIs (Base – Cota Alta) | Costo Total (TCO) | Costo Unitario / Mensual |
+| :--- | :---: | :---: | :---: | :---: |
+| **Por consulta (*Paid Tier*)** | — | `$0.01495 – $0.01922 USD` | **`$0.032 – $0.037 USD`** *(incl. VPS)* | ~S/ 0.12–0.14 por atención 24/7 |
+| **Por ciclo (`4` meses, `1500` consultas)** | `$26.22 USD` | `$22.42 – $28.83 USD` | **`$48.64 – $55.05 USD/ciclo`** | Cobertura continua institucional |
+| **Anual (`12` meses, `3500` consultas)** | `$78.66 USD` | `$52.32 – $67.28 USD` | **`$130.98 – $145.94 USD/año`** | **`$10.92 – $12.16 USD/mes`** totales |
+
+* **Balance *Green AI / Edge* vs. Fidelidad Normativa:** Aunque `Gemma-4 2B Q4_K_M` en Edge consumió `~37.8 Wh` totales en entrenamiento, su `2.00%` de exactitud (`96.0%` de alucinaciones) impide su uso autónomo en trámites críticos. Sipán-STAIR prioriza la seguridad del usuario preservando principios de *Green Software* (VPS `2 vCores` sin GPU 24/7, poda sub-milisegundo, índice RAM y modelos ligeros `hydrogen`/`flash-lite`), declarando la opacidad energética en la nube como limitación y `Gemma-4 local + Sipán-STAIR RAG` como evolución futura.
+* **Informe técnico completo:** [INFORME_COSTOS_PRODUCCION_Y_GREEN_AI.md](reports/tables/costos_green_ai/INFORME_COSTOS_PRODUCCION_Y_GREEN_AI.md).
+
+---
+
 ## 🖥️ Condiciones y Entorno Experimental de la Prueba
 
 Para garantizar la **reproducibilidad científica** exigida en la sustentación de tesis:
@@ -410,8 +508,9 @@ codigo_para_evaluar_sipangpt_benchmark/
 ├── AGENTS.md                        # Guía de arquitectura para agentes e IA
 │
 ├── data/
-│   ├── ground_truth/                # Banco de pruebas oficial (50 preguntas, 5 módulos)
-│   │   └── benchmark_test_50.jsonl
+│   ├── ground_truth/                # Bancos de pruebas oficiales (Dev 50 + Held-Out virgen 25)
+│   │   ├── benchmark_test_50.jsonl
+│   │   └── benchmark_heldout_25.jsonl
 │   └── results/                     # Resultados persistidos (organizados por tandas de evaluación)
 │       ├── tanda_1/                 # Primera Tanda (Histórico con red lenta y soporte Jev)
 │       │   ├── run_gemma4_finetuned.json
@@ -469,12 +568,23 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   ├── judge_evaluations_cache.json
 │       │   ├── matriz_comparativa_final.xlsx
 │       │   └── banco_pruebas_50.xlsx
-│       └── tanda_10/                # Décima Tanda Oficial Vigente (77.00% RAG vs 2.00% FT | gpt-6.2-astra)
+│       ├── tanda_10/                # Décima Tanda Oficial Vigente (77.00% RAG vs 2.00% FT | gpt-6.2-astra)
+│       │   ├── run_gemma4_finetuned.json
+│       │   ├── run_sipan_stair_rag.json
+│       │   ├── judge_evaluations_cache.json
+│       │   ├── matriz_comparativa_final.xlsx
+│       │   └── banco_pruebas_50.xlsx
+│       ├── ablacion_zeroshot/       # Control de Ablación Ceteris Paribus (gemini-4-hydrogen Sin RAG | feature/V1.1)
+│       │   ├── run_gemini_zeroshot.json
+│       │   ├── ablation_judge_cache.json
+│       │   └── matriz_ablacion_zeroshot.xlsx
+│       └── heldout_ciego/           # Evaluación Ciega Final Held-Out (25 casos vírgenes, 3 vías | feature/V1.1)
+│           ├── banco_pruebas_heldout_25.xlsx
 │           ├── run_gemma4_finetuned.json
+│           ├── run_gemini_zeroshot.json
 │           ├── run_sipan_stair_rag.json
-│           ├── judge_evaluations_cache.json
-│           ├── matriz_comparativa_final.xlsx
-│           └── banco_pruebas_50.xlsx
+│           ├── heldout_judge_cache.json
+│           └── matriz_heldout_ciego.xlsx
 │
 ├── reports/
 │   ├── figures/                     # Figuras en alta resolución (300 DPI)
@@ -507,9 +617,15 @@ codigo_para_evaluar_sipangpt_benchmark/
 │   │   ├── tanda_9/                 # Gráficos Novena Tanda (Filtro resoluciones + diversidad)
 │   │   │   ├── curva_exactitud_comparada.png
 │   │   │   └── latencia_boxplots.png
-│   │   └── tanda_10/                # Gráficos Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
-│   │       ├── curva_exactitud_comparada.png
-│   │       └── latencia_boxplots.png
+│   │   ├── tanda_10/                # Gráficos Décima Tanda Vigente (gpt-6.2-astra, 5 módulos, leyenda superior)
+│   │   │   ├── curva_exactitud_comparada.png
+│   │   │   └── latencia_boxplots.png
+│   │   ├── ablacion_zeroshot/       # Gráficos de Ablación Ceteris Paribus 3 vías (feature/V1.1)
+│   │   │   ├── ablacion_exactitud_comparada.png
+│   │   │   └── ablacion_latencia_boxplots.png
+│   │   └── heldout_ciego/           # Gráficos Held-Out Ciego 3 vías (25 casos vírgenes | feature/V1.1)
+│   │       ├── heldout_exactitud_comparada.png
+│   │       └── heldout_latencia_boxplots.png
 │   └── tables/                      # Tablas Markdown para el documento de tesis
 │       ├── tanda_1/                 # Tabla de exactitud Primera Tanda
 │       │   └── tabla_exactitud_50_preguntas.md
@@ -529,8 +645,22 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       │   └── tabla_exactitud_50_preguntas.md
 │       ├── tanda_9/                 # Tabla de exactitud Novena Tanda
 │       │   └── tabla_exactitud_50_preguntas.md
-│       └── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
-│           └── tabla_exactitud_50_preguntas.md
+│       ├── tanda_10/                # Tabla de exactitud Décima Tanda Vigente (gpt-6.2-astra)
+│       │   └── tabla_exactitud_50_preguntas.md
+│       ├── ablacion_zeroshot/       # Defensa de validez interna H2 (Ceteris Paribus | feature/V1.1)
+│       │   ├── tabla_ablacion_ceteris_paribus.md
+│       │   └── INFORME_ABLACION_CETERIS_PARIBUS.md
+│       ├── costos_green_ai/         # Análisis de costos reales VPS/API y trade-off Green AI (feature/V1.1)
+│       │   └── INFORME_COSTOS_PRODUCCION_Y_GREEN_AI.md
+│       ├── heldout_ciego/           # Defensa de validez externa Held-Out, Fuga Semántica y Meta-evaluación (feature/V1.1)
+│       │   ├── tabla_heldout_ciego.md
+│       │   ├── INFORME_HELDOUT_CIEGO.md
+│       │   ├── INFORME_AUDITORIA_FUGA_SEMANTICA_HELDOUT.md
+│       │   ├── PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_1.md
+│       │   ├── PLANILLA_EVALUACION_HUMANA_HELDOUT_TESISTA_2.md
+│       │   └── INFORME_METAEVALUACION_HUMANA.md
+│       └── recuperacion_stair/      # Métricas de recuperación IR Recall@K/MRR/nDCG (feature/V1.1)
+│           └── INFORME_METRICAS_RECUPERACION_STAIR.md
 │
 ├── src/
 │   └── sipangpt_eval/
@@ -543,12 +673,14 @@ codigo_para_evaluar_sipangpt_benchmark/
 │       ├── extraction/              # Carga y normalización del banco de 50 preguntas
 │       │   └── hf_loader.py         # Extracción HuggingFace, carga local y normalización multiturno idempotente
 │       ├── clients/                 # Conectores desacoplados para inferencia
+│       │   ├── base.py              # Interfaz abstracta BaseLLMClient
+│       │   ├── gemini_zeroshot.py   # Conector Zero-Shot puro (gemini-4-hydrogen Sin RAG) para ablación
 │       │   ├── local_gemma.py       # Conector para Gemma-4 Fine-Tuned con historial multiturno
 │       │   └── sipan_rag.py         # Conector HTTP Next.js con mensajes multiturno, backoff 429/503 y error SSE
 │       ├── core/                    # Lógica central del benchmark
-│       │   ├── runner.py            # Orquestador de inferencia con checkpointing, --only-rag y --refresh-multiturno
+│       │   ├── runner.py            # BenchmarkRunner (--only-rag, --allow-missing-gemma) y SingleModelRunner
 │       │   ├── scorer.py            # Reference-Guided LLM Judge (Google Gemini) con contexto multiturno
-│       │   ├── openai_scorer.py     # Juez Independiente Ciego (OpenAI / Azure OpenAI Responses API) multiturno
+│       │   ├── openai_scorer.py     # Juez Independiente Ciego (2 vías, evaluate_single_arm, evaluate_heldout)
 │       │   └── jev_scorer.py        # Evaluador experimental TypeSafe AI Jev
 │       └── reporting/               # Exportadores a Excel y generadores de figuras 300 DPI
 │           ├── excel_generator.py   # Generador de matrices Excel (.xlsx)
@@ -585,6 +717,11 @@ SIPAN_RAG_API_URL=http://localhost:3000/api/chat
 SIPAN_RAG_API_KEY="sipangpt-local-perf-key"
 SIPAN_RAG_MODEL_CODE="gemini-4-hydrogen"
 SIPAN_RAG_THINKING_LEVEL="low"
+
+# Control de Ablación Zero-Shot (modelo base SIN RAG)
+GEMINI_ZEROSHOT_MODEL_NAME="gemini-4-hydrogen"
+GEMINI_ZEROSHOT_THINKING_LEVEL="low"
+GEMINI_ZEROSHOT_MAX_OUTPUT_TOKENS=8192
 
 # Hugging Face Hub
 HF_DATASET_NAME=ussipan/sipangpt-V2
@@ -630,6 +767,15 @@ python main.py report --output-dir tanda_10
 # 6. [Opcional] Ejecutar evaluación experimental de apoyo con TypeSafe AI Jev
 python main.py evaluate-jev
 
+# 6b. Control de Ablación Zero-Shot (mismo modelo base SIN RAG + contraste 3 vías contra tanda_10)
+python main.py run-ablation --output-dir ablacion_zeroshot --delay 1.5
+python main.py evaluate-ablation --ablation-dir ablacion_zeroshot --baseline-dir tanda_10 --output-dir ablacion_zeroshot
+
+# 6c. Evaluación Ciega Final Held-Out (25 casos vírgenes en 3 vías)
+python main.py run --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --output-dir heldout_ciego --delay 2.0
+python main.py run-ablation --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --output-dir heldout_ciego --delay 1.5
+python main.py evaluate-heldout --benchmark-file data/ground_truth/benchmark_heldout_25.jsonl --results-dir heldout_ciego --output-dir heldout_ciego
+
 # 7. Pipeline completo automatizado
 python main.py all
 ```
@@ -657,7 +803,10 @@ pytest -v
 * Gu, J., Jiang, X., Shi, Z., Tan, H., Zhai, X., Xu, C., Li, W., Shen, Y., Ma, S., Liu, H., Wang, S., Zhang, K., Lin, Z., Zhang, B., Ni, L., Gao, W., Wang, Y., & Guo, J. (2026). A survey on LLM-as-a-judge. *The Innovation*, 7(6), 101253. https://doi.org/10.1016/j.xinn.2025.101253
 * Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-rank adaptation of large language models. *arXiv preprint arXiv:2106.09685*. https://doi.org/10.48550/arXiv.2106.09685
 * Kahneman, D. (2011). *Thinking, fast and slow*. Farrar, Straus and Giroux. *(Fundamento cognitivo de la dualidad de arquitecturas System One vs. System Two en modelos de evaluación).*
+* Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. *Biometrics*, 33(1), 159–174. https://doi.org/10.2307/2529310
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems (NeurIPS 2020)*, 33, 9459–9474. https://doi.org/10.48550/arXiv.2005.11401
+* Schwartz, R., Dodge, J., Smith, N. A., & Etzioni, O. (2020). Green AI. *Communications of the ACM*, 63(12), 54–63. https://doi.org/10.1145/3381831
+* Studer, S., Bui, T. B., Drescher, C., Hanuschkin, A., Ludwig, L., Peters, S., & Müller, K.-R. (2021). Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology. *Machine Learning and Knowledge Extraction*, 3(2), 392–413. https://doi.org/10.3390/make3020020
 * Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS 2023)*, 36, 46595–46623. https://doi.org/10.48550/arXiv.2306.05685
 
 ### 2. Normativas, Reglamentos y Manuales Oficiales Vigentes (Institución bajo Estudio)
